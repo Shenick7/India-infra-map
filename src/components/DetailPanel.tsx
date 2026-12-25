@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CategoryIcon } from './CategoryIcon'
 import { PROJECTS } from '../data/projects'
 import { CATEGORY_META, type Project } from '../data/types'
 import { projectCardSvg, SQUARE_SIZE } from '../lib/card'
@@ -57,6 +58,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
       <header className="detail-head">
         <div>
           <p className="eyebrow" style={{ color }}>
+            <CategoryIcon category={project.category} color={color} size={13} /> 
             {CATEGORY_META[project.category].label}
             {project.plannedTag && project.status !== 'Planned' ? ` · ${project.plannedTag}` : ''}
           </p>
