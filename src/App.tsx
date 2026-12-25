@@ -9,14 +9,17 @@ import {
   type Status,
   type YearFilter,
 } from './data/types'
+import { CategoryIcon } from './components/CategoryIcon'
 import { DetailPanel } from './components/DetailPanel'
 import { MapView } from './components/MapView'
 import { TimeMachine } from './components/TimeMachine'
+import { TripChecker } from './components/TripChecker'
 import { cityCardSvg, SQUARE_SIZE } from './lib/card'
 import { countByCategory, filterProjects, listSummary, projectsNearCity } from './lib/filters'
 import { buildRoute, parseRoute } from './lib/route'
 import { cityUrl, formatCityShareText, shareTargets } from './lib/share'
 import { shareImage, shareLink } from './lib/shareImage'
+import { checkTrip } from './lib/trip'
 import './index.css'
 
 const CATEGORY_PILLS: Array<Category | 'all'> = ['all', 'expressway', 'hsr', 'metro', 'airport']
@@ -30,9 +33,24 @@ const YEAR_PILLS: Array<{ id: YearFilter; label: string }> = [
 
 const BASE_TITLE = 'India Infra Map — Flagship expressways, bullet trains, metros & airports'
 
-function ProjectList({ items, onSelect }: { items: Project[]; onSelect: (id: string) => void }) {
+function ProjectList({
+  items,
+  onSelect,
+  onReset,
+}: {
+  items: Project[]
+  onSelect: (id: string) => void
+  onReset: () => void
+}) {
   if (items.length === 0) {
-    return <p className="empty">No projects match these filters. Try “All status” or “All years”.</p>
+    return (
+      <div className="empty-box">
+        <p className="empty">No projects match these filters. Try clearing filters or searching another city.</p>
+        <button type="button" className="primary-btn" onClick={onReset}>
+          Clear all filters
+        </button>
+      </div>
+    )
   }
   return (
     <ul>
@@ -40,7 +58,11 @@ function ProjectList({ items, onSelect }: { items: Project[]; onSelect: (id: str
         <li key={project.id}>
           <button type="button" onClick={() => onSelect(project.id)}>
             <strong>
-              <i style={{ background: CATEGORY_META[project.category].color }} aria-hidden="true" />
+              <CategoryIcon
+                category={project.category}
+                color={CATEGORY_META[project.category].color}
+                size={14}
+              />
               {project.shortName}
             </strong>
             <span>{listSummary(project)}</span>
@@ -60,6 +82,9 @@ export default function App() {
   const [cityId, setCityId] = useState<string | null>(initial.cityId)
   const [selectedId, setSelectedId] = useState<string | null>(initial.projectId)
   const [timeYear, setTimeYear] = useState<number | null>(initial.year)
+  const [tripOpen, setTripOpen] = useState(false)
+  const [tripFrom, setTripFrom] = useState('mumbai')
+  const [tripTo, setTripTo] = useState('ahmedabad')
   const [aboutOpen, setAboutOpen] = useState(false)
   const [listOpen, setListOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -71,12 +96,20 @@ export default function App() {
     [category, status, year, query, cityId],
   )
 
+  const tripResult = useMemo(
+    () => (tripOpen ? checkTrip(PROJECTS, tripFrom, tripTo) : null),
+    [tripOpen, tripFrom, tripTo],
+  )
+  const tripProjectIds = useMemo(
+    () => (tripOpen && tripResult ? new Set(tripResult.matches.map((p) => p.id)) : null),
+    [tripOpen, tripResult],
+  )
+
   const counts = useMemo(() => countByCategory(PROJECTS), [])
   const selected = PROJECTS.find((project) => project.id === selectedId) ?? null
   const city = CITIES.find((item) => item.id === cityId) ?? null
   const extraFilters = Number(status !== 'all') + Number(year !== 'all')
 
-  // Keep the address bar shareable: /p/:id, /city/:id and ?year=.
   useEffect(() => {
     const next = buildRoute({ projectId: selected?.id ?? null, cityId, year: timeYear })
     if (next !== window.location.pathname + window.location.search) {
@@ -95,6 +128,7 @@ export default function App() {
         setSelectedId(null)
         setAboutOpen(false)
         setListOpen(false)
+        setTripOpen(false)
       }
     }
     window.addEventListener('keydown', onKey)
@@ -104,6 +138,17 @@ export default function App() {
   useEffect(() => {
     if (aboutOpen) aboutClose.current?.focus()
   }, [aboutOpen])
+
+  function resetAll() {
+    setCategory('all')
+    setStatus('all')
+    setYear('all')
+    setQuery('')
+    setCityId(null)
+    setSelectedId(null)
+    setListOpen(false)
+    setTripOpen(false)
+  }
 
   function jumpFromSearch(value: string) {
     setQuery(value)
@@ -116,6 +161,7 @@ export default function App() {
     })
     setCityId(null)
     setListOpen(false)
+    setTripOpen(false)
     if (value.trim().length >= 2 && matches.length === 1) {
       setSelectedId(matches[0].id)
     } else {
@@ -127,7 +173,16 @@ export default function App() {
     setCityId(id)
     setSelectedId(null)
     setListOpen(false)
+    setTripOpen(false)
     setQuery('')
+  }
+
+  function openTripChecker() {
+    setTripOpen((open) => !open)
+    setSelectedId(null)
+    setCityId(null)
+    setListOpen(false)
+    setTimeYear(null)
   }
 
   async function shareCity() {
@@ -152,10 +207,12 @@ export default function App() {
     }
   }
 
-  const showSearch = query.trim().length > 0 && !selected && !city
-  const showCity = city && !selected
-  const showList = listOpen && !selected && !city && !showSearch
-  const sheetOpen = Boolean(selected || showCity || showSearch || showList)
+  const showTrip = tripOpen && !selected
+  const showSearch = query.trim().length > 0 && !selected && !city && !showTrip
+  const showCity = Boolean(city && !selected && !showTrip)
+  const showList = listOpen && !selected && !city && !showSearch && !showTrip
+  const showEmpty = visible.length === 0 && !showSearch && !showList && !showCity && !showTrip && !selected
+  const sheetOpen = Boolean(selected || showCity || showSearch || showList || showTrip || showEmpty)
   const cityText = city ? formatCityShareText(city, projectsNearCity(PROJECTS, city.id)) : ''
 
   return (
@@ -165,7 +222,9 @@ export default function App() {
         sheetOpen ? 'sheet-open' : '',
         filtersOpen ? 'filters-open' : '',
         timeYear !== null ? 'time-on' : '',
-      ].join(' ')}
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       <header className="topbar">
         <div className="brand">
@@ -175,19 +234,41 @@ export default function App() {
             <p>A Shenick Jain Product</p>
           </div>
         </div>
-        <label className="search">
-          <span className="sr-only">Search projects</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => jumpFromSearch(event.target.value)}
-            placeholder="Search Jewar, Chennai, Bullet…"
-            enterKeyHint="search"
-          />
-        </label>
-        <button type="button" className="ghost-btn about-btn" onClick={() => setAboutOpen(true)}>
-          About
-        </button>
+        <div className="search">
+          <label>
+            <span className="sr-only">Search projects</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => jumpFromSearch(event.target.value)}
+              placeholder="Search Jewar, Chennai, Bullet…"
+              enterKeyHint="search"
+            />
+          </label>
+          {query && (
+            <button
+              type="button"
+              className="search-clear"
+              aria-label="Clear search"
+              onClick={() => jumpFromSearch('')}
+            >
+              ×
+            </button>
+          )}
+        </div>
+        <div className="top-actions">
+          <button
+            type="button"
+            className={tripOpen ? 'ghost-btn trip-btn active-btn' : 'ghost-btn trip-btn'}
+            aria-pressed={tripOpen}
+            onClick={openTripChecker}
+          >
+            From → To
+          </button>
+          <button type="button" className="ghost-btn about-btn" onClick={() => setAboutOpen(true)}>
+            About
+          </button>
+        </div>
       </header>
 
       <div className="filter-stack">
@@ -201,7 +282,11 @@ export default function App() {
               onClick={() => setCategory(id)}
             >
               {id !== 'all' && (
-                <i className="dot" style={{ background: CATEGORY_META[id].color }} aria-hidden="true" />
+                <CategoryIcon
+                  category={id}
+                  color={category === id ? '#0b1016' : CATEGORY_META[id].color}
+                  size={14}
+                />
               )}
               {id === 'all' ? 'All' : CATEGORY_META[id].label}
               <span>{counts[id]}</span>
@@ -216,27 +301,44 @@ export default function App() {
             Filters{extraFilters ? ` · ${extraFilters}` : ''}
           </button>
         </div>
-        <div className="pill-row optional-row" role="group" aria-label="Status filter">
-          <button
-            type="button"
-            aria-pressed={status === 'all'}
-            className={status === 'all' ? 'pill active' : 'pill'}
-            onClick={() => setStatus('all')}
-          >
-            All status
-          </button>
-          {STATUS_ORDER.map((item) => (
+
+        <div className="desktop-combined-row">
+          <div className="pill-row optional-row" role="group" aria-label="Status filter">
             <button
-              key={item}
               type="button"
-              aria-pressed={status === item}
-              className={status === item ? 'pill active' : 'pill'}
-              onClick={() => setStatus(item)}
+              aria-pressed={status === 'all'}
+              className={status === 'all' ? 'pill active' : 'pill'}
+              onClick={() => setStatus('all')}
             >
-              {item}
+              All status
             </button>
-          ))}
+            {STATUS_ORDER.map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={status === item}
+                className={status === item ? 'pill active' : 'pill'}
+                onClick={() => setStatus(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+          <div className="pill-row year-row optional-row" role="group" aria-label="Opening year">
+            {YEAR_PILLS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={year === item.id}
+                className={year === item.id ? 'pill active' : 'pill'}
+                onClick={() => setYear(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
+
         <div className="pill-row" role="group" aria-label="Near my city">
           <button
             type="button"
@@ -258,19 +360,6 @@ export default function App() {
             </button>
           ))}
         </div>
-        <div className="pill-row year-row optional-row" role="group" aria-label="Opening year">
-          {YEAR_PILLS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={year === item.id}
-              className={year === item.id ? 'pill active' : 'pill'}
-              onClick={() => setYear(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
       </div>
 
       <main className="stage">
@@ -280,72 +369,135 @@ export default function App() {
           city={city}
           query={query}
           timeYear={timeYear}
+          tripProjectIds={tripProjectIds}
           onSelect={(id) => {
             setSelectedId(id)
             setListOpen(false)
           }}
         />
 
-        <div className="legend" aria-hidden="true">
+        <div className="legend" aria-label="Map legend">
           {Object.entries(CATEGORY_META).map(([id, meta]) => (
             <span key={id}>
-              <i style={{ background: meta.color }} />
-              {meta.label}
+              <CategoryIcon category={id as Category} color={meta.color} size={13} />
+              <span className="legend-label">{meta.label}</span>
+              <span className="legend-short">{meta.short}</span>
             </span>
           ))}
           <span className="legend-line">
             <b className="solid" /> Open
           </span>
           <span className="legend-line">
-            <b className="dashed" /> Being built
+            <b className="dashed" /> Building
           </span>
           <span className="legend-line">
             <b className="dotted" /> Planned
           </span>
         </div>
 
-        <button
-          type="button"
-          className="count-chip"
-          aria-expanded={listOpen}
-          onClick={() => {
-            setListOpen((open) => !open)
-            setSelectedId(null)
-          }}
-        >
-          {visible.length} project{visible.length === 1 ? '' : 's'} · {listOpen ? 'Hide list' : 'List'}
-        </button>
+        <div className="map-top-left">
+          <button
+            type="button"
+            className="count-chip"
+            aria-expanded={listOpen}
+            onClick={() => {
+              setListOpen((open) => !open)
+              setSelectedId(null)
+              setTripOpen(false)
+            }}
+          >
+            {visible.length} project{visible.length === 1 ? '' : 's'} · {listOpen ? 'Hide list' : 'List'}
+          </button>
+          {(selected || city || query.trim() || tripOpen) && (
+            <button
+              type="button"
+              className="reset-view"
+              onClick={() => window.dispatchEvent(new Event('india-infra:reset-view'))}
+            >
+              Reset view
+            </button>
+          )}
+        </div>
 
-        <TimeMachine year={timeYear} onChange={setTimeYear} />
+        <TimeMachine
+          year={timeYear}
+          onChange={(y) => {
+            setTimeYear(y)
+            if (y !== null) setTripOpen(false)
+          }}
+          onSelectProject={(id) => {
+            setSelectedId(id)
+            setListOpen(false)
+            setTripOpen(false)
+          }}
+        />
+
+        {showEmpty && (
+          <aside className="city-rail empty-state" aria-label="No matching projects">
+            <h2>No projects match</h2>
+            <p>Try a different filter combination or reset all filters.</p>
+            <button type="button" className="primary-btn" onClick={resetAll}>
+              Clear all filters
+            </button>
+          </aside>
+        )}
 
         {showSearch && (
           <aside className="city-rail" aria-label="Search results">
+            <div className="detail-handle" />
             <h2>Search results</h2>
             <p>
               {visible.length} match{visible.length === 1 ? '' : 'es'} for “{query.trim()}”
             </p>
-            <ProjectList items={visible} onSelect={setSelectedId} />
+            <ProjectList items={visible} onSelect={setSelectedId} onReset={resetAll} />
           </aside>
         )}
 
         {showList && (
           <aside className="city-rail" aria-label="All projects">
+            <div className="detail-handle" />
             <div className="rail-head">
               <h2>{visible.length} projects</h2>
-              <button type="button" className="icon-btn" onClick={() => setListOpen(false)} aria-label="Close list">
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setListOpen(false)}
+                aria-label="Close list"
+              >
                 ×
               </button>
             </div>
             <p>With the filters above</p>
-            <ProjectList items={visible} onSelect={setSelectedId} />
+            <ProjectList items={visible} onSelect={setSelectedId} onReset={resetAll} />
           </aside>
+        )}
+
+        {showTrip && (
+          <TripChecker
+            fromId={tripFrom}
+            toId={tripTo}
+            onChange={(f, t) => {
+              setTripFrom(f)
+              setTripTo(t)
+            }}
+            onSelectProject={(id) => {
+              setSelectedId(id)
+            }}
+            onClose={() => setTripOpen(false)}
+          />
         )}
 
         {showCity && city && (
           <aside className="city-rail" aria-label={`Projects near ${city.name}`}>
+            <div className="detail-handle" />
             <div className="rail-head">
               <h2>Near {city.name}</h2>
-              <button type="button" className="icon-btn" onClick={() => chooseCity(null)} aria-label="Close city">
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => chooseCity(null)}
+                aria-label="Clear city"
+              >
                 ×
               </button>
             </div>
@@ -363,7 +515,7 @@ export default function App() {
                 WhatsApp
               </a>
             </div>
-            <ProjectList items={visible} onSelect={setSelectedId} />
+            <ProjectList items={visible} onSelect={setSelectedId} onReset={resetAll} />
           </aside>
         )}
 
@@ -382,17 +534,22 @@ export default function App() {
             <h2 id="about-title">India Infra Map</h2>
             <p className="credit">A Shenick Jain Product</p>
             <p>
-              A free, zero-login map of India’s flagship expressways, high-speed rail, metro
-              expansions, greenfield airports and mega-bridges. Tap any corridor to see its status,
-              opening window and, where a like-for-like comparison exists, how much time it saves.
+              A free, zero-login map of India’s flagship expressways, bullet train corridors, metro
+              expansions, greenfield airports and mega-bridges. Tap any corridor for status, opening
+              target, travel time saved and sources.
             </p>
             <p className="disclaimer">
-              Facts were checked on 25 Dec 2026 against agency releases (PIB, NHAI, NHSRCL, metro
-              corporations) and major news reports; each project lists its sources. Completion
-              percentages appear only where official. Opening dates are targets and can move.
+              Project facts were checked on 25 December 2026 against public agency releases and news
+              reports (note: Chennai’s Parandur airport site was formally dropped by the TN Cabinet
+              on 24 December 2026 and removed). Opening dates are announced targets and can shift.
               Map lines are approximate.
             </p>
-            <button ref={aboutClose} type="button" className="primary-btn" onClick={() => setAboutOpen(false)}>
+            <button
+              ref={aboutClose}
+              type="button"
+              className="primary-btn"
+              onClick={() => setAboutOpen(false)}
+            >
               Close
             </button>
           </div>

@@ -404,3 +404,42 @@ export function homeCardSvg(all: Project[], size: CardSize = OG_SIZE): string {
   parts.push(text(pad, 572, 'Status, opening targets and sources · free, no login', 20, { fill: MUTED }))
   return frame(size, parts.join(''))
 }
+
+export function tripCardSvg(
+  fromName: string,
+  toName: string,
+  matches: Project[],
+  all: Project[],
+  size: CardSize = SQUARE_SIZE,
+): string {
+  const pad = 64
+  const highlight = new Set(matches.map((p) => p.id))
+  const parts: string[] = [brandRow(pad, 92, '')]
+  parts.push(text(pad, 178, 'FROM → TO TRIP CHECKER', 22, { weight: 700, fill: '#3ee0ff' }))
+  const titleLines = wrapText(`${fromName} → ${toName}`, 24, 2)
+  titleLines.forEach((line, i) => parts.push(text(pad, 240 + i * 64, line, 56, { weight: 800 })))
+
+  const mapY = titleLines.length > 1 ? 350 : 290
+  const mapH = 350
+  parts.push(mapLayer({ all, highlight, box: { x: pad, y: mapY, w: size.width - pad * 2, h: mapH } }))
+
+  const listY = mapY + mapH + 56
+  if (matches.length === 0) {
+    parts.push(text(pad, listY, 'No direct flagship corridor in the current dataset.', 26, { fill: MUTED }))
+  } else {
+    matches.slice(0, 4).forEach((project, i) => {
+      const y = listY + i * 64
+      const color = CATEGORY_META[project.category].color
+      const saved = hoursSaved(project)
+      const right =
+        hasTimeComparison(project) && saved > 0
+          ? `${formatHours(project.travelTimeBeforeHours ?? 0)} → ${formatHours(project.travelTimeAfterHours ?? 0)} (saves ${formatHours(saved)})`
+          : project.status
+      parts.push(`<circle cx="${pad + 9}" cy="${y - 8}" r="9" fill="${color}"/>`)
+      parts.push(text(pad + 32, y, wrapText(project.shortName, 30, 1)[0], 26, { weight: 700 }))
+      parts.push(text(size.width - pad, y, right, 22, { fill: saved > 0 ? color : MUTED, anchor: 'end' }))
+    })
+  }
+  parts.push(text(pad, size.height - 56, 'Curated public targets & sourced comparisons · free, no login', 20, { fill: MUTED }))
+  return frame(size, parts.join(''))
+}

@@ -1,18 +1,23 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { PROJECTS } from '../data/projects'
+import { CATEGORY_META } from '../data/types'
 import { OG_SIZE, yearCardSvg } from '../lib/card'
-import { summarizeYear, TIMELINE_MAX, TIMELINE_MIN } from '../lib/timeline'
+import { formatCountdown, getUpcomingCountdowns } from '../lib/countdown'
 import { shareTargets, yearShareText } from '../lib/share'
 import { shareImage } from '../lib/shareImage'
+import { summarizeYear, TIMELINE_MAX, TIMELINE_MIN } from '../lib/timeline'
 
 interface TimeMachineProps {
   year: number | null
   onChange: (year: number | null) => void
+  onSelectProject: (id: string) => void
 }
 
-export function TimeMachine({ year, onChange }: TimeMachineProps) {
+export function TimeMachine({ year, onChange, onSelectProject }: TimeMachineProps) {
   const [playing, setPlaying] = useState(false)
   const [saved, setSaved] = useState<string | null>(null)
+  const [today] = useState(() => new Date())
+  const countdowns = useMemo(() => getUpcomingCountdowns(PROJECTS, today, 4), [today])
 
   useEffect(() => {
     if (!playing || year === null) return
@@ -53,7 +58,7 @@ export function TimeMachine({ year, onChange }: TimeMachineProps) {
   }
 
   return (
-    <section className="time-panel" aria-label="Time machine">
+    <section className="time-panel" aria-label="Time machine and opening countdown">
       <div className="time-top">
         <strong>
           India by {year}
@@ -109,6 +114,36 @@ export function TimeMachine({ year, onChange }: TimeMachineProps) {
       </div>
       {summary.newlyOpen.length > 0 && year > TIMELINE_MIN && (
         <p className="time-new">New in {year}: {summary.newlyOpen.map((p) => p.shortName).join(', ')}</p>
+      )}
+      {countdowns.length > 0 && (
+        <div className="countdown-box" aria-label="Opening soon targets">
+          <p className="countdown-title">Opening next (announced targets)</p>
+          <ul className="countdown-list">
+            {countdowns.map((item) => (
+              <li key={item.projectId}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPlaying(false)
+                    onChange(null)
+                    onSelectProject(item.projectId)
+                  }}
+                >
+                  <span>
+                    <i
+                      className="dot"
+                      style={{ background: CATEGORY_META[item.project.category].color }}
+                      aria-hidden="true"
+                    />
+                    {item.project.shortName}
+                    <em> · {item.targetLabel}</em>
+                  </span>
+                  <b>{formatCountdown(item.daysUntil)}</b>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       <div className="share-row">
         <button type="button" className="primary-btn" onClick={shareFrame}>
