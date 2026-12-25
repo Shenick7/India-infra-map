@@ -41,14 +41,35 @@ function sheetPadding(): { paddingTopLeft: [number, number]; paddingBottomRight:
 }
 
 
-/** Keeps Leaflet's size in step with the layout, e.g. when phone filter rows show or hide. */
-function SizeWatcher() {
+/**
+ * Keeps Leaflet's size in step with the layout, e.g. when phone filter rows show or hide.
+ * Until the person moves the map, the India view is refitted to the new size, so the
+ * first view never lands too small or off-centre while the page is still settling.
+ */
+function SizeWatcher({ idle }: { idle: boolean }) {
   const map = useMap()
+  const idleRef = useRef(idle)
+  useEffect(() => {
+    idleRef.current = idle
+  }, [idle])
   useEffect(() => {
     const container = map.getContainer()
-    const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }))
+    let touched = false
+    const markTouched = () => {
+      touched = true
+    }
+    container.addEventListener('pointerdown', markTouched)
+    container.addEventListener('wheel', markTouched, { passive: true })
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize({ pan: false })
+      if (!touched && idleRef.current) map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: false })
+    })
     observer.observe(container)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      container.removeEventListener('pointerdown', markTouched)
+      container.removeEventListener('wheel', markTouched)
+    }
   }, [map])
   return null
 }
@@ -132,7 +153,7 @@ export function MapView({ projects, selectedId, city, query, timeYear, onSelect 
         updateWhenZooming={false}
       />
       <TileLayer url={ESRI_REF} attribution="" keepBuffer={4} updateWhenZooming={false} />
-      <SizeWatcher />
+      <SizeWatcher idle={!selected && !city && !query.trim()} />
       <ViewController selected={selected} city={city} projects={projects} query={query} />
       {PROJECTS.map((project) => {
         const visible = visibleIds.has(project.id)
