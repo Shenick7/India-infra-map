@@ -1,6 +1,6 @@
 # Bharat Build
 
-A free, zero-login interactive map of India’s flagship upcoming and recently opened mega-infrastructure: expressways, high-speed rail, metro expansions, greenfield airports and mega-bridges.
+A free, zero-login map and directory of India’s major infrastructure: expressways, high-speed rail, regional and freight rail, metro lines, airports, bridges and ports, with sourced status, costs and targets.
 
 **Bharat Build — A Shenick Jain Product**
 
@@ -12,6 +12,19 @@ A free, zero-login interactive map of India’s flagship upcoming and recently o
 - Every project and city has its own link (`/p/:id`, `/city/:id`) with its own preview image for WhatsApp and X
 - **My City card**: pick a city and share a 1080×1080 image of the projects near it
 - **Time machine**: slide from now to 2030 and watch corridors open by their target year; share the year as an image (`/?year=2028`)
+
+## Static pages (work without JavaScript)
+
+- `/projects` directory with search, category, status, state and “near me” filters (location stays in the browser)
+- `/projects/:id` project page: key facts, approved and revised cost, original and latest target, timeline, delays and cost changes, travel calculator, limitations and sources
+- `/states` and `/states/:slug` dashboards counted from the dataset, with coverage notes instead of rankings
+- `/timeline` documented events by year, kept apart from stated targets
+- `/accountability` targets that moved and cost changes, with sources and no speculation
+- `/data` methods, confidence levels, completeness and the full source inventory
+
+## Data
+
+`src/data/projects.ts` holds map-facing facts; `src/data/records.ts` holds one verification record per project (authority, stage, costs, targets, milestones, sources, last-verified date, confidence, limitations). Costs and sources shown anywhere come only from the records. Missing figures show as “Not publicly verified”. `src/lib/records.test.ts` enforces the schema: every figure must point at a listed https source, actual events cannot be dated after the review date, “high” confidence needs an official source, and map status must match the stage.
 
 ## Stack
 
@@ -30,4 +43,4 @@ npm test
 npm run build
 ```
 
-Completion percentages are shown only where official (operational projects). Opening dates are targets and may shift with official agency updates. Map lines are approximate.
+Completion percentages are shown only where official (operational projects). Opening dates are targets and may shift with official agency updates. Map lines are indicative sketches, not surveyed alignments.
