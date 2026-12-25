@@ -192,6 +192,20 @@ input {
   font: inherit;
 }
 
+/* Leaflet 1.9 draws tiles with mix-blend-mode: plus-lighter, which adds an old zoom level's
+   tiles onto the new one while they swap, so lighter squares and lines showed across the map */
+.leaflet-container img.leaflet-tile {
+  mix-blend-mode: normal;
+}
+
+/* Desktop uses fractional zoom; a half-pixel overlap hides the hairline gaps between tiles */
+@media (min-width: 821px) {
+  .leaflet-container img.leaflet-tile {
+    width: 256.5px !important;
+    height: 256.5px !important;
+  }
+}
+
 .leaflet-control-attribution {
   background: rgba(7, 9, 13, 0.72) !important;
   color: #8b97a8 !important;

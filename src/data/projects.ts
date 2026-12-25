@@ -90,9 +90,9 @@ export const PROJECTS: Project[] = [
       'Varanasi',
     ],
     travelTimeBefore: 'Delhi → Varanasi: 8h 00m',
-    travelTimeAfter: 'Delhi → Varanasi: 3h 50m',
+    travelTimeAfter: 'Delhi → Varanasi: 3h 30m (UP CM, Nov 2026)',
     travelTimeBeforeHours: 8,
-    travelTimeAfterHours: 3.83,
+    travelTimeAfterHours: 3.5,
     highlights: [
       'Railway Minister said in November 2026 that the PM had approved the corridor.',
       'Would also cut Delhi–Lucknow to about 2h 10m.',
@@ -880,6 +880,9 @@ export const PROJECTS: Project[] = [
       '13.8 km underground section toward Nagawara is still under construction.',
       'North–south spine through central Bengaluru.',
     ],
+    sources: [
+      { label: 'Siasat: 7.5 km stretch opens to commuters (13 Nov 2026)', url: 'https://www.siasat.com/pink-lines-7-5-km-stretch-to-open-for-commuters-on-november-14-3576124/' },
+    ],
     sourceAgency: 'BMRCL',
     waypoints: [
       [12.888, 77.59],
@@ -1424,6 +1427,9 @@ export const PROJECTS: Project[] = [
       'Phase 2 Sector 10A–Mahatma Mandir opened 11 January 2026 (Phase 2 cost ₹5,384 cr).',
       'Twin-city metro now runs end to end.',
       'Airport and GIFT City–Shahpur spurs were sanctioned in 2026.',
+    ],
+    sources: [
+      { label: 'PM India: last Phase 2 stretch inaugurated (11 Jan 2026)', url: 'https://www.pmindia.gov.in/en/news_updates/pm-shares-glimpses-of-inauguration-of-phase-2-of-ahmedabad-metro' },
     ],
     sourceAgency: 'GMRC',
     waypoints: [

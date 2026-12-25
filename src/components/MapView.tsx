@@ -121,6 +121,8 @@ function ViewController({
   }, [map])
 
   useEffect(() => {
+    // A shared link (/p/…, /city/…) opens straight on its view, with no flight from all of India
+    const animate = !first.current
     if (first.current) {
       first.current = false
       if (!selected && !city && !tripProjectIds) return
@@ -130,7 +132,7 @@ function ViewController({
       map.fitBounds(boundsOf(selected.waypoints) as LatLngBoundsExpression, {
         ...pad,
         maxZoom: 12,
-        animate: true,
+        animate,
       })
       return
     }
@@ -140,7 +142,7 @@ function ViewController({
         map.fitBounds(boundsOf(tripPoints) as LatLngBoundsExpression, {
           ...pad,
           maxZoom: isMobile() ? 8 : 9,
-          animate: true,
+          animate,
         })
         return
       }
@@ -151,11 +153,11 @@ function ViewController({
         map.fitBounds(boundsOf(nearbyPoints) as LatLngBoundsExpression, {
           ...pad,
           maxZoom: isMobile() ? 8.5 : Math.min(city.zoom, 10),
-          animate: true,
+          animate,
         })
       } else {
         map.setView([city.lat, city.lng], isMobile() ? Math.min(city.zoom - 1, 9) : city.zoom, {
-          animate: true,
+          animate,
         })
       }
       return
@@ -166,12 +168,12 @@ function ViewController({
       map.fitBounds(boundsOf(points) as LatLngBoundsExpression, {
         ...pad,
         maxZoom: 10,
-        animate: true,
+        animate,
       })
       return
     }
     if (q.length === 0) {
-      map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: true })
+      map.fitBounds(INDIA_FIT, { padding: [8, 8], animate })
     }
   }, [city, map, projects, query, selected, tripProjectIds])
 
@@ -234,6 +236,9 @@ export function MapView({
         zoomSnap={narrow ? 1 : 0.25}
         zoomDelta={narrow ? 1 : 0.5}
         zoomControl={false}
+        // Jumps of more than two zoom levels go straight to the new view: Leaflet's zoom animation
+        // stretches the old tiles up to 16x, which showed giant blurry place names mid-flight
+        zoomAnimationThreshold={2}
         className="map-root"
         attributionControl
       >

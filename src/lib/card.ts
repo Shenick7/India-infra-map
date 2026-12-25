@@ -2,7 +2,7 @@ import type { City, LatLng, Project } from '../data/types'
 import { CATEGORY_META } from '../data/types'
 import { formatHours, hasTimeComparison, hoursSaved } from './filters'
 import { stateInYear, summarizeYear } from './timeline'
-import { cityPath, projectPath, SITE_URL, typeLabel } from './share'
+import { cityPath, openSummary, projectPath, SITE_URL, typeLabel } from './share'
 
 /**
  * Share cards are plain SVG strings so the same drawing code runs in the browser
@@ -304,19 +304,18 @@ export function cityCardSvg(city: City, nearby: Project[], all: Project[], size:
   const highlight = new Set(ranked.map((p) => p.id))
   const focus = ranked.flatMap((p) => linesOf(p).flat())
   const parts: string[] = [brandRow(pad, 92, cityPath(city))]
-  const open = ranked.filter((p) => p.status === 'Operational' || p.status === 'Partially Open').length
   const listMax = square ? 6 : 4
   let listX: number
   let listY: number
   if (square) {
     parts.push(text(pad, 196, `Near ${city.name}`, 60, { weight: 800 }))
-    parts.push(text(pad, 240, `${ranked.length} flagship projects · ${open} open · ${ranked.length - open} coming`, 26, { fill: MUTED }))
+    parts.push(text(pad, 240, `${ranked.length} projects · ${openSummary(ranked).replaceAll(', ', ' · ').replace('still coming', 'coming')}`, 26, { fill: MUTED }))
     parts.push(mapLayer({ all, highlight, box: { x: pad, y: 280, w: size.width - pad * 2, h: 380 }, focus: focus.length ? focus : [[city.lat, city.lng]], labels: [{ name: city.name, at: [city.lat, city.lng], anchor: 'start' }] }))
     listX = pad
     listY = 724
   } else {
     parts.push(text(pad, 196, `Near ${city.name}`, 54, { weight: 800 }))
-    parts.push(text(pad, 236, `${ranked.length} projects · ${open} open · ${ranked.length - open} coming`, 24, { fill: MUTED }))
+    parts.push(text(pad, 236, `${ranked.length} projects · ${openSummary(ranked).replaceAll(', ', ' · ').replace('still coming', 'coming')}`, 24, { fill: MUTED }))
     parts.push(mapLayer({ all, highlight, box: { x: 720, y: 48, w: 432, h: 534 }, focus: focus.length ? focus : [[city.lat, city.lng]], labels: [{ name: city.name, at: [city.lat, city.lng], anchor: 'start' }] }))
     listX = pad
     listY = 300

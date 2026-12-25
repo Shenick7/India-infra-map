@@ -51,11 +51,24 @@ export function formatShareText(project: Project): string {
   return lines.join('\n')
 }
 
+/** "1 open, 2 partly open, 3 still coming": partly open projects are never counted as open. */
+export function openSummary(projects: Project[]): string {
+  const open = projects.filter((p) => p.status === 'Operational').length
+  const partly = projects.filter((p) => p.status === 'Partially Open').length
+  const coming = projects.length - open - partly
+  return [
+    open ? `${open} open` : '',
+    partly ? `${partly} partly open` : '',
+    coming ? `${coming} still coming` : '',
+  ]
+    .filter(Boolean)
+    .join(', ')
+}
+
 export function formatCityShareText(city: City, projects: Project[]): string {
-  const open = projects.filter((p) => p.status === 'Operational' || p.status === 'Partially Open')
   return [
     `${projects.length} flagship projects near ${city.name} on Bharat Build`,
-    `${open.length} already open, ${projects.length - open.length} still coming.`,
+    `${openSummary(projects)}.`,
     '',
     cityUrl(city),
     CREDIT,
