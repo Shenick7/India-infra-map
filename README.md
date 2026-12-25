@@ -1,8 +1,8 @@
-# BharatBuild
+# Bharat Build
 
 A free, zero-login interactive map of India’s flagship upcoming and recently opened mega-infrastructure: expressways, high-speed rail, metro expansions, greenfield airports and mega-bridges.
 
-**BharatBuild — A Shenick Jain Product**
+**Bharat Build — A Shenick Jain Product**
 
 ## What it does
 

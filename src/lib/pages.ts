@@ -18,23 +18,23 @@ export function escapeAttr(value: string): string {
 
 export const HOME_META: PageMeta = {
   path: '/',
-  title: 'BharatBuild — Flagship expressways, bullet trains, metros & airports',
+  title: 'Bharat Build — Flagship expressways, bullet trains, metros & airports',
   description:
     'Free map of India’s flagship expressways, bullet train corridors, metros, new airports and mega-bridges, with status, opening targets and sources. No login.',
   image: `${SITE_URL}/og/home.png`,
-  imageAlt: 'BharatBuild: flagship corridors across India',
+  imageAlt: 'Bharat Build: flagship corridors across India',
 }
 
 export function projectMeta(project: Project): PageMeta {
   const description = `${typeLabel(project)} · ${project.status}. Opens: ${project.expectedOpening}. ${sizeLabel(
     project,
-  )} · ${project.sourceAgency}. Sources and status on BharatBuild.`
+  )} · ${project.sourceAgency}. Sources and status on Bharat Build.`
   return {
     path: projectPath(project),
-    title: `${project.name} — status, opening and sources | BharatBuild`,
+    title: `${project.name} — status, opening and sources | Bharat Build`,
     description,
     image: `${SITE_URL}/og/p/${project.id}.png`,
-    imageAlt: `${project.name} on BharatBuild`,
+    imageAlt: `${project.name} on Bharat Build`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
@@ -42,7 +42,7 @@ export function projectMeta(project: Project): PageMeta {
       url: projectUrl(project),
       description,
       dateModified: '2026-12-25',
-      isPartOf: { '@type': 'WebSite', name: 'BharatBuild', url: SITE_URL },
+      isPartOf: { '@type': 'WebSite', name: 'Bharat Build', url: SITE_URL },
     },
   }
 }
@@ -52,10 +52,10 @@ export function cityMeta(city: City, projects: Project[]): PageMeta {
   const description = `${nearby.length} flagship infrastructure projects near ${city.name}: expressways, metro, rail and airports, ranked by travel time saved.`
   return {
     path: cityPath(city),
-    title: `Infrastructure projects near ${city.name} | BharatBuild`,
+    title: `Infrastructure projects near ${city.name} | Bharat Build`,
     description,
     image: `${SITE_URL}/og/city/${city.id}.png`,
-    imageAlt: `Projects near ${city.name} on BharatBuild`,
+    imageAlt: `Projects near ${city.name} on Bharat Build`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
@@ -78,7 +78,7 @@ export function renderHead(meta: PageMeta): string {
     `<title>${escapeAttr(meta.title)}</title>`,
     `<meta name="description" content="${escapeAttr(meta.description)}" />`,
     `<link rel="canonical" href="${url}" />`,
-    `<meta property="og:site_name" content="BharatBuild" />`,
+    `<meta property="og:site_name" content="Bharat Build" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${escapeAttr(meta.title)}" />`,

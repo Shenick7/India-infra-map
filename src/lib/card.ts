@@ -215,7 +215,7 @@ function brandRow(x: number, y: number, path: string): string {
   return [
     `<defs><linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b429"/><stop offset="1" stop-color="#3ee0ff"/></linearGradient></defs>`,
     `<rect x="${x}" y="${y - 26}" width="34" height="34" rx="9" fill="url(#brand)"/>`,
-    `<text x="${x + 48}" y="${y - 4}" font-family="${FONT}" font-size="26" font-weight="700" fill="${TEXT}">BharatBuild<tspan dx="12" font-size="19" font-weight="400" fill="${MUTED}">· A Shenick Jain Product</tspan></text>`,
+    `<text x="${x + 48}" y="${y - 4}" font-family="${FONT}" font-size="26" font-weight="700" fill="${TEXT}">Bharat Build<tspan dx="12" font-size="19" font-weight="400" fill="${MUTED}">· A Shenick Jain Product</tspan></text>`,
     text(x + 48, y + 22, `${HOST}${path}`, 19, { fill: MUTED }),
   ].join('')
 }

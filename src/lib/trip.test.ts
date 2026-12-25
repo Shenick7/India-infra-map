@@ -40,6 +40,7 @@ describe('From -> To trip checker', () => {
     const text = formatTripShareText(res)
     expect(text).toContain('Delhi-NCR → Dehradun')
     expect(text).toContain('Delhi–Dehradun Expressway')
+    expect(text).toContain('on Bharat Build')
     expect(text).toContain('https://bharatbuild-in.vercel.app')
   })
 })

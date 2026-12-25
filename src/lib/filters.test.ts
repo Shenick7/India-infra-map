@@ -89,7 +89,7 @@ describe('share formatter', () => {
     expect(text).toContain('Bengaluru–Chennai Expressway')
     expect(text).toContain('6h 30m → 3h · Saves 3h 30m')
     expect(text).toContain('https://bharatbuild-in.vercel.app/p/bengaluru-chennai-expressway')
-    expect(text).toContain('BharatBuild — A Shenick Jain Product')
+    expect(text).toContain('Bharat Build — A Shenick Jain Product')
     expect(text).toContain('NHAI')
   })
 
