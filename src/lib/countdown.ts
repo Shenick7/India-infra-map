@@ -32,12 +32,6 @@ export const UPCOMING_MILESTONES: MilestoneSpec[] = [
     targetLabel: 'Aug–Sep 2027 target',
   },
   {
-    projectId: 'namma-pink',
-    milestone: 'Underground stretch',
-    targetDate: '2027-09-15',
-    targetLabel: 'Sep 2027 target',
-  },
-  {
     projectId: 'delhi-phase-4',
     milestone: 'Priority corridors',
     targetDate: '2027-12-31',
