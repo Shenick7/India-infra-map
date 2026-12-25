@@ -115,7 +115,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
           </div>
           <p className="time-caption">
             {route}
-            {note ? ` · today: ${note}` : ''}
+            {note ? ` · ${note}` : ''}
           </p>
         </section>
       )}

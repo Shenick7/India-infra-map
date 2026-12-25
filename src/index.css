@@ -276,7 +276,7 @@ input {
   padding: 0;
 }
 
-.city-rail button {
+.city-rail li > button {
   width: 100%;
   text-align: left;
   border: 0;
@@ -737,9 +737,6 @@ button.count-chip {
 .city-rail .city-share button,
 .city-rail .city-share a {
   width: auto;
-  border: 1px solid var(--line);
-  padding: 7px 12px;
-  border-radius: 999px;
 }
 
 .city-rail .city-share .primary-btn {
@@ -832,9 +829,8 @@ button.count-chip {
   position: absolute;
   z-index: 530;
   bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(440px, calc(100% - 24px));
+  left: 12px;
+  width: min(400px, calc(100% - 24px));
   border-radius: 18px;
   padding: 14px 16px;
   background: var(--panel);
@@ -905,42 +901,34 @@ button.count-chip {
   }
 }
 
-/* --- P0/P1 audit fixes (25 Dec 2026) --- */
-:root { --muted: #a7b4c6; }
-.pill, .ghost-btn, .primary-btn { min-height: 44px; display: inline-flex; align-items: center; }
-.icon-btn { width: 44px; height: 44px; flex: 0 0 auto; }
-.search { position: relative; }
-.search input { min-height: 44px; padding-right: 48px; }
-.search-clear { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); font-size: 20px; cursor: pointer; border-radius: 999px; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-.city-rail button { min-height: 44px; }
-.map-wrap { position: relative; width: 100%; height: 100%; }
-.map-loading { position: absolute; inset: 0; z-index: 450; display: grid; place-items: center; color: var(--muted); background: radial-gradient(700px 400px at 50% 40%, rgba(62,224,255,.08), transparent 60%), #0a0e14; font-size: 14px; pointer-events: none; }
-.reset-view { position: absolute; z-index: 500; top: 12px; left: 12px; min-height: 44px; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 12px; padding: 8px 12px; cursor: pointer; backdrop-filter: blur(16px); }
-.count-chip { top: 64px; }
-.legend-note { color: var(--muted); font-size: 11px; }
-.empty-state .primary-btn { margin-top: 12px; }
-.leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; background: var(--panel-solid) !important; color: var(--text) !important; border-color: var(--line) !important; }
-.filters-toggle { display: none; }
-@media (max-width: 820px) {
-  .filters-toggle { display: inline-flex; }
-  .filter-stack:not(.filters-open) .more-filters { display: none; }
-  .pill { padding: 8px 12px; }
-  /* keep attribution visible above the bottom sheet */
-  .sheet-open .leaflet-control-attribution { display: block !important; margin-bottom: min(52vh, 480px); }
-  .leaflet-bottom.leaflet-right { bottom: 8px; }
-  .sheet-open .leaflet-control-zoom { margin-bottom: min(52vh, 480px); }
-  .count-chip { top: 64px; bottom: auto; }
-  .reset-view { top: 12px; }
+/* Hide hairline gaps between tiles at fractional zoom levels */
+.leaflet-tile-container img.leaflet-tile {
+  width: 256.5px !important;
+  height: 256.5px !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hub-pin { animation: none; }
+
+/* Desktop: the time machine sits bottom-left over the sea, the legend steps aside */
+.time-on .legend {
+  display: none;
 }
-.progress-label { flex-wrap: wrap; }
-.progress-label strong { text-align: right; }
-.detail-panel, .city-rail { overflow-x: hidden; }
-.time-caption { overflow-wrap: anywhere; }
+
+/* Phone overrides for rules declared after the main phone block */
 @media (max-width: 820px) {
-  .filters-toggle { order: -1; }
-  .leaflet-control-attribution { font-size: 10px; max-width: 78vw; white-space: normal; }
+  .time-launch {
+    top: 10px;
+    bottom: auto;
+    right: 10px;
+    left: auto;
+    transform: none;
+  }
+
+  .time-panel {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    border-radius: 18px 18px 0 0;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
 }
