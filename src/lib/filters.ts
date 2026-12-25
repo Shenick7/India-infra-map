@@ -2,8 +2,23 @@ import { CITIES } from '../data/cities'
 import type { Category, City, Project, Status, YearFilter } from '../data/types'
 import { distanceToCorridorKm } from './geo'
 
+export function hasTimeComparison(project: Project): boolean {
+  return (
+    typeof project.travelTimeBeforeHours === 'number' &&
+    typeof project.travelTimeAfterHours === 'number'
+  )
+}
+
+/** Hours saved, or 0 when the project has no sourced like-for-like comparison. */
 export function hoursSaved(project: Project): number {
-  return Math.max(0, project.travelTimeBeforeHours - project.travelTimeAfterHours)
+  if (!hasTimeComparison(project)) return 0
+  return Math.max(0, (project.travelTimeBeforeHours ?? 0) - (project.travelTimeAfterHours ?? 0))
+}
+
+/** One-line summary used in lists: "Saves 3h 10m · Planned" or just the status. */
+export function listSummary(project: Project): string {
+  const saved = hoursSaved(project)
+  return saved > 0 ? `Saves ${formatHours(saved)} · ${project.status}` : project.status
 }
 
 export function formatHours(hours: number): string {
@@ -33,17 +48,21 @@ export function matchesStatus(project: Project, status: Status | 'all'): boolean
 export function matchesYear(project: Project, year: YearFilter): boolean {
   if (year === 'all') return true
   if (year === 'open') return isOpenNow(project)
-  if (year === '2026') {
-    return isOpenNow(project) || (project.openingYear !== null && project.openingYear <= 2026)
-  }
   if (year === '2027') {
     return isOpenNow(project) || (project.openingYear !== null && project.openingYear <= 2027)
   }
   return project.openingYear === null || project.openingYear >= 2028
 }
 
-function normalize(value: string): string {
+export function normalize(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
+/** True when `phrase` appears in `text` as whole words ("poona" is not in "Poonamallee"). */
+export function containsWords(text: string, phrase: string): boolean {
+  const needle = normalize(phrase)
+  if (!needle) return false
+  return ` ${normalize(text)} `.includes(` ${needle} `)
 }
 
 export function matchesSearch(project: Project, query: string): boolean {
@@ -66,15 +85,18 @@ export function matchesSearch(project: Project, query: string): boolean {
   return q.split(' ').every((token) => haystack.includes(token))
 }
 
+/** How far from a city a project's line may pass and still count as "near" it. */
 export function cityRadiusKm(project: Project): number {
   if (project.category === 'metro' || project.category === 'airport') return 70
-  return 140
+  // Short urban roads and sea links (Coastal Road, Atal Setu, Dwarka) only serve their own city.
+  if (project.lengthKm !== undefined && project.lengthKm < 40) return 40
+  return 100
 }
 
 export function projectImpactsCity(project: Project, city: City): boolean {
-  const names = [city.name, ...city.aliases].map(normalize)
-  const cityHit = [...project.keyCities, ...project.stops, ...project.states].some(
-    (value) => names.some((name) => normalize(value).includes(name) || name.includes(normalize(value))),
+  const names = [city.name, ...city.aliases]
+  const cityHit = [...project.keyCities, ...project.stops].some((value) =>
+    names.some((name) => containsWords(value, name) || containsWords(name, value)),
   )
   if (cityHit) return true
   return distanceToCorridorKm([city.lat, city.lng], project.waypoints) <= cityRadiusKm(project)
