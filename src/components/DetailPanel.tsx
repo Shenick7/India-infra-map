@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CATEGORY_META, type Project } from '../data/types'
 import { formatHours, hoursSaved } from '../lib/filters'
-import { formatShareText, shareTargets } from '../lib/share'
+import { formatShareText, projectUrl, shareTargets } from '../lib/share'
 
 interface DetailPanelProps {
   project: Project
@@ -20,7 +20,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
     const text = formatShareText(project)
     try {
       if (navigator.share) {
-        await navigator.share({ title: project.name, text })
+        await navigator.share({ title: project.name, text, url: projectUrl(project) })
         return
       }
     } catch {
@@ -57,12 +57,12 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
         <span className={`status-badge status-${project.status.replace(/\s+/g, '-').toLowerCase()}`}>
           {project.status}
         </span>
-        <span className="muted">{project.sourceAgency}</span>
+        <span className="muted">Source agency: {project.sourceAgency} · as of {project.asOf}</span>
       </div>
 
       <section className="progress-block">
         <div className="progress-label">
-          <span>Completion</span>
+          <span>Completion (estimate)</span>
           <strong>
             {project.completionPct}% <em>as of {project.asOf}</em>
           </strong>
@@ -77,7 +77,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
 
       <section className="time-block">
         <div className="progress-label">
-          <span>Travel time cut</span>
+          <span>Travel time cut (estimate)</span>
           <strong>Saves {formatHours(saved)}</strong>
         </div>
         <div className="time-row">
@@ -95,6 +95,8 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
           <b>{formatHours(project.travelTimeAfterHours)}</b>
         </div>
         <p className="time-caption">
+          Baseline vs projected: times are curated estimates, not live journey times.
+          <br />
           {project.travelTimeBefore}
           <br />
           {project.travelTimeAfter}
@@ -118,7 +120,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
 
       <dl className="meta-grid">
         <div>
-          <dt>Opens</dt>
+          <dt>Opens (target)</dt>
           <dd>{project.expectedOpening}</dd>
         </div>
         <div>
@@ -126,7 +128,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
           <dd>{project.lengthKm ? `${project.lengthKm} km` : project.capacity}</dd>
         </div>
         <div>
-          <dt>Cost</dt>
+          <dt>Cost (estimate)</dt>
           <dd>₹{project.estimatedCostCrore.toLocaleString('en-IN')} cr</dd>
         </div>
         <div>
