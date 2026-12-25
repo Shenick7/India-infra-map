@@ -43,7 +43,7 @@ export function TripChecker({
       const out = await shareImage(
         tripCardSvg(result.from.name, result.to.name, result.matches, PROJECTS, SQUARE_SIZE),
         SQUARE_SIZE,
-        `india-infra-trip-${result.from.id}-${result.to.id}.png`,
+        `bharatbuild-trip-${result.from.id}-${result.to.id}.png`,
         text,
       )
       if (out === 'downloaded') {

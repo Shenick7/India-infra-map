@@ -31,7 +31,7 @@ const YEAR_PILLS: Array<{ id: YearFilter; label: string }> = [
   { id: '2028+', label: '2028 or later' },
 ]
 
-const BASE_TITLE = 'India Infra Map — Flagship expressways, bullet trains, metros & airports'
+const BASE_TITLE = 'Bharat Build — Flagship expressways, bullet trains, metros & airports'
 
 function ProjectList({
   items,
@@ -116,9 +116,9 @@ export default function App() {
       window.history.replaceState(null, '', next)
     }
     document.title = selected
-      ? `${selected.name} — India Infra Map`
+      ? `${selected.name} — Bharat Build`
       : city
-        ? `Projects near ${city.name} — India Infra Map`
+        ? `Projects near ${city.name} — Bharat Build`
         : BASE_TITLE
   }, [selected, city, cityId, timeYear])
 
@@ -193,7 +193,7 @@ export default function App() {
       const result = await shareImage(
         cityCardSvg(city, nearby, PROJECTS, SQUARE_SIZE),
         SQUARE_SIZE,
-        `india-infra-map-${city.id}.png`,
+        `bharatbuild-${city.id}.png`,
         text,
       )
       if (result === 'downloaded') {
@@ -230,7 +230,7 @@ export default function App() {
         <div className="brand">
           <span className="brand-mark" aria-hidden="true" />
           <div>
-            <h1>India Infra Map</h1>
+            <h1>Bharat Build</h1>
             <p>A Shenick Jain Product</p>
           </div>
         </div>
@@ -531,7 +531,7 @@ export default function App() {
             aria-labelledby="about-title"
             onClick={(event) => event.stopPropagation()}
           >
-            <h2 id="about-title">India Infra Map</h2>
+            <h2 id="about-title">Bharat Build</h2>
             <p className="credit">A Shenick Jain Product</p>
             <p>
               A free, zero-login map of India’s flagship expressways, bullet train corridors, metro

@@ -92,7 +92,7 @@ export function checkTrip(projects: Project[], fromId: string, toId: string): Tr
 }
 
 export function formatTripShareText(result: TripResult): string {
-  const lines = [`${result.from.name} → ${result.to.name} on India Infra Map`]
+  const lines = [`${result.from.name} → ${result.to.name} on Bharat Build`]
   if (result.matches.length === 0) {
     lines.push('No direct flagship corridor in the current dataset yet.')
   } else {

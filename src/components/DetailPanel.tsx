@@ -39,7 +39,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
       const result = await shareImage(
         projectCardSvg(project, PROJECTS, SQUARE_SIZE),
         SQUARE_SIZE,
-        `india-infra-map-${project.id}.png`,
+        `bharatbuild-${project.id}.png`,
         text,
       )
       if (result === 'downloaded') flash('Card saved')
