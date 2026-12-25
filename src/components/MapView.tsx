@@ -41,15 +41,60 @@ function sheetPadding(): { paddingTopLeft: [number, number]; paddingBottomRight:
   }
 }
 
-/** Keeps Leaflet's size in step with the layout, e.g. when phone filter rows show or hide. */
-function SizeWatcher() {
+/**
+ * Keeps Leaflet's size in step with the layout, e.g. when phone filter rows show or hide.
+ * Until the person moves the map, the India view is refitted to the new size, so the
+ * first view never lands too small or off-centre while the page is still settling.
+ */
+function SizeWatcher({ idle }: { idle: boolean }) {
   const map = useMap()
+  const idleRef = useRef(idle)
+  useEffect(() => {
+    idleRef.current = idle
+  }, [idle])
   useEffect(() => {
     const container = map.getContainer()
-    const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }))
+    let touched = false
+    const markTouched = () => {
+      touched = true
+    }
+    container.addEventListener('pointerdown', markTouched)
+    container.addEventListener('wheel', markTouched, { passive: true })
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize({ pan: false })
+      if (!touched && idleRef.current) map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: false })
+    })
     observer.observe(container)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      container.removeEventListener('pointerdown', markTouched)
+      container.removeEventListener('wheel', markTouched)
+    }
   }, [map])
+  return null
+}
+
+/** On phones the time machine is a bottom sheet, so India is refitted into the space above it. */
+function TimeMachineFit({ on }: { on: boolean }) {
+  const map = useMap()
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current && !on) {
+      first.current = false
+      return
+    }
+    first.current = false
+    if (!isMobile()) return
+    if (on) {
+      map.fitBounds(INDIA_FIT, {
+        paddingTopLeft: [8, 8],
+        paddingBottomRight: [8, Math.round(window.innerHeight * 0.34)],
+        animate: true,
+      })
+    } else {
+      map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: true })
+    }
+  }, [map, on])
   return null
 }
 
@@ -171,6 +216,8 @@ export function MapView({
   const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
   const hitWeight = coarse ? 28 : 18
   const hitRadius = coarse ? 22 : 14
+  // Phones use whole zoom levels so map tiles draw at their native size: no seams, sharper labels
+  const narrow = typeof window !== 'undefined' && window.matchMedia?.('(max-width: 820px)').matches
 
   return (
     <div className="map-wrap">
@@ -184,8 +231,8 @@ export function MapView({
         boundsOptions={{ padding: [8, 8] }}
         minZoom={4}
         maxZoom={16}
-        zoomSnap={0.25}
-        zoomDelta={0.5}
+        zoomSnap={narrow ? 1 : 0.25}
+        zoomDelta={narrow ? 1 : 0.5}
         zoomControl={false}
         className="map-root"
         attributionControl
@@ -199,7 +246,8 @@ export function MapView({
           updateWhenZooming={false}
         />
         <TileLayer url={ESRI_REF} attribution="" keepBuffer={4} updateWhenZooming={false} />
-        <SizeWatcher />
+        <SizeWatcher idle={!selected && !city && !query.trim() && timeYear === null && !tripProjectIds} />
+        <TimeMachineFit on={timeYear !== null} />
         <ViewController
           selected={selected}
           city={city}
