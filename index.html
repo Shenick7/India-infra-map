@@ -15,7 +15,11 @@
       content="Click any glowing corridor across India — expressways, bullet trains, metros and new airports — and see how many hours it cuts from the trip."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og.jpg" />
+    <link rel="canonical" href="https://india-infra-map.vercel.app/" />
+    <meta property="og:url" content="https://india-infra-map.vercel.app/" />
+    <meta property="og:site_name" content="India Infra Map" />
+    <meta property="og:image" content="https://india-infra-map.vercel.app/og.jpg" />
+    <meta property="og:image:alt" content="India Infra Map — flagship expressways, bullet trains, metros and airports" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -25,10 +29,20 @@
       name="twitter:description"
       content="A free interactive map of India’s flagship mega-infrastructure. No login. Instant corridors, completion and time saved."
     />
+    <meta name="twitter:image" content="https://india-infra-map.vercel.app/og.jpg" />
     <meta name="theme-color" content="#07090d" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebSite","name":"India Infra Map","url":"https://india-infra-map.vercel.app/","description":"Interactive map of India flagship expressways, bullet train corridors, metro expansions and greenfield airports, with completion estimates, opening windows and travel time saved.","inLanguage":"en-IN","isAccessibleForFree":true}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="font-family:system-ui,sans-serif;padding:24px;max-width:720px;margin:auto;color:#e8eef7;background:#07090d">
+        <h1>India Infra Map</h1>
+        <p>An interactive map of India’s flagship expressways, bullet train corridors, metro expansions and greenfield airports — completion estimates, opening windows and travel time saved. This map needs JavaScript; please enable it to explore the 43 projects.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

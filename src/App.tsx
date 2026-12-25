@@ -35,7 +35,11 @@ export default function App() {
   const [year, setYear] = useState<YearFilter>('all')
   const [query, setQuery] = useState('')
   const [cityId, setCityId] = useState<string | null>(null)
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(() => {
+    const id = new URLSearchParams(window.location.search).get('project')
+    return id && PROJECTS.some((project) => project.id === id) ? id : null
+  })
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
 
   const visible = useMemo(
@@ -55,6 +59,13 @@ export default function App() {
   const city = CITIES.find((item) => item.id === cityId) ?? null
 
   useEffect(() => {
+    const url = new URL(window.location.href)
+    if (selectedId) url.searchParams.set('project', selectedId)
+    else url.searchParams.delete('project')
+    window.history.replaceState(null, '', url)
+  }, [selectedId])
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setSelectedId(null)
@@ -64,6 +75,11 @@ export default function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+
+  function resetAll() {
+    setCategory('all'); setStatus('all'); setYear('all')
+    setQuery(''); setCityId(null); setSelectedId(null)
+  }
 
   function jumpFromSearch(value: string) {
     setQuery(value)
@@ -92,37 +108,50 @@ export default function App() {
             <p>A Shenick Jain Product</p>
           </div>
         </div>
-        <label className="search">
-          <span className="sr-only">Search projects</span>
-          <input
-            value={query}
-            onChange={(event) => jumpFromSearch(event.target.value)}
-            placeholder="Search Jewar, Chennai, Bullet…"
-          />
-        </label>
+        <div className="search">
+          <label>
+            <span className="sr-only">Search projects</span>
+            <input
+              value={query}
+              onChange={(event) => jumpFromSearch(event.target.value)}
+              placeholder="Search Jewar, Chennai, Bullet…"
+              type="search"
+            />
+          </label>
+          {query && (
+            <button type="button" className="search-clear" aria-label="Clear search"
+              onClick={() => jumpFromSearch('')}>×</button>
+          )}
+        </div>
         <button type="button" className="ghost-btn about-btn" onClick={() => setAboutOpen(true)}>
           About
         </button>
       </header>
 
-      <div className="filter-stack">
+      <div className={filtersOpen ? "filter-stack filters-open" : "filter-stack"}>
         <div className="pill-row" role="tablist" aria-label="Project category">
           {CATEGORY_PILLS.map((id) => (
             <button
               key={id}
               type="button"
               className={category === id ? 'pill active' : 'pill'}
+              aria-pressed={category === id}
               onClick={() => setCategory(id)}
             >
               {id === 'all' ? 'All' : CATEGORY_META[id].label}
               <span>{counts[id]}</span>
             </button>
           ))}
+          <button type="button" className="pill filters-toggle" aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen((v) => !v)}>
+            {filtersOpen ? 'Fewer filters' : 'More filters'}
+          </button>
         </div>
-        <div className="pill-row" aria-label="Status filter">
+        <div className="pill-row more-filters" aria-label="Status filter">
           <button
             type="button"
             className={status === 'all' ? 'pill active' : 'pill'}
+            aria-pressed={status === 'all'}
             onClick={() => setStatus('all')}
           >
             All status
@@ -132,13 +161,14 @@ export default function App() {
               key={item}
               type="button"
               className={status === item ? 'pill active' : 'pill'}
+              aria-pressed={status === item}
               onClick={() => setStatus(item)}
             >
               {item}
             </button>
           ))}
         </div>
-        <div className="pill-row" aria-label="Near my city">
+        <div className="pill-row more-filters" aria-label="Near my city">
           <button
             type="button"
             className={cityId === null ? 'pill active' : 'pill'}
@@ -163,13 +193,14 @@ export default function App() {
             </button>
           ))}
         </div>
-        <div className="pill-row year-row" aria-label="Timeline">
+        <div className="pill-row year-row more-filters" aria-label="Timeline">
           <span className="year-label">India 2025 → 2030</span>
           {YEAR_PILLS.map((item) => (
             <button
               key={item.id}
               type="button"
               className={year === item.id ? 'pill active' : 'pill'}
+              aria-pressed={year === item.id}
               onClick={() => setYear(item.id)}
             >
               {item.label}
@@ -187,20 +218,36 @@ export default function App() {
           onSelect={setSelectedId}
         />
 
-        <div className="legend">
+        <div className="legend" aria-label="Map legend">
           {Object.entries(CATEGORY_META).map(([id, meta]) => (
             <span key={id}>
               <i style={{ background: meta.color }} />
               {meta.label}
             </span>
           ))}
+          <span className="legend-note">Solid open · dashed building · dotted planned</span>
         </div>
 
-        <div className="count-chip">
-          {visible.length} project{visible.length === 1 ? '' : 's'} on the map
-        </div>
+        <button type="button" className="reset-view"
+          onClick={() => window.dispatchEvent(new Event('india-infra:reset-view'))}>
+          Reset view
+        </button>
 
-        {query.trim() && !selected && !city && (
+        {!selected && !city && !query.trim() && (
+          <div className="count-chip">
+            {visible.length} project{visible.length === 1 ? '' : 's'} on the map
+          </div>
+        )}
+
+        {visible.length === 0 && (
+          <aside className="city-rail empty-state">
+            <h2>No projects match</h2>
+            <p>Try a different search or clear the filters.</p>
+            <button type="button" className="primary-btn" onClick={resetAll}>Clear all filters</button>
+          </aside>
+        )}
+
+        {query.trim() && visible.length > 0 && !selected && !city && (
           <aside className="city-rail">
             <h2>Search results</h2>
             <p>
@@ -247,7 +294,7 @@ export default function App() {
         <div className="modal-backdrop" onClick={() => setAboutOpen(false)}>
           <div
             className="modal"
-            role="dialog"
+            role="dialog" aria-modal="true"
             aria-labelledby="about-title"
             onClick={(event) => event.stopPropagation()}
           >

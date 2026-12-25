@@ -88,3 +88,17 @@ describe('share formatter', () => {
     expect(text).toContain('NHAI')
   })
 })
+
+describe('share links', () => {
+  it('includes the site deep link in text and targets', async () => {
+    const { formatShareText, projectUrl, shareTargets } = await import('./share')
+    const project = PROJECTS[0]
+    expect(projectUrl(project)).toBe(`https://india-infra-map.vercel.app/?project=${project.id}`)
+    expect(formatShareText(project)).toContain(projectUrl(project))
+    expect(decodeURIComponent(shareTargets(project).whatsapp)).toContain(projectUrl(project))
+    expect(decodeURIComponent(shareTargets(project).x)).toContain(projectUrl(project))
+  })
+  it('empty filter combination returns no projects', () => {
+    expect(filterProjects(PROJECTS, { category: 'all', status: 'all', year: 'all', query: 'zzzznope', cityId: null })).toEqual([])
+  })
+})

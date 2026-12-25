@@ -1,10 +1,11 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   CircleMarker,
   MapContainer,
   Polyline,
   TileLayer,
   Tooltip,
+  ZoomControl,
   useMap,
 } from 'react-leaflet'
 import type { LatLngBoundsExpression, LatLngExpression } from 'leaflet'
@@ -12,7 +13,14 @@ import { PROJECTS } from '../data/projects'
 import { CATEGORY_META, type City, type Project } from '../data/types'
 import { boundsOf } from '../lib/geo'
 
-const INDIA_CENTER: LatLngExpression = [22.6, 79.2]
+const INDIA_CENTER: LatLngExpression = [21.8, 78.6]
+const indiaZoom = () => (window.innerWidth >= 1600 ? 6 : 5)
+const STATUS_DASH: Record<Project['status'], string | undefined> = {
+  Operational: undefined,
+  'Partially Open': '10 6',
+  'Under Construction': '7 7',
+  Planned: '2 8',
+}
 const ESRI_BASE =
   'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
 const ESRI_REF =
@@ -46,6 +54,13 @@ function FlyController({
   query: string
 }) {
   const map = useMap()
+  const first = useRef(true)
+
+  useEffect(() => {
+    const reset = () => map.flyTo(INDIA_CENTER, indiaZoom(), { duration: 0.7 })
+    window.addEventListener('india-infra:reset-view', reset)
+    return () => window.removeEventListener('india-infra:reset-view', reset)
+  }, [map])
 
   useEffect(() => {
     const pad = sheetPadding()
@@ -64,7 +79,8 @@ function FlyController({
       map.flyToBounds(bounds, { ...pad, maxZoom: 10, duration: 0.85 })
       return
     }
-    map.flyTo(INDIA_CENTER, 5, { duration: 0.7 })
+    if (first.current) { first.current = false; return }
+    map.flyTo(INDIA_CENTER, indiaZoom(), { duration: 0.7 })
   }, [city, map, projects, query, selected])
 
   return null
@@ -75,26 +91,29 @@ export function MapView({ projects, selectedId, city, query, onSelect }: MapView
     () => PROJECTS.find((project) => project.id === selectedId) ?? null,
     [selectedId],
   )
-  const visibleIds = useMemo(() => new Set(projects.map((project) => project.id)), [projects])
+  const [tilesReady, setTilesReady] = useState(false)
 
   return (
+    <div className="map-wrap">
+    {!tilesReady && <div className="map-loading" role="status">Loading map of India…</div>}
     <MapContainer
       center={INDIA_CENTER}
-      zoom={5}
+      zoom={typeof window !== 'undefined' && window.innerWidth >= 1600 ? 6 : 5}
       minZoom={4}
       maxZoom={16}
       zoomControl={false}
       className="map-root"
       attributionControl
     >
+      <ZoomControl position="bottomright" />
       <TileLayer
+        eventHandlers={{ load: () => setTilesReady(true) }}
         url={ESRI_BASE}
         attribution="Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
       />
       <TileLayer url={ESRI_REF} attribution="" />
       <FlyController selected={selected} city={city} projects={projects} query={query} />
-      {PROJECTS.map((project) => {
-        const visible = visibleIds.has(project.id)
+      {projects.map((project) => {
         const active = selectedId === project.id
         const color = CATEGORY_META[project.category].color
         const dimmed = selectedId !== null && !active
@@ -105,7 +124,8 @@ export function MapView({ projects, selectedId, city, query, onSelect }: MapView
             pathOptions={{
               color,
               weight: active ? 6 : 3.5,
-              opacity: visible ? (dimmed ? 0.18 : 0.95) : 0.06,
+              opacity: dimmed ? 0.18 : 0.95,
+              dashArray: STATUS_DASH[project.status],
               lineCap: 'round',
               lineJoin: 'round',
               className: active ? 'corridor corridor-active' : 'corridor',
@@ -118,8 +138,7 @@ export function MapView({ projects, selectedId, city, query, onSelect }: MapView
           </Polyline>
         )
       })}
-      {PROJECTS.map((project) => {
-        const visible = visibleIds.has(project.id)
+      {projects.map((project) => {
         const active = selectedId === project.id
         const color = CATEGORY_META[project.category].color
         const pulse = project.category === 'airport' || project.category === 'hsr'
@@ -132,8 +151,8 @@ export function MapView({ projects, selectedId, city, query, onSelect }: MapView
               color: '#071018',
               weight: 1.5,
               fillColor: color,
-              fillOpacity: visible ? 0.95 : 0.12,
-              className: pulse && visible ? 'hub-pin' : undefined,
+              fillOpacity: 0.95,
+              className: pulse ? 'hub-pin' : undefined,
             }}
             eventHandlers={{
               click: () => onSelect(project.id),
@@ -146,5 +165,6 @@ export function MapView({ projects, selectedId, city, query, onSelect }: MapView
         )
       })}
     </MapContainer>
+    </div>
   )
 }
