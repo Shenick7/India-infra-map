@@ -1,7 +1,11 @@
 import { useState } from 'react'
+import { PROJECTS } from '../data/projects'
 import { CATEGORY_META, type Project } from '../data/types'
-import { formatHours, hoursSaved } from '../lib/filters'
-import { formatShareText, shareTargets } from '../lib/share'
+import { projectCardSvg, SQUARE_SIZE } from '../lib/card'
+import { formatHours, hasTimeComparison, hoursSaved } from '../lib/filters'
+import { formatShareText, projectUrl, shareTargets } from '../lib/share'
+import { shareImage, shareLink } from '../lib/shareImage'
+import { REPO_URL, splitTime } from '../lib/text'
 
 interface DetailPanelProps {
   project: Project
@@ -9,42 +13,52 @@ interface DetailPanelProps {
 }
 
 export function DetailPanel({ project, onClose }: DetailPanelProps) {
-  const [copied, setCopied] = useState(false)
-  const saved = hoursSaved(project)
-  const maxHours = Math.max(project.travelTimeBeforeHours, 0.1)
-  const afterWidth = Math.max(8, (project.travelTimeAfterHours / maxHours) * 100)
+  const [status, setStatus] = useState<string | null>(null)
   const color = CATEGORY_META[project.category].color
-  const targets = shareTargets(project)
+  const text = formatShareText(project)
+  const targets = shareTargets(text)
+  const timed = hasTimeComparison(project)
+  const before = project.travelTimeBeforeHours ?? 0
+  const after = project.travelTimeAfterHours ?? 0
+  const afterWidth = timed ? Math.max(8, (after / Math.max(before, 0.1)) * 100) : 0
+  const { route, note } = splitTime(project.travelTimeBefore)
+
+  function flash(message: string) {
+    setStatus(message)
+    window.setTimeout(() => setStatus(null), 2000)
+  }
 
   async function share() {
-    const text = formatShareText(project)
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: project.name, text })
-        return
-      }
-    } catch {
-      // Fall through to clipboard when the share sheet is dismissed or unavailable.
-    }
-    await navigator.clipboard.writeText(text)
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1800)
+    const result = await shareLink(project.name, text, projectUrl(project))
+    if (result === 'copied') flash('Link copied')
   }
 
-  async function copy() {
-    await navigator.clipboard.writeText(formatShareText(project))
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1800)
+  async function card() {
+    try {
+      const result = await shareImage(
+        projectCardSvg(project, PROJECTS, SQUARE_SIZE),
+        SQUARE_SIZE,
+        `india-infra-map-${project.id}.png`,
+        text,
+      )
+      if (result === 'downloaded') flash('Card saved')
+    } catch {
+      flash('Card not available')
+    }
   }
+
+  const correction = `${REPO_URL}/issues/new?title=${encodeURIComponent(
+    `Correction: ${project.name}`,
+  )}&body=${encodeURIComponent(`What should change, and the official source:\n\n${projectUrl(project)}`)}`
 
   return (
-    <aside className="detail-panel" aria-live="polite">
-      <div className="detail-handle" />
+    <aside className="detail-panel" aria-label={project.name}>
+      <div className="detail-handle" aria-hidden="true" />
       <header className="detail-head">
         <div>
           <p className="eyebrow" style={{ color }}>
             {CATEGORY_META[project.category].label}
-            {project.plannedTag ? ` · ${project.plannedTag}` : ''}
+            {project.plannedTag && project.status !== 'Planned' ? ` · ${project.plannedTag}` : ''}
           </p>
           <h2>{project.name}</h2>
         </div>
@@ -56,63 +70,68 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
       <div className="badge-row">
         <span className={`status-badge status-${project.status.replace(/\s+/g, '-').toLowerCase()}`}>
           {project.status}
+          {project.plannedTag && project.status === 'Planned' ? ' · DPR stage' : ''}
         </span>
         <span className="muted">{project.sourceAgency}</span>
       </div>
 
-      <section className="progress-block">
-        <div className="progress-label">
-          <span>Completion</span>
-          <strong>
-            {project.completionPct}% <em>as of {project.asOf}</em>
-          </strong>
-        </div>
-        <div className="progress-track">
-          <div
-            className="progress-fill"
-            style={{ width: `${project.completionPct}%`, background: color }}
-          />
-        </div>
-      </section>
+      {project.completionPct !== null ? (
+        <section className="progress-block">
+          <div className="progress-label">
+            <span>Completion</span>
+            <strong>{project.completionPct}%</strong>
+          </div>
+          <div className="progress-track">
+            <div
+              key={project.id}
+              className="progress-fill grow"
+              style={{ width: `${project.completionPct}%`, background: color }}
+            />
+          </div>
+        </section>
+      ) : (
+        <p className="no-figure">No official completion percentage is published for this project.</p>
+      )}
 
-      <section className="time-block">
-        <div className="progress-label">
-          <span>Travel time cut</span>
-          <strong>Saves {formatHours(saved)}</strong>
-        </div>
-        <div className="time-row">
-          <span>Before</span>
-          <div className="time-bar before">
-            <i style={{ width: '100%' }} />
+      {timed && (
+        <section className="time-block">
+          <div className="progress-label">
+            <span>Travel time cut</span>
+            <strong style={{ color }}>Saves {formatHours(hoursSaved(project))}</strong>
           </div>
-          <b>{formatHours(project.travelTimeBeforeHours)}</b>
-        </div>
-        <div className="time-row">
-          <span>After</span>
-          <div className="time-bar after">
-            <i style={{ width: `${afterWidth}%`, background: color }} />
+          <div className="time-row">
+            <span>Today</span>
+            <div className="time-bar before">
+              <i style={{ width: '100%' }} />
+            </div>
+            <b>{formatHours(before)}</b>
           </div>
-          <b>{formatHours(project.travelTimeAfterHours)}</b>
-        </div>
-        <p className="time-caption">
-          {project.travelTimeBefore}
-          <br />
-          {project.travelTimeAfter}
-        </p>
-      </section>
+          <div className="time-row">
+            <span>After</span>
+            <div className="time-bar after">
+              <i key={project.id} className="grow" style={{ width: `${afterWidth}%`, background: color }} />
+            </div>
+            <b>{formatHours(after)}</b>
+          </div>
+          <p className="time-caption">
+            {route}
+            {note ? ` · today: ${note}` : ''}
+          </p>
+        </section>
+      )}
 
       <div className="share-row">
         <button type="button" className="primary-btn" onClick={share}>
-          {copied ? 'Copied summary' : 'Share project'}
+          {status === 'Link copied' ? 'Link copied' : 'Share'}
         </button>
-        <a className="ghost-btn" href={targets.x} target="_blank" rel="noreferrer">
-          Share on X
-        </a>
         <a className="ghost-btn" href={targets.whatsapp} target="_blank" rel="noreferrer">
           WhatsApp
         </a>
-        <button type="button" className="ghost-btn" onClick={copy}>
-          Copy
+        <a className="ghost-btn" href={targets.x} target="_blank" rel="noreferrer">
+          X
+        </a>
+        <button type="button" className="ghost-btn" onClick={card}>
+          {status === 'Card saved' || status === 'Card not available' ? status : 'Image card'}
         </button>
       </div>
 
@@ -122,12 +141,16 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
           <dd>{project.expectedOpening}</dd>
         </div>
         <div>
-          <dt>{project.lengthKm ? 'Length' : 'Capacity'}</dt>
-          <dd>{project.lengthKm ? `${project.lengthKm} km` : project.capacity}</dd>
+          <dt>{project.lengthKm !== undefined ? 'Length' : 'Size'}</dt>
+          <dd>{project.lengthKm !== undefined ? `${project.lengthKm} km` : project.capacity}</dd>
         </div>
         <div>
           <dt>Cost</dt>
-          <dd>₹{project.estimatedCostCrore.toLocaleString('en-IN')} cr</dd>
+          <dd>
+            {project.estimatedCostCrore !== null
+              ? `₹${project.estimatedCostCrore.toLocaleString('en-IN')} cr`
+              : 'No official figure'}
+          </dd>
         </div>
         <div>
           <dt>States</dt>
@@ -135,14 +158,16 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
         </div>
       </dl>
 
-      <section>
-        <h3>Corridor stops</h3>
-        <ol className="stops">
-          {project.stops.map((stop) => (
-            <li key={stop}>{stop}</li>
-          ))}
-        </ol>
-      </section>
+      {project.category !== 'airport' && project.stops.length > 0 && (
+        <section>
+          <h3>Corridor stops</h3>
+          <ol className="stops">
+            {project.stops.map((stop) => (
+              <li key={stop}>{stop}</li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <ul className="highlights">
         {project.highlights.map((item) => (
@@ -150,6 +175,28 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
         ))}
       </ul>
 
+      <section className="sources">
+        <h3>Sources</h3>
+        {project.sources && project.sources.length > 0 ? (
+          <ul>
+            {project.sources.map((source) => (
+              <li key={source.url}>
+                <a href={source.url} target="_blank" rel="noreferrer">
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted">Agency: {project.sourceAgency}. No direct source link yet.</p>
+        )}
+        <p className="muted">
+          Checked {project.asOf}.{' '}
+          <a href={correction} target="_blank" rel="noreferrer">
+            Report a correction
+          </a>
+        </p>
+      </section>
     </aside>
   )
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import {
   CircleMarker,
   MapContainer,
@@ -7,34 +7,53 @@ import {
   Tooltip,
   useMap,
 } from 'react-leaflet'
-import type { LatLngBoundsExpression, LatLngExpression } from 'leaflet'
+import type { LatLngBoundsExpression } from 'leaflet'
 import { PROJECTS } from '../data/projects'
 import { CATEGORY_META, type City, type Project } from '../data/types'
 import { boundsOf } from '../lib/geo'
+import { stateInYear } from '../lib/timeline'
+import { dashFor, INDIA_FIT, SEARCH_FIT_MAX } from '../lib/mapStyle'
 
-const INDIA_CENTER: LatLngExpression = [22.6, 79.2]
 const ESRI_BASE =
   'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
 const ESRI_REF =
   'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
+
 
 interface MapViewProps {
   projects: Project[]
   selectedId: string | null
   city: City | null
   query: string
+  timeYear: number | null
   onSelect: (id: string) => void
 }
 
+function isMobile(): boolean {
+  return window.innerWidth <= 820
+}
+
 function sheetPadding(): { paddingTopLeft: [number, number]; paddingBottomRight: [number, number] } {
-  const mobile = window.innerWidth <= 820
   return {
-    paddingTopLeft: [36, 36],
-    paddingBottomRight: mobile ? [36, Math.round(window.innerHeight * 0.52)] : [420, 48],
+    paddingTopLeft: [28, 28],
+    paddingBottomRight: isMobile() ? [28, Math.round(window.innerHeight * 0.5)] : [430, 40],
   }
 }
 
-function FlyController({
+
+/** Keeps Leaflet's size in step with the layout, e.g. when phone filter rows show or hide. */
+function SizeWatcher() {
+  const map = useMap()
+  useEffect(() => {
+    const container = map.getContainer()
+    const observer = new ResizeObserver(() => map.invalidateSize({ pan: false }))
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [map])
+  return null
+}
+
+function ViewController({
   selected,
   city,
   projects,
@@ -46,43 +65,60 @@ function FlyController({
   query: string
 }) {
   const map = useMap()
+  const first = useRef(true)
 
   useEffect(() => {
+    if (first.current) {
+      first.current = false
+      if (!selected && !city) return
+    }
+    // fitBounds/setView animate small zoom changes and jump on big ones, which avoids the
+    // stretched tiles and ballooning lines that long flyTo animations produced.
     const pad = sheetPadding()
     if (selected) {
-      const bounds = boundsOf(selected.waypoints) as LatLngBoundsExpression
-      map.flyToBounds(bounds, { ...pad, maxZoom: 11, duration: 0.85 })
+      map.fitBounds(boundsOf(selected.waypoints) as LatLngBoundsExpression, {
+        ...pad,
+        maxZoom: 12,
+        animate: true,
+      })
       return
     }
     if (city) {
-      map.flyTo([city.lat, city.lng], city.zoom, { duration: 0.9 })
+      map.setView([city.lat, city.lng], city.zoom, { animate: true })
       return
     }
-    if (query.trim() && projects.length > 0) {
+    const q = query.trim()
+    if (q.length >= 2 && projects.length > 0 && projects.length <= SEARCH_FIT_MAX) {
       const points = projects.flatMap((project) => project.waypoints)
-      const bounds = boundsOf(points) as LatLngBoundsExpression
-      map.flyToBounds(bounds, { ...pad, maxZoom: 10, duration: 0.85 })
+      map.fitBounds(boundsOf(points) as LatLngBoundsExpression, { ...pad, maxZoom: 10, animate: true })
       return
     }
-    map.flyTo(INDIA_CENTER, 5, { duration: 0.7 })
+    if (q.length === 0) {
+      map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: true })
+    }
   }, [city, map, projects, query, selected])
 
   return null
 }
 
-export function MapView({ projects, selectedId, city, query, onSelect }: MapViewProps) {
+export function MapView({ projects, selectedId, city, query, timeYear, onSelect }: MapViewProps) {
   const selected = useMemo(
     () => PROJECTS.find((project) => project.id === selectedId) ?? null,
     [selectedId],
   )
   const visibleIds = useMemo(() => new Set(projects.map((project) => project.id)), [projects])
+  const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
+  const hitWeight = coarse ? 26 : 16
+  const hitRadius = coarse ? 20 : 12
 
   return (
     <MapContainer
-      center={INDIA_CENTER}
-      zoom={5}
+      bounds={INDIA_FIT}
+      boundsOptions={{ padding: [8, 8] }}
       minZoom={4}
       maxZoom={16}
+      zoomSnap={0.25}
+      zoomDelta={0.5}
       zoomControl={false}
       className="map-root"
       attributionControl
@@ -90,34 +126,56 @@ export function MapView({ projects, selectedId, city, query, onSelect }: MapView
       <TileLayer
         url={ESRI_BASE}
         attribution="Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
+        keepBuffer={4}
+        updateWhenZooming={false}
       />
-      <TileLayer url={ESRI_REF} attribution="" />
-      <FlyController selected={selected} city={city} projects={projects} query={query} />
+      <TileLayer url={ESRI_REF} attribution="" keepBuffer={4} updateWhenZooming={false} />
+      <SizeWatcher />
+      <ViewController selected={selected} city={city} projects={projects} query={query} />
       {PROJECTS.map((project) => {
         const visible = visibleIds.has(project.id)
         const active = selectedId === project.id
         const color = CATEGORY_META[project.category].color
         const dimmed = selectedId !== null && !active
+        const timeState = timeYear !== null ? stateInYear(project, timeYear) : null
+        const dash =
+          timeState === 'open'
+            ? undefined
+            : timeState === 'partial'
+              ? '10 7'
+              : timeState === 'coming'
+                ? '2 8'
+                : dashFor(project.status)
+        let opacity = visible ? (dimmed ? 0.18 : 0.95) : 0.06
+        if (visible && timeState === 'coming') opacity = dimmed ? 0.1 : 0.28
+        const positions = project.segments ?? project.waypoints
         return (
           <Polyline
-            key={project.id}
-            positions={project.waypoints}
+            key={`${project.id}-${timeState ?? 'live'}`}
+            positions={positions}
             pathOptions={{
               color,
               weight: active ? 6 : 3.5,
-              opacity: visible ? (dimmed ? 0.18 : 0.95) : 0.06,
+              opacity,
+              dashArray: dash,
               lineCap: 'round',
               lineJoin: 'round',
-              className: active ? 'corridor corridor-active' : 'corridor',
+              className: active ? 'corridor corridor-active' : timeState === 'open' ? 'corridor corridor-lit' : 'corridor',
+              interactive: false,
             }}
-            eventHandlers={{
-              click: () => onSelect(project.id),
-            }}
-          >
-            <Tooltip sticky>{project.shortName}</Tooltip>
-          </Polyline>
+          />
         )
       })}
+      {PROJECTS.filter((project) => visibleIds.has(project.id)).map((project) => (
+        <Polyline
+          key={`${project.id}-hit`}
+          positions={project.segments ?? project.waypoints}
+          pathOptions={{ color: '#000', weight: hitWeight, opacity: 0, lineCap: 'round' }}
+          eventHandlers={{ click: () => onSelect(project.id) }}
+        >
+          <Tooltip sticky>{project.shortName}</Tooltip>
+        </Polyline>
+      ))}
       {PROJECTS.map((project) => {
         const visible = visibleIds.has(project.id)
         const active = selectedId === project.id
@@ -134,17 +192,24 @@ export function MapView({ projects, selectedId, city, query, onSelect }: MapView
               fillColor: color,
               fillOpacity: visible ? 0.95 : 0.12,
               className: pulse && visible ? 'hub-pin' : undefined,
+              interactive: false,
             }}
-            eventHandlers={{
-              click: () => onSelect(project.id),
-            }}
-          >
-            <Tooltip direction="top" offset={[0, -6]}>
-              {project.shortName}
-            </Tooltip>
-          </CircleMarker>
+          />
         )
       })}
+      {PROJECTS.filter((project) => visibleIds.has(project.id)).map((project) => (
+        <CircleMarker
+          key={`${project.id}-pin-hit`}
+          center={project.pin}
+          radius={hitRadius}
+          pathOptions={{ stroke: false, fillColor: '#000', fillOpacity: 0 }}
+          eventHandlers={{ click: () => onSelect(project.id) }}
+        >
+          <Tooltip direction="top" offset={[0, -8]}>
+            {project.shortName}
+          </Tooltip>
+        </CircleMarker>
+      ))}
     </MapContainer>
   )
 }
