@@ -37,7 +37,7 @@ function isMobile(): boolean {
 function sheetPadding(): { paddingTopLeft: [number, number]; paddingBottomRight: [number, number] } {
   return {
     paddingTopLeft: [28, 28],
-    paddingBottomRight: isMobile() ? [28, Math.round(window.innerHeight * 0.5)] : [430, 40],
+    paddingBottomRight: isMobile() ? [28, Math.round(window.innerHeight * 0.56)] : [430, 40],
   }
 }
 
