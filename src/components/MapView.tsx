@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
+import L from 'leaflet'
 import {
   CircleMarker,
   MapContainer,
@@ -105,7 +106,12 @@ function ViewController({
       return
     }
     if (city) {
-      map.setView([city.lat, city.lng], city.zoom, { animate: true })
+      // Keep the city in the part of the map that the city panel does not cover:
+      // above the bottom sheet on phones, left of the side panel on desktop.
+      const offset = isMobile() ? L.point(0, Math.round(window.innerHeight * 0.22)) : L.point(170, 0)
+      const cityPoint = map.project([city.lat, city.lng], city.zoom)
+      const center = map.unproject(cityPoint.add(offset), city.zoom)
+      map.setView(center, city.zoom, { animate: true })
       return
     }
     const q = query.trim()
