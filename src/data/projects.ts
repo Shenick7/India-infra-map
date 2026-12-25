@@ -283,8 +283,8 @@ export const PROJECTS: Project[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: '2027 (Tamil Nadu balance works)',
-    openingYear: 2027,
+    expectedOpening: 'Full road early 2028 (reported Sep 2026)',
+    openingYear: 2028,
     lengthKm: 263,
     estimatedCostCrore: 17000,
     states: ['Karnataka', 'Andhra Pradesh', 'Tamil Nadu'],
@@ -310,6 +310,7 @@ export const PROJECTS: Project[] = [
     ],
     sources: [
       { label: 'The Hans India: 100 km open', url: 'https://www.thehansindia.com/karnataka/100-km-of-bengaluruchennai-expressway-now-open-to-traffic-1091562' },
+      { label: 'OneIndia: full road likely early 2028 (Sep 2026)', url: 'https://www.oneindia.com/chennai/chennai-bengaluru-in-3-hours-expressway-may-not-be-fully-ready-before-2028-8200183.html' },
     ],
     sourceAgency: 'NHAI',
     waypoints: [
@@ -856,7 +857,7 @@ export const PROJECTS: Project[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Underground stretch September 2027',
+    expectedOpening: 'Underground stretch 2027 (target; reports differ on the month)',
     openingYear: 2027,
     lengthKm: 21.25,
     estimatedCostCrore: 11000,

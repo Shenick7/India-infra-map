@@ -17,7 +17,8 @@ import { TripChecker } from './components/TripChecker'
 import { cityCardSvg, SQUARE_SIZE } from './lib/card'
 import { countByCategory, filterProjects, listSummary, projectsNearCity } from './lib/filters'
 import { buildRoute, parseRoute } from './lib/route'
-import { cityUrl, formatCityShareText, shareTargets } from './lib/share'
+import { cityUrl, formatCityShareText, shareTargets, SITE_URL } from './lib/share'
+import { delayLabel, formatDelaysShareText, promiseRows } from './lib/promises'
 import { shareImage, shareLink } from './lib/shareImage'
 import { checkTrip } from './lib/trip'
 import './index.css'
@@ -87,6 +88,8 @@ export default function App() {
   const [tripTo, setTripTo] = useState('ahmedabad')
   const [aboutOpen, setAboutOpen] = useState(false)
   const [listOpen, setListOpen] = useState(false)
+  const [delaysOpen, setDelaysOpen] = useState(false)
+  const delayRows = useMemo(() => promiseRows(PROJECTS), [])
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [cityStatus, setCityStatus] = useState<string | null>(null)
   const aboutClose = useRef<HTMLButtonElement>(null)
@@ -212,8 +215,9 @@ export default function App() {
   const showSearch = query.trim().length > 0 && !selected && !city && !showTrip
   const showCity = Boolean(city && !selected && !showTrip)
   const showList = listOpen && !selected && !city && !showSearch && !showTrip
-  const showEmpty = visible.length === 0 && !showSearch && !showList && !showCity && !showTrip && !selected
-  const sheetOpen = Boolean(selected || showCity || showSearch || showList || showTrip || showEmpty)
+  const showDelays = delaysOpen && !listOpen && !selected && !city && !showSearch && !showTrip
+  const showEmpty = visible.length === 0 && !showSearch && !showList && !showDelays && !showCity && !showTrip && !selected
+  const sheetOpen = Boolean(selected || showCity || showSearch || showList || showDelays || showTrip || showEmpty)
   const cityText = city ? formatCityShareText(city, visible) : ''
   const cityTotal = city ? projectsNearCity(PROJECTS, city.id).length : 0
 
@@ -433,6 +437,19 @@ export default function App() {
           </button>
           <button
             type="button"
+            className="count-chip delays-chip"
+            aria-expanded={showDelays}
+            onClick={() => {
+              setDelaysOpen((open) => !open)
+              setListOpen(false)
+              setSelectedId(null)
+              setTripOpen(false)
+            }}
+          >
+            Promised vs now
+          </button>
+          <button
+            type="button"
             className="reset-view"
             onClick={() => window.dispatchEvent(new Event('india-infra:reset-view'))}
           >
@@ -471,6 +488,62 @@ export default function App() {
               {visible.length} match{visible.length === 1 ? '' : 'es'} for “{query.trim()}”
             </p>
             <ProjectList items={visible} onSelect={setSelectedId} onReset={resetAll} />
+          </aside>
+        )}
+
+        {showDelays && (
+          <aside className="city-rail" aria-label="Promised vs now">
+            <div className="detail-handle" />
+            <div className="rail-head">
+              <h2>Promised vs now</h2>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setDelaysOpen(false)}
+                aria-label="Close promised vs now"
+              >
+                ×
+              </button>
+            </div>
+            <p>Each project’s earlier promised date beside today’s, with sources. Longest delay first.</p>
+            <div className="share-row">
+              <a
+                className="ghost-btn"
+                href={shareTargets(formatDelaysShareText(delayRows, `${SITE_URL}/`)).whatsapp}
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp
+              </a>
+              <a
+                className="ghost-btn"
+                href={shareTargets(formatDelaysShareText(delayRows, `${SITE_URL}/`)).x}
+                target="_blank"
+                rel="noreferrer"
+              >
+                X
+              </a>
+            </div>
+            <ul>
+              {delayRows.map(({ entry, project }) => (
+                <li key={project.id}>
+                  <button type="button" onClick={() => setSelectedId(project.id)}>
+                    <strong>
+                      <CategoryIcon
+                        category={project.category}
+                        color={CATEGORY_META[project.category].color}
+                        size={14}
+                      />
+                      {project.shortName}
+                    </strong>
+                    <span>
+                      Promised {entry.promisedLabel} · {entry.nowLabel}
+                    </span>
+                    <span className="late">{delayLabel(entry)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </aside>
         )}
 

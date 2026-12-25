@@ -10,6 +10,7 @@ import { CITIES } from '../src/data/cities'
 import { PROJECTS } from '../src/data/projects'
 import { cityCardSvg, homeCardSvg, OG_SIZE, projectCardSvg } from '../src/lib/card'
 import { projectsNearCity } from '../src/lib/filters'
+import { buildIcs, icsPath, milestoneFor } from '../src/lib/ics'
 import {
   applyHead,
   cityMeta,
@@ -42,13 +43,20 @@ mkdirSync(join(dist, 'p'), { recursive: true })
 mkdirSync(join(dist, 'city'), { recursive: true })
 mkdirSync(join(dist, 'og', 'p'), { recursive: true })
 mkdirSync(join(dist, 'og', 'city'), { recursive: true })
+mkdirSync(join(dist, 'ics'), { recursive: true })
 
 writeFileSync(join(dist, 'index.html'), applyHead(template, HOME_META))
 png(homeCardSvg(PROJECTS, OG_SIZE), join(dist, 'og', 'home.png'))
 
+let reminders = 0
 for (const project of PROJECTS) {
   writeFileSync(join(dist, 'p', `${project.id}.html`), applyHead(template, projectMeta(project)))
   png(projectCardSvg(project, PROJECTS, OG_SIZE), join(dist, 'og', 'p', `${project.id}.png`))
+  const milestone = milestoneFor(project.id)
+  if (milestone && project.status !== 'Operational') {
+    writeFileSync(join(dist, icsPath(project.id).slice(1)), buildIcs(project, milestone))
+    reminders += 1
+  }
 }
 
 for (const city of CITIES) {
@@ -80,5 +88,5 @@ writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS))
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
-  `prerender: ${PROJECTS.length} project pages, ${CITIES.length} city pages, directory, insights, ${PROJECTS.length + CITIES.length + 1} preview images, sitemap and robots.txt`,
+  `prerender: ${PROJECTS.length} project pages, ${CITIES.length} city pages, directory, insights, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, sitemap and robots.txt`,
 )
