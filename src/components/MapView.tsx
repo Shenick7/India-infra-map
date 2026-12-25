@@ -108,7 +108,7 @@ function ViewController({
     if (city) {
       // Keep the city in the part of the map that the city panel does not cover:
       // above the bottom sheet on phones, left of the side panel on desktop.
-      const offset = isMobile() ? L.point(0, Math.round(window.innerHeight * 0.22)) : L.point(170, 0)
+      const offset = isMobile() ? L.point(0, Math.round(window.innerHeight * 0.15)) : L.point(170, 0)
       const cityPoint = map.project([city.lat, city.lng], city.zoom)
       const center = map.unproject(cityPoint.add(offset), city.zoom)
       map.setView(center, city.zoom, { animate: true })
