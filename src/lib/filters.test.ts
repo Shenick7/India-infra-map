@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { PROJECTS } from '../data/projects'
 import {
+  containsWords,
   filterProjects,
+  formatHours,
+  hasTimeComparison,
   hoursSaved,
+  listSummary,
   matchesSearch,
   matchesYear,
   projectsNearCity,
@@ -78,13 +82,86 @@ describe('combined filters', () => {
 })
 
 describe('share formatter', () => {
-  it('builds a punchy summary with time saved and credit', () => {
+  it('builds a summary with time saved, a link back and the credit', () => {
     const project = PROJECTS.find((item) => item.id === 'bengaluru-chennai-expressway')
     expect(project).toBeDefined()
     const text = formatShareText(project!)
     expect(text).toContain('Bengaluru–Chennai Expressway')
-    expect(text).toContain('Saves 3h 30m')
+    expect(text).toContain('6h 30m → 3h · Saves 3h 30m')
+    expect(text).toContain('https://india-infra-map.vercel.app/p/bengaluru-chennai-expressway')
     expect(text).toContain('India Infra Map — A Shenick Jain Product')
     expect(text).toContain('NHAI')
+  })
+
+  it('calls bridges bridges and skips time lines without a sourced comparison', () => {
+    const pamban = PROJECTS.find((item) => item.id === 'pamban-bridge')!
+    const text = formatShareText(pamban)
+    expect(text).toContain('Bridge · Operational')
+    expect(text).not.toContain('Airport')
+    expect(text).not.toContain('Saves')
+  })
+
+  it('does not repeat the Planned status', () => {
+    const hsr = PROJECTS.find((item) => item.id === 'delhi-varanasi-hsr')!
+    expect(formatShareText(hsr)).not.toContain('Planned · Planned')
+  })
+})
+
+describe('city matching uses whole words and sensible radii', () => {
+  const ids = (cityId: string) => projectsNearCity(PROJECTS, cityId).map((p) => p.id)
+
+  it('does not put Chennai projects under Pune because of "Poonamallee"', () => {
+    const pune = ids('pune')
+    expect(pune).toContain('pune-line-3')
+    expect(pune).not.toContain('chennai-c4')
+    expect(pune).not.toContain('chennai-mysuru-hsr')
+  })
+
+  it('does not put Mumbai city roads under Pune', () => {
+    const pune = ids('pune')
+    expect(pune).not.toContain('atal-setu')
+    expect(pune).not.toContain('coastal-road-mumbai')
+    expect(ids('mumbai')).toEqual(expect.arrayContaining(['atal-setu', 'coastal-road-mumbai', 'mahsr']))
+  })
+
+  it('does not put Chennai Metro under Ambur because of "Perambur"', () => {
+    const ambur = ids('ambur')
+    expect(ambur).toContain('bengaluru-chennai-expressway')
+    expect(ambur).not.toContain('chennai-c3')
+    expect(ambur).not.toContain('bengaluru-mysuru-expressway')
+  })
+
+  it('matches whole words only', () => {
+    expect(containsWords('Poonamallee Bypass', 'poona')).toBe(false)
+    expect(containsWords('Perambur', 'ambur')).toBe(false)
+    expect(containsWords('Ambur / Vellore', 'Vellore')).toBe(true)
+    expect(containsWords('Delhi-NCR', 'Delhi')).toBe(true)
+  })
+
+  it('every city finds at least one project', () => {
+    for (const cityId of ['bengaluru', 'mumbai', 'delhi', 'chennai', 'hyderabad', 'kolkata', 'pune', 'ahmedabad', 'lucknow', 'jaipur', 'kochi', 'ambur']) {
+      expect(ids(cityId).length).toBeGreaterThan(0)
+    }
+  })
+})
+
+describe('time saved', () => {
+  it('is 0 and hidden from lists when no like-for-like comparison is sourced', () => {
+    const vizag = PROJECTS.find((p) => p.id === 'bhogapuram-airport')!
+    expect(hasTimeComparison(vizag)).toBe(false)
+    expect(hoursSaved(vizag)).toBe(0)
+    expect(listSummary(vizag)).toBe('Operational')
+  })
+
+  it('compares the bullet train with the fastest train today', () => {
+    const mahsr = PROJECTS.find((p) => p.id === 'mahsr')!
+    expect(formatHours(hoursSaved(mahsr))).toBe('3h 18m')
+    expect(listSummary(mahsr)).toBe('Saves 3h 18m · Under Construction')
+  })
+
+  it('formats hours and minutes', () => {
+    expect(formatHours(0.5)).toBe('30m')
+    expect(formatHours(2)).toBe('2h')
+    expect(formatHours(5.42)).toBe('5h 25m')
   })
 })
