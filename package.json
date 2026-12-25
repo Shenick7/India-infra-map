@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run prerender",
     "lint": "oxlint src",
     "typecheck": "tsc -b --pretty false",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prerender": "vite build --ssr scripts/prerender.ts --outDir .prerender --emptyOutDir --logLevel warn && node .prerender/prerender.js"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
@@ -18,6 +19,7 @@
     "react-leaflet": "^5.0.0"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@types/leaflet": "^1.9.23",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

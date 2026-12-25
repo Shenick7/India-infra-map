@@ -1,0 +1,18 @@
+{
+  "name": "India Infra Map",
+  "short_name": "India Infra",
+  "description": "Free interactive map of India’s flagship expressways, bullet train corridors, metro expansions, greenfield airports and mega-bridges.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090d",
+  "theme_color": "#07090d",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

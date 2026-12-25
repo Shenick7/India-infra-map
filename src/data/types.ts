@@ -6,9 +6,14 @@ export type Status =
   | 'Under Construction'
   | 'Planned'
 
-export type YearFilter = 'all' | 'open' | '2026' | '2027' | '2028+'
+export type YearFilter = 'all' | 'open' | '2027' | '2028+'
 
 export type LatLng = [number, number]
+
+export interface Source {
+  label: string
+  url: string
+}
 
 export interface Project {
   id: string
@@ -17,23 +22,31 @@ export interface Project {
   category: Category
   status: Status
   plannedTag?: 'Planned / DPR'
-  completionPct: number
+  /** Only set when a figure is official (100 for operational projects). null = no official % published. */
+  completionPct: number | null
   asOf: string
   expectedOpening: string
   openingYear: number | null
   lengthKm?: number
   capacity?: string
-  estimatedCostCrore: number
+  /** null when no official or well-reported figure was found. */
+  estimatedCostCrore: number | null
   states: string[]
   keyCities: string[]
   stops: string[]
-  travelTimeBefore: string
-  travelTimeAfter: string
-  travelTimeBeforeHours: number
-  travelTimeAfterHours: number
+  /** Before/after times are only set when a like-for-like, sourced comparison exists. */
+  travelTimeBefore?: string
+  travelTimeAfter?: string
+  travelTimeBeforeHours?: number
+  travelTimeAfterHours?: number
   highlights: string[]
   sourceAgency: string
+  sources?: Source[]
+  /** Overrides the category label in share text, e.g. "Bridge". */
+  typeLabel?: string
   waypoints: LatLng[]
+  /** Separate lines to draw when one project has several corridors. */
+  segments?: LatLng[][]
   pin: LatLng
 }
 
