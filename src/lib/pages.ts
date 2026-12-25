@@ -10,6 +10,8 @@ export interface PageMeta {
   image: string
   imageAlt: string
   jsonLd?: object
+  /** Canonical path when it differs from `path` (map deep links point to the project page). */
+  canonical?: string
 }
 
 export function escapeAttr(value: string): string {
@@ -31,6 +33,7 @@ export function projectMeta(project: Project): PageMeta {
   )} · ${project.sourceAgency}. Sources and status on Bharat Build.`
   return {
     path: projectPath(project),
+    canonical: `/projects/${project.id}`,
     title: `${project.name} — status, opening and sources | Bharat Build`,
     description,
     image: `${SITE_URL}/og/p/${project.id}.png`,
@@ -74,10 +77,11 @@ export function cityMeta(city: City, projects: Project[]): PageMeta {
 /** Replaces the head tags between the SEO markers in index.html. */
 export function renderHead(meta: PageMeta): string {
   const url = `${SITE_URL}${meta.path === '/' ? '/' : meta.path}`
+  const canonical = meta.canonical ? `${SITE_URL}${meta.canonical}` : url
   const tags = [
     `<title>${escapeAttr(meta.title)}</title>`,
     `<meta name="description" content="${escapeAttr(meta.description)}" />`,
-    `<link rel="canonical" href="${url}" />`,
+    `<link rel="canonical" href="${canonical}" />`,
     `<meta property="og:site_name" content="Bharat Build" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:url" content="${url}" />`,
@@ -111,11 +115,12 @@ export function applyHead(template: string, meta: PageMeta): string {
   return `${template.slice(0, start + SEO_START.length)}\n    ${renderHead(meta)}\n    ${template.slice(end)}`
 }
 
-export function sitemapXml(projects: Project[]): string {
+/** Map deep links (/p/:id) are left out: their canonical page is /projects/:id. */
+export function sitemapXml(_projects: Project[], extraPaths: string[] = []): string {
   const urls = [
     `${SITE_URL}/`,
+    ...extraPaths.map((path) => `${SITE_URL}${path}`),
     ...CITIES.map((city) => cityUrl(city)),
-    ...projects.map((project) => projectUrl(project)),
   ]
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

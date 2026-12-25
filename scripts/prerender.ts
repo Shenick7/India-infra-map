@@ -10,7 +10,20 @@ import { CITIES } from '../src/data/cities'
 import { PROJECTS } from '../src/data/projects'
 import { cityCardSvg, homeCardSvg, OG_SIZE, projectCardSvg } from '../src/lib/card'
 import { projectsNearCity } from '../src/lib/filters'
+import { slugify } from '../src/lib/insights'
 import { applyHead, cityMeta, HOME_META, projectMeta, robotsTxt, sitemapXml } from '../src/lib/pages'
+import { STATIC_CSS, STATIC_JS } from '../src/lib/staticAssets'
+import {
+  accountabilityPage,
+  dataPage,
+  directoryPage,
+  mapFallback,
+  projectPage,
+  statePage,
+  staticPaths,
+  statesIndexPage,
+  timelinePage,
+} from '../src/lib/staticPages'
 
 const root = resolve(process.cwd())
 const dist = join(root, 'dist')
@@ -33,25 +46,57 @@ mkdirSync(join(dist, 'city'), { recursive: true })
 mkdirSync(join(dist, 'og', 'p'), { recursive: true })
 mkdirSync(join(dist, 'og', 'city'), { recursive: true })
 
-writeFileSync(join(dist, 'index.html'), applyHead(template, HOME_META))
+/** Puts readable HTML inside #root so map pages work without JavaScript and for crawlers. */
+function withFallback(html: string, fallback: string): string {
+  const marker = '<div id="root"></div>'
+  if (!html.includes(marker)) throw new Error('index.html is missing the root element')
+  return html.replace(marker, `<div id="root">${fallback}</div>`)
+}
+
+writeFileSync(join(dist, 'index.html'), withFallback(applyHead(template, HOME_META), mapFallback(PROJECTS)))
 png(homeCardSvg(PROJECTS, OG_SIZE), join(dist, 'og', 'home.png'))
 
 for (const project of PROJECTS) {
-  writeFileSync(join(dist, 'p', `${project.id}.html`), applyHead(template, projectMeta(project)))
+  writeFileSync(
+    join(dist, 'p', `${project.id}.html`),
+    withFallback(applyHead(template, projectMeta(project)), mapFallback(PROJECTS, project)),
+  )
   png(projectCardSvg(project, PROJECTS, OG_SIZE), join(dist, 'og', 'p', `${project.id}.png`))
 }
 
 for (const city of CITIES) {
-  writeFileSync(join(dist, 'city', `${city.id}.html`), applyHead(template, cityMeta(city, PROJECTS)))
+  writeFileSync(
+    join(dist, 'city', `${city.id}.html`),
+    withFallback(applyHead(template, cityMeta(city, PROJECTS)), mapFallback(projectsNearCity(PROJECTS, city.id))),
+  )
   png(
     cityCardSvg(city, projectsNearCity(PROJECTS, city.id), PROJECTS, OG_SIZE),
     join(dist, 'og', 'city', `${city.id}.png`),
   )
 }
 
-writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS))
+// Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
+mkdirSync(join(dist, 'projects'), { recursive: true })
+mkdirSync(join(dist, 'states'), { recursive: true })
+writeFileSync(join(dist, 'static.css'), STATIC_CSS)
+writeFileSync(join(dist, 'static.js'), STATIC_JS)
+writeFileSync(join(dist, 'projects.html'), directoryPage(PROJECTS))
+for (const project of PROJECTS) {
+  writeFileSync(join(dist, 'projects', `${project.id}.html`), projectPage(project))
+}
+const states = [...new Set(PROJECTS.flatMap((project) => project.states))]
+writeFileSync(join(dist, 'states.html'), statesIndexPage(PROJECTS))
+for (const state of states) {
+  writeFileSync(join(dist, 'states', `${slugify(state)}.html`), statePage(PROJECTS, state))
+}
+writeFileSync(join(dist, 'timeline.html'), timelinePage(PROJECTS))
+writeFileSync(join(dist, 'accountability.html'), accountabilityPage(PROJECTS))
+writeFileSync(join(dist, 'data.html'), dataPage(PROJECTS))
+
+writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, staticPaths(PROJECTS)))
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
-  `prerender: ${PROJECTS.length} project pages, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, sitemap and robots.txt`,
+  `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ` +
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, sitemap and robots.txt`,
 )

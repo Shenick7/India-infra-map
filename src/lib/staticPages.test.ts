@@ -1,0 +1,110 @@
+import { describe, expect, it } from 'vitest'
+import { PROJECTS } from '../data/projects'
+import { sitemapXml } from './pages'
+import {
+  accountabilityPage,
+  dataPage,
+  directoryPage,
+  esc,
+  mapFallback,
+  projectPage,
+  statePage,
+  staticPaths,
+  statesIndexPage,
+  statusBadge,
+  timelinePage,
+} from './staticPages'
+
+function text(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+}
+
+describe('static pages', () => {
+  it('escapes HTML in data', () => {
+    expect(esc('<a href="x">&</a>')).toBe('&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;')
+  })
+
+  it('shows status with words, not colour alone', () => {
+    for (const s of ['Operational', 'Partially Open', 'Under Construction', 'Planned'] as const) {
+      expect(text(statusBadge(s))).toContain(s)
+    }
+  })
+
+  it('lists every project in the directory with a link to its page', () => {
+    const html = directoryPage(PROJECTS)
+    for (const p of PROJECTS) expect(html).toContain(`href="/projects/${p.id}"`)
+    expect(html).toContain('<link rel="canonical" href="https://bharatbuild-in.vercel.app/projects" />')
+    expect(html).toContain('never sent or stored')
+  })
+
+  it('writes a complete project page with sources and honest gaps', () => {
+    for (const p of PROJECTS) {
+      const html = projectPage(p)
+      expect(html, p.id).toContain(`<h1>${esc(p.name)}</h1>`)
+      expect(html, p.id).toContain('Districts served')
+      expect(html, p.id).toContain('Not publicly verified')
+      expect(html, p.id).toContain('Indicative sketch, not a surveyed alignment')
+      expect(html, p.id).toContain(`/projects/${p.id}`)
+      for (const s of p.sources ?? []) expect(html, p.id).toContain(esc(s.url))
+    }
+  })
+
+  it('never shows an estimated completion percentage', () => {
+    for (const p of PROJECTS.filter((x) => x.completionPct === null)) {
+      expect(projectPage(p)).not.toMatch(/<dd>\d{1,2}%<\/dd>/)
+    }
+  })
+
+  it('warns that proposed or unbuilt projects are not open in the calculator', () => {
+    const planned = PROJECTS.find((p) => p.status === 'Planned')!
+    expect(projectPage(planned)).toContain('This project is not open yet')
+    const open = PROJECTS.find((p) => p.status === 'Operational')!
+    expect(projectPage(open)).not.toContain('This project is not open yet')
+  })
+
+  it('labels estimated journey times as estimates', () => {
+    const mahsr = PROJECTS.find((p) => p.id === 'mahsr')!
+    expect(projectPage(mahsr)).toContain('Bharat Build estimate, not an official figure')
+    const ganga = PROJECTS.find((p) => p.id === 'ganga-expressway')!
+    expect(projectPage(ganga)).toContain('Official figure')
+  })
+
+  it('explains coverage limits on state pages instead of ranking', () => {
+    expect(statesIndexPage(PROJECTS)).toContain('No ranking is implied')
+    expect(statePage(PROJECTS, 'Tamil Nadu')).toContain('Tamil Nadu: tracked infrastructure')
+  })
+
+  it('separates timeline events from targets', () => {
+    const html = timelinePage(PROJECTS)
+    expect(html).toContain('What happened')
+    expect(html).toContain('Stated targets (projections, not events)')
+  })
+
+  it('does not imply wrongdoing on the accountability page', () => {
+    expect(accountabilityPage(PROJECTS)).toContain('does not by itself indicate corruption')
+  })
+
+  it('publishes the source inventory and completeness table', () => {
+    const html = dataPage(PROJECTS)
+    expect(html).toContain('Data completeness')
+    expect(html).toContain('Source inventory')
+  })
+
+  it('gives map pages readable fallback content', () => {
+    const html = mapFallback(PROJECTS, PROJECTS[0])
+    expect(html).toContain(PROJECTS[0].name)
+    expect(html).toContain('href="/projects"')
+  })
+
+  it('puts static pages in the sitemap and leaves out map deep links', () => {
+    const xml = sitemapXml(PROJECTS, staticPaths(PROJECTS))
+    expect(xml).toContain('<loc>https://bharatbuild-in.vercel.app/projects/mahsr</loc>')
+    expect(xml).toContain('<loc>https://bharatbuild-in.vercel.app/states/tamil-nadu</loc>')
+    expect(xml).not.toContain('/p/mahsr')
+    const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
+    expect(new Set(locs).size).toBe(locs.length)
+  })
+})
