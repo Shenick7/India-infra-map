@@ -1488,6 +1488,7 @@ input[type="search"]::-webkit-search-decoration {
   .state-select select {
     min-height: 44px;
   }
+}
 
 /* Promised vs now and Remind me */
 .late {
