@@ -75,6 +75,30 @@ function SizeWatcher({ idle }: { idle: boolean }) {
   return null
 }
 
+/** On phones the time machine is a bottom sheet, so India is refitted into the space above it. */
+function TimeMachineFit({ on }: { on: boolean }) {
+  const map = useMap()
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current && !on) {
+      first.current = false
+      return
+    }
+    first.current = false
+    if (!isMobile()) return
+    if (on) {
+      map.fitBounds(INDIA_FIT, {
+        paddingTopLeft: [8, 8],
+        paddingBottomRight: [8, Math.round(window.innerHeight * 0.34)],
+        animate: true,
+      })
+    } else {
+      map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: true })
+    }
+  }, [map, on])
+  return null
+}
+
 function ViewController({
   selected,
   city,
@@ -159,7 +183,8 @@ export function MapView({ projects, selectedId, city, query, timeYear, onSelect 
         updateWhenZooming={false}
       />
       <TileLayer url={ESRI_REF} attribution="" keepBuffer={4} updateWhenZooming={false} />
-      <SizeWatcher idle={!selected && !city && !query.trim()} />
+      <SizeWatcher idle={!selected && !city && !query.trim() && timeYear === null} />
+      <TimeMachineFit on={timeYear !== null} />
       <ViewController selected={selected} city={city} projects={projects} query={query} />
       {PROJECTS.map((project) => {
         const visible = visibleIds.has(project.id)
