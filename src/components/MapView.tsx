@@ -108,6 +108,8 @@ export function MapView({ projects, selectedId, city, query, timeYear, onSelect 
   )
   const visibleIds = useMemo(() => new Set(projects.map((project) => project.id)), [projects])
   const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
+  // Phones use whole zoom levels so map tiles are drawn at their native size (no seams, sharper text)
+  const narrow = typeof window !== 'undefined' && window.matchMedia?.('(max-width: 820px)').matches
   const hitWeight = coarse ? 26 : 16
   const hitRadius = coarse ? 20 : 12
 
@@ -117,8 +119,8 @@ export function MapView({ projects, selectedId, city, query, timeYear, onSelect 
       boundsOptions={{ padding: [8, 8] }}
       minZoom={4}
       maxZoom={16}
-      zoomSnap={0.25}
-      zoomDelta={0.5}
+      zoomSnap={narrow ? 1 : 0.25}
+      zoomDelta={narrow ? 1 : 0.5}
       zoomControl={false}
       className="map-root"
       attributionControl
