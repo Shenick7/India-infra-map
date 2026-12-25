@@ -1,6 +1,7 @@
 import { CITIES } from '../data/cities'
-import type { Category, City, Project, Status, YearFilter } from '../data/types'
+import { CATEGORY_ORDER, type Category, type City, type Project, type Status, type YearFilter } from '../data/types'
 import { distanceToCorridorKm } from './geo'
+import { RECORDS } from '../data/records'
 
 export function hasTimeComparison(project: Project): boolean {
   return (
@@ -15,10 +16,21 @@ export function hoursSaved(project: Project): number {
   return Math.max(0, (project.travelTimeBeforeHours ?? 0) - (project.travelTimeAfterHours ?? 0))
 }
 
+/** True when the before/after times are a Bharat Build estimate rather than an official or reported figure. */
+export function isTimeEstimate(project: Pick<Project, 'id'>): boolean {
+  return (RECORDS[project.id]?.travelTime.basis ?? 'estimate') === 'estimate'
+}
+
+/** "Saves 3h 10m" for sourced figures, "Saves ~3h 10m (est.)" for estimates. */
+export function savesLabel(project: Project, verb = 'Saves'): string {
+  const saved = formatHours(hoursSaved(project))
+  return isTimeEstimate(project) ? `${verb} ~${saved} (est.)` : `${verb} ${saved}`
+}
+
 /** One-line summary used in lists: "Saves 3h 10m · Planned" or just the status. */
 export function listSummary(project: Project): string {
   const saved = hoursSaved(project)
-  return saved > 0 ? `Saves ${formatHours(saved)} · ${project.status}` : project.status
+  return saved > 0 ? `${savesLabel(project)} · ${project.status}` : project.status
 }
 
 export function formatHours(hours: number): string {
@@ -87,7 +99,7 @@ export function matchesSearch(project: Project, query: string): boolean {
 
 /** How far from a city a project's line may pass and still count as "near" it. */
 export function cityRadiusKm(project: Project): number {
-  if (project.category === 'metro' || project.category === 'airport') return 70
+  if (project.category === 'metro' || project.category === 'airport' || project.category === 'port') return 70
   // Short urban roads and sea links (Coastal Road, Atal Setu, Dwarka) only serve their own city.
   if (project.lengthKm !== undefined && project.lengthKm < 40) return 40
   return 100
@@ -116,6 +128,17 @@ export interface FilterState {
   year: YearFilter
   query: string
   cityId: string | null
+  /** State or union territory name, exactly as listed in project.states. */
+  state?: string | null
+}
+
+export function matchesState(project: Project, state: string | null | undefined): boolean {
+  return !state || project.states.includes(state)
+}
+
+/** Every state or UT named by at least one project, alphabetically. */
+export function allStates(projects: Project[]): string[] {
+  return [...new Set(projects.flatMap((project) => project.states))].sort((a, b) => a.localeCompare(b))
 }
 
 export function filterProjects(projects: Project[], filters: FilterState): Project[] {
@@ -125,6 +148,7 @@ export function filterProjects(projects: Project[], filters: FilterState): Proje
   return cityFiltered.filter(
     (project) =>
       matchesCategory(project, filters.category) &&
+      matchesState(project, filters.state) &&
       matchesStatus(project, filters.status) &&
       matchesYear(project, filters.year) &&
       matchesSearch(project, filters.query),
@@ -132,11 +156,9 @@ export function filterProjects(projects: Project[], filters: FilterState): Proje
 }
 
 export function countByCategory(projects: Project[]): Record<Category | 'all', number> {
-  return {
-    all: projects.length,
-    expressway: projects.filter((p) => p.category === 'expressway').length,
-    hsr: projects.filter((p) => p.category === 'hsr').length,
-    metro: projects.filter((p) => p.category === 'metro').length,
-    airport: projects.filter((p) => p.category === 'airport').length,
+  const counts = { all: projects.length } as Record<Category | 'all', number>
+  for (const category of CATEGORY_ORDER) {
+    counts[category] = projects.filter((p) => p.category === category).length
   }
+  return counts
 }

@@ -1,6 +1,6 @@
 import type { City, LatLng, Project } from '../data/types'
 import { CATEGORY_META } from '../data/types'
-import { formatHours, hasTimeComparison, hoursSaved } from './filters'
+import { formatHours, hasTimeComparison, hoursSaved, savesLabel } from './filters'
 import { stateInYear, summarizeYear } from './timeline'
 import { cityPath, openSummary, projectPath, SITE_URL, typeLabel } from './share'
 
@@ -240,7 +240,7 @@ function timeBars(x: number, y: number, w: number, project: Project): string {
   const color = CATEGORY_META[project.category].color
   const afterW = Math.max(10, (after / Math.max(before, 0.1)) * w)
   return [
-    text(x, y, `Saves ${formatHours(hoursSaved(project))}`, 52, { weight: 800, fill: color }),
+    text(x, y, savesLabel(project), 52, { weight: 800, fill: color }),
     text(x, y + 46, 'Today', 20, { fill: MUTED }),
     `<rect x="${x + 90}" y="${y + 30}" width="${w - 90}" height="16" rx="8" fill="rgba(232,238,247,0.30)"/>`,
     text(x + w + 14, y + 46, formatHours(before), 22, { weight: 700 }),
@@ -326,7 +326,7 @@ export function cityCardSvg(city: City, nearby: Project[], all: Project[], size:
     parts.push(`<circle cx="${listX + 9}" cy="${y - 8}" r="9" fill="${color}"/>`)
     parts.push(text(listX + 32, y, wrapText(project.shortName, square ? 32 : 26, 1)[0], 28, { weight: 700 }))
     const saved = hoursSaved(project)
-    parts.push(text(square ? size.width - pad : 690, y, saved > 0 ? `saves ${formatHours(saved)}` : project.status.toLowerCase(), 24, { fill: saved > 0 ? color : MUTED, anchor: 'end' }))
+    parts.push(text(square ? size.width - pad : 690, y, saved > 0 ? savesLabel(project, 'saves') : project.status.toLowerCase(), 24, { fill: saved > 0 ? color : MUTED, anchor: 'end' }))
   })
   if (ranked.length > listMax) {
     parts.push(text(listX + 32, listY + listMax * 54, `+ ${ranked.length - listMax} more on the map`, 22, { fill: MUTED }))
@@ -384,6 +384,7 @@ export function homeCardSvg(all: Project[], size: CardSize = OG_SIZE): string {
     hsr: all.filter((p) => p.category === 'hsr').length,
     metro: all.filter((p) => p.category === 'metro').length,
     airport: all.filter((p) => p.category === 'airport').length,
+    other: all.filter((p) => ['rail', 'bridge', 'port'].includes(p.category)).length,
   }
   const parts: string[] = [brandRow(pad, 92, '')]
   parts.push(mapLayer({ all, highlight: new Set(), box: { x: 640, y: 40, w: 520, h: 550 }, styleFor }))
@@ -393,7 +394,8 @@ export function homeCardSvg(all: Project[], size: CardSize = OG_SIZE): string {
     ['Expressways', counts.expressway, CATEGORY_META.expressway.color],
     ['Bullet train corridors', counts.hsr, CATEGORY_META.hsr.color],
     ['Metro lines', counts.metro, CATEGORY_META.metro.color],
-    ['Airports & bridges', counts.airport, CATEGORY_META.airport.color],
+    ['Airports', counts.airport, CATEGORY_META.airport.color],
+    ['Rail, bridges & ports', counts.other, CATEGORY_META.rail.color],
   ]
   rows.forEach(([label, n, color], i) => {
     const y = 360 + i * 46
@@ -432,7 +434,7 @@ export function tripCardSvg(
       const saved = hoursSaved(project)
       const right =
         hasTimeComparison(project) && saved > 0
-          ? `${formatHours(project.travelTimeBeforeHours ?? 0)} → ${formatHours(project.travelTimeAfterHours ?? 0)} (saves ${formatHours(saved)})`
+          ? `${formatHours(project.travelTimeBeforeHours ?? 0)} → ${formatHours(project.travelTimeAfterHours ?? 0)} (${savesLabel(project, 'saves')})`
           : project.status
       parts.push(`<circle cx="${pad + 9}" cy="${y - 8}" r="9" fill="${color}"/>`)
       parts.push(text(pad + 32, y, wrapText(project.shortName, 30, 1)[0], 26, { weight: 700 }))

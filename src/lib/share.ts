@@ -1,6 +1,6 @@
 import type { City, Project } from '../data/types'
 import { CATEGORY_META } from '../data/types'
-import { formatHours, hasTimeComparison, hoursSaved } from './filters'
+import { formatHours, hasTimeComparison, savesLabel } from './filters'
 import { summarizeYear } from './timeline'
 
 export const SITE_URL = 'https://bharatbuild-in.vercel.app'
@@ -42,7 +42,7 @@ export function formatShareText(project: Project): string {
     lines.push(
       `${formatHours(project.travelTimeBeforeHours ?? 0)} → ${formatHours(
         project.travelTimeAfterHours ?? 0,
-      )} · Saves ${formatHours(hoursSaved(project))}`,
+      )} · ${savesLabel(project)}`,
     )
   }
   lines.push(`Opens: ${project.expectedOpening}`)

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { PROJECTS } from '../data/projects'
 import { CATEGORY_META } from '../data/types'
 import { SQUARE_SIZE, tripCardSvg } from '../lib/card'
-import { formatHours, hasTimeComparison, hoursSaved } from '../lib/filters'
+import { formatHours, hasTimeComparison, hoursSaved, isTimeEstimate, savesLabel } from '../lib/filters'
 import { shareTargets, SITE_URL } from '../lib/share'
 import { shareImage, shareLink } from '../lib/shareImage'
 import { checkTrip, formatTripShareText, POPULAR_TRIPS, TRIP_PLACES } from '../lib/trip'
@@ -140,7 +140,11 @@ export function TripChecker({
           {result.bestTimeSaver && result.maxHoursSaved > 0 && (
             <div className="trip-hero">
               <span>Fastest cut on this route</span>
-              <strong>Saves up to {formatHours(result.maxHoursSaved)}</strong>
+              <strong>
+                Saves up to {isTimeEstimate(result.bestTimeSaver) ? '~' : ''}
+                {formatHours(result.maxHoursSaved)}
+                {isTimeEstimate(result.bestTimeSaver) ? ' (est.)' : ''}
+              </strong>
               <small>
                 via {result.bestTimeSaver.shortName} (
                 {formatHours(result.bestTimeSaver.travelTimeBeforeHours ?? 0)} →{' '}
@@ -177,7 +181,7 @@ export function TripChecker({
                     </strong>
                     <span>
                       {hasTime && saved > 0
-                        ? `${formatHours(project.travelTimeBeforeHours ?? 0)} → ${formatHours(project.travelTimeAfterHours ?? 0)} · Saves ${formatHours(saved)} · ${project.status}`
+                        ? `${formatHours(project.travelTimeBeforeHours ?? 0)} → ${formatHours(project.travelTimeAfterHours ?? 0)} · ${savesLabel(project)} · ${project.status}`
                         : `${project.status} · ${project.expectedOpening}`}
                     </span>
                   </button>
