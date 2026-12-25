@@ -123,6 +123,16 @@ export default function App() {
     }
   }
 
+  function resetAll() {
+    setCategory('all')
+    setStatus('all')
+    setYear('all')
+    setQuery('')
+    setCityId(null)
+    setSelectedId(null)
+    setListOpen(false)
+  }
+
   function chooseCity(id: string | null) {
     setCityId(id)
     setSelectedId(null)
@@ -152,10 +162,11 @@ export default function App() {
     }
   }
 
-  const showSearch = query.trim().length > 0 && !selected && !city
+  const showSearch = query.trim().length > 0 && visible.length > 0 && !selected && !city
   const showCity = city && !selected
-  const showList = listOpen && !selected && !city && !showSearch
-  const sheetOpen = Boolean(selected || showCity || showSearch || showList)
+  const showList = listOpen && visible.length > 0 && !selected && !city && !showSearch
+  const showEmpty = visible.length === 0 && !selected
+  const sheetOpen = Boolean(selected || showCity || showSearch || showList || showEmpty)
   const cityText = city ? formatCityShareText(city, projectsNearCity(PROJECTS, city.id)) : ''
 
   return (
@@ -175,16 +186,23 @@ export default function App() {
             <p>A Shenick Jain Product</p>
           </div>
         </div>
-        <label className="search">
-          <span className="sr-only">Search projects</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => jumpFromSearch(event.target.value)}
-            placeholder="Search Jewar, Chennai, Bullet…"
-            enterKeyHint="search"
-          />
-        </label>
+        <div className="search">
+          <label>
+            <span className="sr-only">Search projects</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => jumpFromSearch(event.target.value)}
+              placeholder="Search Jewar, Chennai, Bullet…"
+              enterKeyHint="search"
+            />
+          </label>
+          {query && (
+            <button type="button" className="search-clear" aria-label="Clear search" onClick={() => jumpFromSearch('')}>
+              ×
+            </button>
+          )}
+        </div>
         <button type="button" className="ghost-btn about-btn" onClick={() => setAboutOpen(true)}>
           About
         </button>
@@ -316,7 +334,25 @@ export default function App() {
           {visible.length} project{visible.length === 1 ? '' : 's'} · {listOpen ? 'Hide list' : 'List'}
         </button>
 
+        <button
+          type="button"
+          className="reset-view"
+          onClick={() => window.dispatchEvent(new Event('india-infra:reset-view'))}
+        >
+          Reset view
+        </button>
+
         <TimeMachine year={timeYear} onChange={setTimeYear} />
+
+        {showEmpty && (
+          <aside className="city-rail empty-state" aria-label="No matches">
+            <h2>No projects match</h2>
+            <p>Try a different search or clear the filters.</p>
+            <button type="button" className="primary-btn" onClick={resetAll}>
+              Clear all filters
+            </button>
+          </aside>
+        )}
 
         {showSearch && (
           <aside className="city-rail" aria-label="Search results">

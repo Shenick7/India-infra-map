@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import {
   CircleMarker,
   MapContainer,
   Polyline,
   TileLayer,
+  ZoomControl,
   Tooltip,
   useMap,
 } from 'react-leaflet'
@@ -114,6 +115,12 @@ function ViewController({
   const first = useRef(true)
 
   useEffect(() => {
+    const reset = () => map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: true })
+    window.addEventListener('india-infra:reset-view', reset)
+    return () => window.removeEventListener('india-infra:reset-view', reset)
+  }, [map])
+
+  useEffect(() => {
     if (first.current) {
       first.current = false
       if (!selected && !city) return
@@ -163,8 +170,15 @@ export function MapView({ projects, selectedId, city, query, timeYear, onSelect 
   const narrow = typeof window !== 'undefined' && window.matchMedia?.('(max-width: 820px)').matches
   const hitWeight = coarse ? 26 : 16
   const hitRadius = coarse ? 20 : 12
+  const [tilesReady, setTilesReady] = useState(false)
 
   return (
+    <div className="map-wrap">
+      {!tilesReady && (
+        <div className="map-loading" role="status">
+          Loading map of India…
+        </div>
+      )}
     <MapContainer
       bounds={INDIA_FIT}
       boundsOptions={{ padding: [8, 8] }}
@@ -176,7 +190,9 @@ export function MapView({ projects, selectedId, city, query, timeYear, onSelect 
       className="map-root"
       attributionControl
     >
+      <ZoomControl position="bottomright" />
       <TileLayer
+        eventHandlers={{ load: () => setTilesReady(true) }}
         url={ESRI_BASE}
         attribution="Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
         keepBuffer={4}
@@ -265,5 +281,6 @@ export function MapView({ projects, selectedId, city, query, timeYear, onSelect 
         </CircleMarker>
       ))}
     </MapContainer>
+    </div>
   )
 }

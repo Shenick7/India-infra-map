@@ -12,11 +12,14 @@ export interface RouteState {
 export function parseRoute(pathname: string, search: string): RouteState {
   const state: RouteState = { projectId: null, cityId: null, year: null }
   const clean = pathname.replace(/\.html$/, '').replace(/\/+$/, '')
+  const params = new URLSearchParams(search)
   const project = clean.match(/^\/p\/([a-z0-9-]+)$/)
-  if (project && PROJECTS.some((p) => p.id === project[1])) state.projectId = project[1]
+  // Older shared links used /?project=<id>; they open the same project.
+  const projectId = project ? project[1] : params.get('project')
+  if (projectId && PROJECTS.some((p) => p.id === projectId)) state.projectId = projectId
   const city = clean.match(/^\/city\/([a-z0-9-]+)$/)
   if (city && CITIES.some((c) => c.id === city[1])) state.cityId = city[1]
-  const yearRaw = new URLSearchParams(search).get('year')
+  const yearRaw = params.get('year')
   if (yearRaw && /^\d{4}$/.test(yearRaw)) {
     const year = Number(yearRaw)
     if (year >= TIMELINE_MIN && year <= TIMELINE_MAX) state.year = year

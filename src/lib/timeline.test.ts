@@ -43,6 +43,11 @@ describe('routes', () => {
     expect(parseRoute('/city/ambur', '?year=2028')).toEqual({ projectId: null, cityId: 'ambur', year: 2028 })
   })
 
+  it('still opens older ?project= links', () => {
+    expect(parseRoute('/', '?project=mahsr')).toEqual({ projectId: 'mahsr', cityId: null, year: null })
+    expect(parseRoute('/', '?project=parandur-airport').projectId).toBeNull()
+  })
+
   it('ignores unknown ids and out-of-range years', () => {
     expect(parseRoute('/p/not-a-project', '?year=1999')).toEqual({ projectId: null, cityId: null, year: null })
     expect(parseRoute('/', '?year=abcd').year).toBeNull()

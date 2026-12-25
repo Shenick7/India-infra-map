@@ -165,3 +165,18 @@ describe('time saved', () => {
     expect(formatHours(5.42)).toBe('5h 25m')
   })
 })
+
+describe('share links', () => {
+  it('includes the site deep link in text and targets', async () => {
+    const { formatShareText, projectUrl, shareTargets } = await import('./share')
+    const project = PROJECTS[0]
+    expect(projectUrl(project)).toBe(`https://india-infra-map.vercel.app/p/${project.id}`)
+    const text = formatShareText(project)
+    expect(text).toContain(projectUrl(project))
+    expect(decodeURIComponent(shareTargets(text).whatsapp)).toContain(projectUrl(project))
+    expect(decodeURIComponent(shareTargets(text).x)).toContain(projectUrl(project))
+  })
+  it('empty filter combination returns no projects', () => {
+    expect(filterProjects(PROJECTS, { category: 'all', status: 'all', year: 'all', query: 'zzzznope', cityId: null })).toEqual([])
+  })
+})
