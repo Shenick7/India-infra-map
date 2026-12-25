@@ -1021,3 +1021,11 @@ button.count-chip {
     display: none;
   }
 }
+
+.sheet-open .leaflet-control-zoom {
+  display: none;
+}
+
+.icon-btn {
+  flex: 0 0 auto;
+}
