@@ -188,8 +188,23 @@ input {
 }
 
 .leaflet-container {
-  background: #0a0e14;
+  /* sea colour under the Natural Earth land layer */
+  background: #1b1e22;
   font: inherit;
+}
+
+/* Leaflet 1.9 draws tiles with mix-blend-mode: plus-lighter, which adds an old zoom level's
+   tiles onto the new one while they swap, so lighter squares and lines showed across the map */
+.leaflet-container img.leaflet-tile {
+  mix-blend-mode: normal;
+}
+
+/* Desktop uses fractional zoom; a half-pixel overlap hides the hairline gaps between tiles */
+@media (min-width: 821px) {
+  .leaflet-container img.leaflet-tile {
+    width: 256.5px !important;
+    height: 256.5px !important;
+  }
 }
 
 .leaflet-control-attribution {
@@ -1371,4 +1386,80 @@ input[type="search"]::-webkit-search-decoration {
     max-height: min(64vh, 520px);
     overflow-y: auto;
   }
+}
+
+/* Promised vs now and Remind me */
+.late {
+  color: #ff9f7a;
+}
+
+.city-rail li button .late {
+  color: #ff9f7a;
+  font-weight: 600;
+}
+
+.promise-block {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 159, 122, 0.06);
+}
+
+.promise-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0 0;
+}
+
+.promise-grid dt {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.promise-grid dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.promise-grid small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.promise-grid a,
+.promise-block .muted {
+  color: var(--muted);
+}
+
+.promise-block .muted {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+.remind-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 10px 0 4px;
+  padding: 0 14px;
+  border: 1px solid rgba(62, 224, 255, 0.35);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  background: rgba(62, 224, 255, 0.08);
+}
+
+.remind-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
 }

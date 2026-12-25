@@ -64,7 +64,7 @@ export const CATEGORY_META: Record<
   { label: string; short: string; color: string }
 > = {
   expressway: { label: 'Expressways', short: 'Expressway', color: '#f0b429' },
-  hsr: { label: 'Bullet Train', short: 'HSR', color: '#3ee0ff' },
+  hsr: { label: 'Bullet Train', short: 'Bullet train', color: '#3ee0ff' },
   metro: { label: 'Metro', short: 'Metro', color: '#3dffa8' },
   airport: { label: 'Airports & Bridges', short: 'Airport', color: '#c084fc' },
 }

@@ -7,6 +7,8 @@ import { formatHours, hasTimeComparison, hoursSaved } from '../lib/filters'
 import { formatShareText, projectUrl, shareTargets } from '../lib/share'
 import { shareImage, shareLink } from '../lib/shareImage'
 import { REPO_URL, splitTime } from '../lib/text'
+import { delayLabel, promiseFor } from '../lib/promises'
+import { icsPath, milestoneFor } from '../lib/ics'
 
 interface DetailPanelProps {
   project: Project
@@ -23,6 +25,8 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
   const after = project.travelTimeAfterHours ?? 0
   const afterWidth = timed ? Math.max(8, (after / Math.max(before, 0.1)) * 100) : 0
   const { route, note } = splitTime(project.travelTimeBefore)
+  const promise = promiseFor(project.id)
+  const milestone = project.status !== 'Operational' ? milestoneFor(project.id) : undefined
 
   function flash(message: string) {
     setStatus(message)
@@ -136,6 +140,47 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
           {status === 'Card saved' || status === 'Card not available' ? status : 'Image card'}
         </button>
       </div>
+
+      {milestone && (
+        <a className="remind-btn" href={icsPath(project.id)} download={`bharatbuild-${project.id}.ics`}>
+          <span aria-hidden="true">🔔</span> Remind me · {milestone.targetLabel}
+        </a>
+      )}
+
+      {promise && (
+        <section className="promise-block" aria-label="Promised versus now">
+          <div className="progress-label">
+            <span>Promised vs now</span>
+            <strong className="late">{delayLabel(promise)}</strong>
+          </div>
+          <dl className="promise-grid">
+            <div>
+              <dt>Promised</dt>
+              <dd>
+                {promise.promisedLabel}
+                <small>
+                  {promise.promisedBy} ·{' '}
+                  <a href={promise.promisedSource.url} target="_blank" rel="noreferrer">
+                    {promise.promisedSource.label}
+                  </a>
+                </small>
+              </dd>
+            </div>
+            <div>
+              <dt>{promise.nowKind === 'opened' ? 'Opened' : 'Now'}</dt>
+              <dd>
+                {promise.nowLabel}
+                <small>
+                  <a href={promise.nowSource.url} target="_blank" rel="noreferrer">
+                    {promise.nowSource.label}
+                  </a>
+                </small>
+              </dd>
+            </div>
+          </dl>
+          {promise.scopeNote && <p className="muted">{promise.scopeNote}</p>}
+        </section>
+      )}
 
       <dl className="meta-grid">
         <div>

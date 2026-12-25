@@ -1,24 +1,87 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   CircleMarker,
+  GeoJSON,
   MapContainer,
+  Pane,
   Polyline,
   TileLayer,
   Tooltip,
   ZoomControl,
   useMap,
+  useMapEvents,
 } from 'react-leaflet'
-import type { LatLngBoundsExpression, LeafletEvent } from 'leaflet'
+import type { LatLngBoundsExpression, LeafletEvent, PathOptions } from 'leaflet'
+import type { Feature, FeatureCollection } from 'geojson'
 import { PROJECTS } from '../data/projects'
 import { CATEGORY_META, type City, type Project } from '../data/types'
 import { boundsOf } from '../lib/geo'
 import { stateInYear } from '../lib/timeline'
-import { dashFor, INDIA_FIT, SEARCH_FIT_MAX } from '../lib/mapStyle'
+import { dashFor, INDIA_FIT, SEARCH_FIT_MAX, showDetailTiles } from '../lib/mapStyle'
 
 const ESRI_BASE =
   'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
 const ESRI_REF =
   'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
+
+/**
+ * Land and borders drawn from Natural Earth's India point of view (public domain), so
+ * India's border matches the Survey of India's map. Esri's own boundary view is never shown
+ * over Jammu and Kashmir, Ladakh or Arunachal Pradesh.
+ */
+function IndiaBasemap() {
+  const [data, setData] = useState<FeatureCollection | null>(null)
+  useEffect(() => {
+    let live = true
+    fetch('/geo/south-asia.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (live && json) setData(json as FeatureCollection)
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [])
+  if (!data) return null
+  const style = (feature?: Feature): PathOptions => {
+    const india = Boolean(feature?.properties?.india)
+    return {
+      fillColor: india ? '#34383e' : '#2a2d31',
+      fillOpacity: 1,
+      color: india ? '#7d8796' : '#454a52',
+      weight: india ? 1.3 : 0.8,
+      interactive: false,
+    }
+  }
+  return (
+    <Pane name="basemap" style={{ zIndex: 150 }}>
+      <GeoJSON data={data} style={style} interactive={false} />
+    </Pane>
+  )
+}
+
+/** Street-level Esri tiles only where they can't show a disputed border (see showDetailTiles). */
+function DetailTiles({ onReady }: { onReady: () => void }) {
+  const map = useMap()
+  const [on, setOn] = useState(() => showDetailTiles(map.getZoom(), map.getBounds()))
+  useMapEvents({
+    moveend: () => setOn(showDetailTiles(map.getZoom(), map.getBounds())),
+    zoomend: () => setOn(showDetailTiles(map.getZoom(), map.getBounds())),
+  })
+  useEffect(() => {
+    if (!on) onReady()
+  }, [on, onReady])
+  if (!on) return null
+  return (
+    <TileLayer
+      eventHandlers={{ load: onReady }}
+      url={ESRI_BASE}
+      keepBuffer={4}
+      updateWhenZooming={false}
+    />
+  )
+}
 
 interface MapViewProps {
   projects: Project[]
@@ -121,6 +184,8 @@ function ViewController({
   }, [map])
 
   useEffect(() => {
+    // A shared link (/p/…, /city/…) opens straight on its view, with no flight from all of India
+    const animate = !first.current
     if (first.current) {
       first.current = false
       if (!selected && !city && !tripProjectIds) return
@@ -130,7 +195,7 @@ function ViewController({
       map.fitBounds(boundsOf(selected.waypoints) as LatLngBoundsExpression, {
         ...pad,
         maxZoom: 12,
-        animate: true,
+        animate,
       })
       return
     }
@@ -140,7 +205,7 @@ function ViewController({
         map.fitBounds(boundsOf(tripPoints) as LatLngBoundsExpression, {
           ...pad,
           maxZoom: isMobile() ? 8 : 9,
-          animate: true,
+          animate,
         })
         return
       }
@@ -151,11 +216,11 @@ function ViewController({
         map.fitBounds(boundsOf(nearbyPoints) as LatLngBoundsExpression, {
           ...pad,
           maxZoom: isMobile() ? 8.5 : Math.min(city.zoom, 10),
-          animate: true,
+          animate,
         })
       } else {
         map.setView([city.lat, city.lng], isMobile() ? Math.min(city.zoom - 1, 9) : city.zoom, {
-          animate: true,
+          animate,
         })
       }
       return
@@ -166,12 +231,12 @@ function ViewController({
       map.fitBounds(boundsOf(points) as LatLngBoundsExpression, {
         ...pad,
         maxZoom: 10,
-        animate: true,
+        animate,
       })
       return
     }
     if (q.length === 0) {
-      map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: true })
+      map.fitBounds(INDIA_FIT, { padding: [8, 8], animate })
     }
   }, [city, map, projects, query, selected, tripProjectIds])
 
@@ -212,6 +277,7 @@ export function MapView({
     [selectedId],
   )
   const [tilesReady, setTilesReady] = useState(false)
+  const markTilesReady = useCallback(() => setTilesReady(true), [])
   const visibleIds = useMemo(() => new Set(projects.map((project) => project.id)), [projects])
   const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches
   const hitWeight = coarse ? 28 : 18
@@ -234,18 +300,22 @@ export function MapView({
         zoomSnap={narrow ? 1 : 0.25}
         zoomDelta={narrow ? 1 : 0.5}
         zoomControl={false}
+        // Jumps of more than two zoom levels go straight to the new view: Leaflet's zoom animation
+        // stretches the old tiles up to 16x, which showed giant blurry place names mid-flight
+        zoomAnimationThreshold={2}
         className="map-root"
         attributionControl
       >
         <ZoomControl position="bottomright" />
+        <IndiaBasemap />
+        <DetailTiles onReady={markTilesReady} />
         <TileLayer
-          eventHandlers={{ load: () => setTilesReady(true) }}
-          url={ESRI_BASE}
-          attribution="Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
+          eventHandlers={{ load: markTilesReady }}
+          url={ESRI_REF}
+          attribution="Borders &copy; Natural Earth (India view) | Labels and street tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
           keepBuffer={4}
           updateWhenZooming={false}
         />
-        <TileLayer url={ESRI_REF} attribution="" keepBuffer={4} updateWhenZooming={false} />
         <SizeWatcher idle={!selected && !city && !query.trim() && timeYear === null && !tripProjectIds} />
         <TimeMachineFit on={timeYear !== null} />
         <ViewController
