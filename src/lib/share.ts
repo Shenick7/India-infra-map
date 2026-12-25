@@ -3,8 +3,8 @@ import { CATEGORY_META } from '../data/types'
 import { formatHours, hasTimeComparison, hoursSaved } from './filters'
 import { summarizeYear } from './timeline'
 
-export const SITE_URL = 'https://india-infra-map.vercel.app'
-export const CREDIT = 'India Infra Map — A Shenick Jain Product'
+export const SITE_URL = 'https://bharatbuild-in.vercel.app'
+export const CREDIT = 'BharatBuild — A Shenick Jain Product'
 
 export function projectPath(project: Pick<Project, 'id'>): string {
   return `/p/${project.id}`
@@ -54,7 +54,7 @@ export function formatShareText(project: Project): string {
 export function formatCityShareText(city: City, projects: Project[]): string {
   const open = projects.filter((p) => p.status === 'Operational' || p.status === 'Partially Open')
   return [
-    `${projects.length} flagship projects near ${city.name} on India Infra Map`,
+    `${projects.length} flagship projects near ${city.name} on BharatBuild`,
     `${open.length} already open, ${projects.length - open.length} still coming.`,
     '',
     cityUrl(city),

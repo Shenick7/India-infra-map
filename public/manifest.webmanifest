@@ -1,6 +1,6 @@
 {
-  "name": "India Infra Map",
-  "short_name": "India Infra",
+  "name": "BharatBuild",
+  "short_name": "BharatBuild",
   "description": "Free interactive map of India’s flagship expressways, bullet train corridors, metro expansions, greenfield airports and mega-bridges.",
   "start_url": "/",
   "display": "standalone",

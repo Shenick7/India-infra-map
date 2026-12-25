@@ -1,8 +1,8 @@
-# India Infra Map
+# BharatBuild
 
 A free, zero-login interactive map of India’s flagship upcoming and recently opened mega-infrastructure: expressways, high-speed rail, metro expansions, greenfield airports and mega-bridges.
 
-**India Infra Map — A Shenick Jain Product**
+**BharatBuild — A Shenick Jain Product**
 
 ## What it does
 

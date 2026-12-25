@@ -88,8 +88,8 @@ describe('share formatter', () => {
     const text = formatShareText(project!)
     expect(text).toContain('Bengaluru–Chennai Expressway')
     expect(text).toContain('6h 30m → 3h · Saves 3h 30m')
-    expect(text).toContain('https://india-infra-map.vercel.app/p/bengaluru-chennai-expressway')
-    expect(text).toContain('India Infra Map — A Shenick Jain Product')
+    expect(text).toContain('https://bharatbuild-in.vercel.app/p/bengaluru-chennai-expressway')
+    expect(text).toContain('BharatBuild — A Shenick Jain Product')
     expect(text).toContain('NHAI')
   })
 
@@ -170,7 +170,7 @@ describe('share links', () => {
   it('includes the site deep link in text and targets', async () => {
     const { formatShareText, projectUrl, shareTargets } = await import('./share')
     const project = PROJECTS[0]
-    expect(projectUrl(project)).toBe(`https://india-infra-map.vercel.app/p/${project.id}`)
+    expect(projectUrl(project)).toBe(`https://bharatbuild-in.vercel.app/p/${project.id}`)
     const text = formatShareText(project)
     expect(text).toContain(projectUrl(project))
     expect(decodeURIComponent(shareTargets(text).whatsapp)).toContain(projectUrl(project))
