@@ -11,6 +11,7 @@ import { PROJECTS } from '../src/data/projects'
 import { cityCardSvg, homeCardSvg, OG_SIZE, projectCardSvg } from '../src/lib/card'
 import { projectsNearCity } from '../src/lib/filters'
 import { slugify } from '../src/lib/insights'
+import { buildIcs, icsPath, milestoneFor } from '../src/lib/ics'
 import { applyHead, cityMeta, HOME_META, projectMeta, robotsTxt, sitemapXml } from '../src/lib/pages'
 import { STATIC_CSS, STATIC_JS } from '../src/lib/staticAssets'
 import {
@@ -45,6 +46,7 @@ mkdirSync(join(dist, 'p'), { recursive: true })
 mkdirSync(join(dist, 'city'), { recursive: true })
 mkdirSync(join(dist, 'og', 'p'), { recursive: true })
 mkdirSync(join(dist, 'og', 'city'), { recursive: true })
+mkdirSync(join(dist, 'ics'), { recursive: true })
 
 /** Puts readable HTML inside #root so map pages work without JavaScript and for crawlers. */
 function withFallback(html: string, fallback: string): string {
@@ -56,12 +58,18 @@ function withFallback(html: string, fallback: string): string {
 writeFileSync(join(dist, 'index.html'), withFallback(applyHead(template, HOME_META), mapFallback(PROJECTS)))
 png(homeCardSvg(PROJECTS, OG_SIZE), join(dist, 'og', 'home.png'))
 
+let reminders = 0
 for (const project of PROJECTS) {
   writeFileSync(
     join(dist, 'p', `${project.id}.html`),
     withFallback(applyHead(template, projectMeta(project)), mapFallback(PROJECTS, project)),
   )
   png(projectCardSvg(project, PROJECTS, OG_SIZE), join(dist, 'og', 'p', `${project.id}.png`))
+  const milestone = milestoneFor(project.id)
+  if (milestone && project.status !== 'Operational') {
+    writeFileSync(join(dist, icsPath(project.id).slice(1)), buildIcs(project, milestone))
+    reminders += 1
+  }
 }
 
 for (const city of CITIES) {
@@ -97,6 +105,6 @@ writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, staticPaths(PROJEC
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
-  `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ` +
+  `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
     `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, sitemap and robots.txt`,
 )

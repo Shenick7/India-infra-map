@@ -133,11 +133,12 @@ export const RECORDS: Record<string, ProjectRecord> = {
       { crore: 10507, kind: 'revised', note: 'Same stretches, March 2026 estimate', source: 'print' },
     ],
     originalTarget: { text: 'Completion by late 2024', year: 2024, source: 'print', stated: '2026-06-13' },
-    latestTarget: { text: 'Full 262.9 km expected sometime in 2027', year: 2027, source: 'print', stated: '2026-06-13' },
+    latestTarget: { text: 'Full road likely only by early 2028 (reported, citing Deccan Herald)', year: 2028, source: 'oneindia', stated: '2026-09-09' },
     milestones: [
       { date: '2026-01-29', kind: 'actual', label: 'Phase III: three packages (80.2 km) at about 90%; one 25.5 km package stalled since May 2025', source: 'pib' },
       { date: '2026-06-29', kind: 'actual', label: 'About 100 km open continuously (Hoskote–Bethamangala–Baireddipalle)', source: 'hans' },
-      { date: '2027', kind: 'target', label: 'Full corridor', source: 'print' },
+      { date: '2026-09-09', kind: 'actual', label: 'Reported: fresh tenders floated for the delayed Kancheepuram–Arakkonam section (about 53% done)', source: 'oneindia' },
+      { date: '2028', kind: 'target', label: 'Full corridor (reported Sep 2026; ThePrint had reported 2027 in Jun 2026)', source: 'oneindia' },
     ],
     delayReason: {
       text: 'Land acquisition, forest clearance, railway approvals for road-over-bridges, power-line shifting and a contractor dispute on the Arakkonam–Kancheepuram package.',
@@ -148,6 +149,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
       src('pib', 'Status of Chennai–Bengaluru Expressway works', 'PIB (MoRTH)', 'https://pib.gov.in/PressReleasePage.aspx?PRID=2220130', '2026-01-29', true),
       src('print', 'Bengaluru–Chennai e-way set to miss third deadline', 'ThePrint', 'https://theprint.in/india/governance/bengaluru-chennai-e-way-meant-to-cut-travel-time-to-3-hrs-set-to-miss-3rd-deadline-due-to-legal-tangle/2958232/', '2026-06-13', false),
       src('hans', '100 km of Bengaluru–Chennai Expressway now open', 'The Hans India', 'https://www.thehansindia.com/karnataka/100-km-of-bengaluruchennai-expressway-now-open-to-traffic-1091562', '2026-06-29', false),
+      src('oneindia', 'Expressway may not be fully ready before 2028', 'OneIndia', 'https://www.oneindia.com/chennai/chennai-bengaluru-in-3-hours-expressway-may-not-be-fully-ready-before-2028-8200183.html', '2026-09-09', false),
     ],
     lastVerified: V,
     confidence: 'medium',

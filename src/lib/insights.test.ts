@@ -89,7 +89,7 @@ describe('delays and costs', () => {
 
   it('finds the documented Bengaluru–Chennai slip and cost revision', () => {
     const r = recordFor({ id: 'bengaluru-chennai-expressway' })
-    expect(delayInfo(r)!.slipYears).toBe(3)
+    expect(delayInfo(r)!.slipYears).toBe(4)
     expect(costChange(r)!.changePct).toBe(34.5)
   })
 
