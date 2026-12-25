@@ -128,6 +128,7 @@ export function MapView({ projects, selectedId, city, query, timeYear, onSelect 
         attribution="Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
         keepBuffer={4}
         updateWhenZooming={false}
+        className="base-tiles"
       />
       <TileLayer url={ESRI_REF} attribution="" keepBuffer={4} updateWhenZooming={false} />
       <SizeWatcher />

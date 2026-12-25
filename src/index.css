@@ -902,7 +902,7 @@ button.count-chip {
 }
 
 /* Hide hairline gaps between tiles at fractional zoom levels */
-.leaflet-tile-container img.leaflet-tile {
+.base-tiles img.leaflet-tile {
   width: 256.5px !important;
   height: 256.5px !important;
 }
