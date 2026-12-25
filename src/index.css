@@ -901,12 +901,6 @@ button.count-chip {
   }
 }
 
-/* Hide hairline gaps between tiles at fractional zoom levels */
-.base-tiles img.leaflet-tile {
-  width: 256.5px !important;
-  height: 256.5px !important;
-}
-
 /* Desktop: the time machine sits bottom-left over the sea, the legend steps aside */
 .time-on .legend {
   display: none;
