@@ -156,7 +156,13 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
         </div>
         <div>
           <dt>Cost</dt>
-          <dd>{project.estimatedCostCrore !== null ? formatCrore(project.estimatedCostCrore) : NOT_VERIFIED}</dd>
+          <dd>
+            {project.estimatedCostCrore !== null
+              ? formatCrore(project.estimatedCostCrore)
+              : record.costs.some((cost) => cost.partialScope)
+                ? 'Part-project figures only (see full page)'
+                : NOT_VERIFIED}
+          </dd>
         </div>
         <div>
           <dt>States</dt>

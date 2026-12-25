@@ -232,7 +232,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
   'dwarka-expressway': {
     authority: 'NHAI',
     stage: 'operational',
-    costs: [{ crore: 5360, kind: 'approved', note: 'Delhi section (10.1 km) only', source: 'pib' }],
+    costs: [{ crore: 5360, kind: 'approved', note: 'Delhi section (10.1 km) only', source: 'pib', partialScope: true }],
     milestones: [{ date: '2025-08-17', kind: 'actual', label: 'Delhi section (10.1 km) inaugurated', source: 'pib' }],
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked release.' },
     sources: [
@@ -358,7 +358,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
   'namma-pink': {
     authority: 'BMRCL',
     stage: 'partially-operational',
-    costs: [{ crore: 3470, kind: 'reported', note: 'Cost of the 7.5 km elevated stretch only', source: 'siasat' }],
+    costs: [{ crore: 3470, kind: 'reported', note: 'Cost of the 7.5 km elevated stretch only', source: 'siasat', partialScope: true }],
     milestones: [
       { date: '2026-11-14', kind: 'actual', label: '7.5 km elevated SG Palya–Kalena Agrahara stretch opened (6 stations)', source: 'siasat' },
     ],
@@ -393,7 +393,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
   'chennai-c3': {
     authority: 'Chennai Metro Rail Ltd (CMRL)',
     stage: 'under-construction',
-    costs: [{ crore: 63246, kind: 'approved', note: 'Whole Phase II (three corridors, 118.9 km), not this corridor alone', source: 'pib' }],
+    costs: [{ crore: 63246, kind: 'approved', note: 'Whole Phase II (three corridors, 118.9 km), not this corridor alone', source: 'pib', partialScope: true }],
     originalTarget: { text: 'Phase II planned to be completed by 2027', year: 2027, source: 'pib', stated: '2024-10-03' },
     milestones: [{ date: '2024-10-03', kind: 'actual', label: 'Union Cabinet approves Phase II (Madhavaram–SIPCOT, 45.8 km, 50 stations)', source: 'pib' }],
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked release.' },
@@ -408,7 +408,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
   'chennai-c4': {
     authority: 'CMRL',
     stage: 'partially-operational',
-    costs: [{ crore: 63246, kind: 'approved', note: 'Whole Phase II (three corridors, 118.9 km), not this corridor alone', source: 'pib' }],
+    costs: [{ crore: 63246, kind: 'approved', note: 'Whole Phase II (three corridors, 118.9 km), not this corridor alone', source: 'pib', partialScope: true }],
     originalTarget: { text: 'Phase II planned to be completed by 2027', year: 2027, source: 'pib', stated: '2024-10-03' },
     milestones: [
       { date: '2024-10-03', kind: 'actual', label: 'Union Cabinet approves Phase II (Lighthouse–Poonamallee Bypass, 26.1 km, 30 stations)', source: 'pib' },
@@ -427,7 +427,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
   'chennai-c5': {
     authority: 'CMRL',
     stage: 'under-construction',
-    costs: [{ crore: 63246, kind: 'approved', note: 'Whole Phase II (three corridors, 118.9 km), not this corridor alone', source: 'pib' }],
+    costs: [{ crore: 63246, kind: 'approved', note: 'Whole Phase II (three corridors, 118.9 km), not this corridor alone', source: 'pib', partialScope: true }],
     originalTarget: { text: 'Phase II planned to be completed by 2027', year: 2027, source: 'pib', stated: '2024-10-03' },
     milestones: [{ date: '2024-10-03', kind: 'actual', label: 'Union Cabinet approves Phase II (Madhavaram–Sholinganallur, 47 km, 48 stations)', source: 'pib' }],
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked release.' },
@@ -528,7 +528,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
   'kolkata-orange': {
     authority: 'Metro Railway, Kolkata (Indian Railways)',
     stage: 'partially-operational',
-    costs: [{ crore: 1105, kind: 'reported', note: 'Beleghata–IT Centre extension only', source: 'rn' }],
+    costs: [{ crore: 1105, kind: 'reported', note: 'Beleghata–IT Centre extension only', source: 'rn', partialScope: true }],
     milestones: [
       { date: '2024', kind: 'actual', label: 'Kavi Subhash–Hemanta Mukhopadhyay section opens', source: 'rn' },
       { date: '2025', kind: 'actual', label: 'Beleghata added', source: 'rn' },

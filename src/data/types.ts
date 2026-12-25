@@ -116,6 +116,8 @@ export interface CostFigure {
   kind: 'approved' | 'revised' | 'reported'
   note: string
   source: string
+  /** True when the figure covers only part of the project (one section) or a wider programme. */
+  partialScope?: boolean
 }
 
 /** Dates are YYYY, YYYY-MM or YYYY-MM-DD. */

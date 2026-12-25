@@ -1394,7 +1394,13 @@ input[type="search"]::-webkit-search-decoration {
   align-items: center;
 }
 
+.state-select {
+  flex: 0 0 auto;
+}
+
 .state-select select {
+  width: auto;
+  max-width: 220px;
   min-height: 34px;
   border-radius: 999px;
   border: 1px solid var(--line);

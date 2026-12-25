@@ -141,8 +141,10 @@ function openingCell(project: Project): string {
   return esc(project.expectedOpening)
 }
 
-function costCell(project: Project): string {
-  return project.estimatedCostCrore !== null ? esc(formatCrore(project.estimatedCostCrore)) : nv()
+function costCell(project: Project, record: ProjectRecord): string {
+  if (project.estimatedCostCrore !== null) return esc(formatCrore(project.estimatedCostCrore))
+  if (record.costs.some((cost) => cost.partialScope)) return '<span class="nv">Only part-project figures; see project page</span>'
+  return nv()
 }
 
 // ---------------------------------------------------------------- directory
@@ -161,8 +163,8 @@ export function directoryPage(projects: Project[]): string {
         <p class="badges">${categoryBadge(project.category)} ${statusBadge(project.status)} ${confidenceBadge(record)}</p>
         <dl class="mini">
           <div><dt>Opening</dt><dd>${openingCell(project)}</dd></div>
-          <div><dt>Size</dt><dd>${esc(sizeLabel(project))}</dd></div>
-          <div><dt>Cost</dt><dd>${costCell(project)}</dd></div>
+          <div><dt>Size</dt><dd>${project.lengthKm !== undefined || project.capacity ? esc(sizeLabel(project)) : nv()}</dd></div>
+          <div><dt>Cost</dt><dd>${costCell(project, record)}</dd></div>
           <div><dt>States</dt><dd>${esc(project.states.join(', '))}</dd></div>
         </dl>
         <p class="near" hidden></p>

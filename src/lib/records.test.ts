@@ -128,4 +128,9 @@ describe('headlineCost', () => {
     expect(headlineCost([{ crore: 9, kind: 'reported', note: '', source: 'a' }, { crore: 8, kind: 'approved', note: '', source: 'a' }])).toBe(8)
     expect(headlineCost([{ crore: 9, kind: 'reported', note: '', source: 'a' }])).toBe(9)
   })
+
+  it('never shows a one-section or programme-wide figure as the project cost', () => {
+    expect(headlineCost([{ crore: 63246, kind: 'approved', note: '', source: 'a', partialScope: true }])).toBeNull()
+    expect(PROJECTS.find((p) => p.id === 'chennai-c3')!.estimatedCostCrore).toBeNull()
+  })
 })

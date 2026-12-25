@@ -1226,7 +1226,7 @@ const BASE: BaseProject[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Opened November 2026; remaining stations soon',
+    expectedOpening: 'Opened 4 November 2026 with 17 of 23 stations',
     openingYear: 2026,
     lengthKm: 23.2,
     states: ['Maharashtra'],
@@ -1836,9 +1836,13 @@ const BASE: BaseProject[] = [
   },
 ]
 
-/** The cost shown on the map: the latest revised figure, else approved, else reported. */
+/**
+ * The cost shown on the map: the latest revised figure, else approved, else reported. Figures
+ * that cover only one section or a wider programme are left to the project page.
+ */
 export function headlineCost(costs: CostFigure[]): number | null {
-  const pick = (kind: CostFigure['kind']) => costs.filter((cost) => cost.kind === kind).at(-1)
+  const whole = costs.filter((cost) => !cost.partialScope)
+  const pick = (kind: CostFigure['kind']) => whole.filter((cost) => cost.kind === kind).at(-1)
   return (pick('revised') ?? pick('approved') ?? pick('reported'))?.crore ?? null
 }
 
