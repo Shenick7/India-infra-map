@@ -187,7 +187,8 @@ export default function App() {
 
   async function shareCity() {
     if (!city) return
-    const nearby = projectsNearCity(PROJECTS, city.id)
+    // Share exactly what the panel shows, filters included, so counts never disagree
+    const nearby = visible
     const text = formatCityShareText(city, nearby)
     try {
       const result = await shareImage(
@@ -213,7 +214,8 @@ export default function App() {
   const showList = listOpen && !selected && !city && !showSearch && !showTrip
   const showEmpty = visible.length === 0 && !showSearch && !showList && !showCity && !showTrip && !selected
   const sheetOpen = Boolean(selected || showCity || showSearch || showList || showTrip || showEmpty)
-  const cityText = city ? formatCityShareText(city, projectsNearCity(PROJECTS, city.id)) : ''
+  const cityText = city ? formatCityShareText(city, visible) : ''
+  const cityTotal = city ? projectsNearCity(PROJECTS, city.id).length : 0
 
   return (
     <div
@@ -226,6 +228,20 @@ export default function App() {
         .filter(Boolean)
         .join(' ')}
     >
+      <button
+        type="button"
+        className="skip-link"
+        onClick={() => {
+          setListOpen(true)
+          setSelectedId(null)
+          setTripOpen(false)
+        }}
+      >
+        Skip to project list
+      </button>
+      <p className="sr-only" role="status" aria-live="polite">
+        {visible.length} project{visible.length === 1 ? '' : 's'} match the current filters
+      </p>
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark" aria-hidden="true" />
@@ -273,6 +289,7 @@ export default function App() {
 
       <div className="filter-stack">
         <div className="pill-row" role="group" aria-label="Project category">
+          <span className="row-label" aria-hidden="true">Category</span>
           {CATEGORY_PILLS.map((id) => (
             <button
               key={id}
@@ -304,6 +321,7 @@ export default function App() {
 
         <div className="desktop-combined-row">
           <div className="pill-row optional-row" role="group" aria-label="Status filter">
+            <span className="row-label" aria-hidden="true">Status</span>
             <button
               type="button"
               aria-pressed={status === 'all'}
@@ -325,6 +343,7 @@ export default function App() {
             ))}
           </div>
           <div className="pill-row year-row optional-row" role="group" aria-label="Opening year">
+            <span className="row-label" aria-hidden="true">Opening</span>
             {YEAR_PILLS.map((item) => (
               <button
                 key={item.id}
@@ -340,6 +359,7 @@ export default function App() {
         </div>
 
         <div className="pill-row" role="group" aria-label="Near my city">
+          <span className="row-label" aria-hidden="true">City</span>
           <button
             type="button"
             aria-pressed={cityId === null}
@@ -376,9 +396,12 @@ export default function App() {
           }}
         />
 
-        <div className="legend" aria-label="Map legend">
+        <div
+          className="legend"
+          aria-label={`Map legend${category !== 'all' ? `, showing ${CATEGORY_META[category].label} only` : ''}`}
+        >
           {Object.entries(CATEGORY_META).map(([id, meta]) => (
-            <span key={id}>
+            <span key={id} className={category !== 'all' && category !== id ? 'legend-dim' : ''}>
               <CategoryIcon category={id as Category} color={meta.color} size={13} />
               <span className="legend-label">{meta.label}</span>
               <span className="legend-short">{meta.short}</span>
@@ -408,15 +431,13 @@ export default function App() {
           >
             {visible.length} project{visible.length === 1 ? '' : 's'} · {listOpen ? 'Hide list' : 'List'}
           </button>
-          {(selected || city || query.trim() || tripOpen) && (
-            <button
-              type="button"
-              className="reset-view"
-              onClick={() => window.dispatchEvent(new Event('india-infra:reset-view'))}
-            >
-              Reset view
-            </button>
-          )}
+          <button
+            type="button"
+            className="reset-view"
+            onClick={() => window.dispatchEvent(new Event('india-infra:reset-view'))}
+          >
+            Reset view
+          </button>
         </div>
 
         <TimeMachine
@@ -469,6 +490,9 @@ export default function App() {
             </div>
             <p>With the filters above</p>
             <ProjectList items={visible} onSelect={setSelectedId} onReset={resetAll} />
+            <p className="rail-links">
+              <a href="/projects">All projects directory</a> · <a href="/insights">Insights</a>
+            </p>
           </aside>
         )}
 
@@ -501,7 +525,12 @@ export default function App() {
                 ×
               </button>
             </div>
-            <p>Ranked by travel time saved</p>
+            <p>
+              Ranked by travel time saved
+              {visible.length !== cityTotal
+                ? ` · showing ${visible.length} of ${cityTotal} with filters on`
+                : ''}
+            </p>
             <div className="share-row city-share">
               <button type="button" className="primary-btn" onClick={shareCity}>
                 {cityStatus ?? 'Share my city card'}
@@ -543,6 +572,12 @@ export default function App() {
               reports (note: Chennai’s Parandur airport site was formally dropped by the TN Cabinet
               on 24 December 2026 and removed). Opening dates are announced targets and can shift.
               Map lines are approximate.
+            </p>
+            <p>
+              No map needed: <a href="/projects">all {PROJECTS.length} projects directory</a> ·{' '}
+              <a href="/insights">insights by category, status and state</a>. Route lines on the
+              map are indicative, not surveyed alignments. Unofficial — not affiliated with the
+              Government of India or any implementing agency.
             </p>
             <button
               ref={aboutClose}

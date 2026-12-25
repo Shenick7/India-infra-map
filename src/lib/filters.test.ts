@@ -150,7 +150,7 @@ describe('time saved', () => {
     const vizag = PROJECTS.find((p) => p.id === 'bhogapuram-airport')!
     expect(hasTimeComparison(vizag)).toBe(false)
     expect(hoursSaved(vizag)).toBe(0)
-    expect(listSummary(vizag)).toBe('Operational')
+    expect(listSummary(vizag)).toBe('Operational · time saving not publicly verified')
   })
 
   it('compares the bullet train with the fastest train today', () => {

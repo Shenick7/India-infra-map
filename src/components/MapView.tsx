@@ -13,7 +13,7 @@ import { PROJECTS } from '../data/projects'
 import { CATEGORY_META, type City, type Project } from '../data/types'
 import { boundsOf } from '../lib/geo'
 import { stateInYear } from '../lib/timeline'
-import { dashFor, INDIA_FIT, SEARCH_FIT_MAX } from '../lib/mapStyle'
+import { dashFor, INDIA_FIT, INDIA_MAX_BOUNDS, SEARCH_FIT_MAX } from '../lib/mapStyle'
 
 const ESRI_BASE =
   'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
@@ -184,11 +184,15 @@ function attachKeyboardA11y(
   event: LeafletEvent,
   label: string,
   onActivate: () => void,
+  tabStop = true,
 ) {
   const layer = event.target as { getElement?: () => Element | undefined }
   const el = layer.getElement?.()
   if (!el) return
-  el.setAttribute('tabindex', '0')
+  // One tab stop per project (the pin); the wide line target is pointer-only,
+  // otherwise keyboard users tab through every project twice.
+  el.setAttribute('tabindex', tabStop ? '0' : '-1')
+  el.classList.add('map-hit')
   el.setAttribute('role', 'button')
   el.setAttribute('aria-label', label)
   el.addEventListener('keydown', (e) => {
@@ -231,6 +235,8 @@ export function MapView({
       <MapContainer
         bounds={INDIA_FIT}
         boundsOptions={{ padding: [8, 8] }}
+        maxBounds={INDIA_MAX_BOUNDS}
+        maxBoundsViscosity={0.7}
         minZoom={4}
         maxZoom={16}
         zoomSnap={narrow ? 1 : 0.25}
@@ -269,7 +275,7 @@ export function MapView({
           const color = CATEGORY_META[project.category].color
           const lines = project.segments ?? [project.waypoints]
 
-          let opacity = shown ? 0.95 : 0.08
+          let opacity = projects.length === 0 ? 0 : shown ? 0.95 : 0.08
           let weight = active || inTrip ? 6 : shown ? 3.5 : 2
           let dashArray = dashFor(project.status)
           let extraClass =
@@ -335,6 +341,7 @@ export function MapView({
                   e,
                   `${project.shortName}, ${project.status}`,
                   () => onSelect(project.id),
+                  false,
                 ),
             }}
           >

@@ -10,7 +10,17 @@ import { CITIES } from '../src/data/cities'
 import { PROJECTS } from '../src/data/projects'
 import { cityCardSvg, homeCardSvg, OG_SIZE, projectCardSvg } from '../src/lib/card'
 import { projectsNearCity } from '../src/lib/filters'
-import { applyHead, cityMeta, HOME_META, projectMeta, robotsTxt, sitemapXml } from '../src/lib/pages'
+import {
+  applyHead,
+  cityMeta,
+  DIRECTORY_META,
+  HOME_META,
+  INSIGHTS_META,
+  projectMeta,
+  robotsTxt,
+  sitemapXml,
+} from '../src/lib/pages'
+import { directoryBody, insightsBody } from '../src/lib/staticPages'
 
 const root = resolve(process.cwd())
 const dist = join(root, 'dist')
@@ -49,9 +59,26 @@ for (const city of CITIES) {
   )
 }
 
+/**
+ * JavaScript-free directory and insights pages: same dataset as the map,
+ * readable by crawlers and by anyone whose browser cannot run the map.
+ * The app script is stripped so React never replaces the static content.
+ */
+function staticPage(meta: typeof DIRECTORY_META, body: string, file: string) {
+  const html = applyHead(template, meta)
+    .replace(/<script type="module"[^>]*><\/script>/, '')
+    // Static pages carry their own inline CSS; the app stylesheet would
+    // otherwise force the full-screen map layout onto them.
+    .replace(/<link rel="stylesheet"[^>]*>/, '')
+    .replace('<div id="root"></div>', body)
+  writeFileSync(join(dist, file), html)
+}
+staticPage(DIRECTORY_META, directoryBody(PROJECTS), 'projects.html')
+staticPage(INSIGHTS_META, insightsBody(PROJECTS), 'insights.html')
+
 writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS))
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
-  `prerender: ${PROJECTS.length} project pages, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, sitemap and robots.txt`,
+  `prerender: ${PROJECTS.length} project pages, ${CITIES.length} city pages, directory, insights, ${PROJECTS.length + CITIES.length + 1} preview images, sitemap and robots.txt`,
 )

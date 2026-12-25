@@ -15,10 +15,15 @@ export function hoursSaved(project: Project): number {
   return Math.max(0, (project.travelTimeBeforeHours ?? 0) - (project.travelTimeAfterHours ?? 0))
 }
 
-/** One-line summary used in lists: "Saves 3h 10m · Planned" or just the status. */
+/**
+ * One-line summary used in lists. Without a sourced comparison it says so
+ * plainly instead of leaving a blank that looks like missing data.
+ */
 export function listSummary(project: Project): string {
   const saved = hoursSaved(project)
-  return saved > 0 ? `Saves ${formatHours(saved)} · ${project.status}` : project.status
+  return saved > 0
+    ? `Saves ${formatHours(saved)} · ${project.status}`
+    : `${project.status} · time saving not publicly verified`
 }
 
 export function formatHours(hours: number): string {

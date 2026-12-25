@@ -124,7 +124,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
 
       <div className="share-row">
         <button type="button" className="primary-btn" onClick={share}>
-          {status === 'Link copied' ? 'Link copied' : 'Share'}
+          {status === 'Link copied' ? 'Link copied' : 'Copy link'}
         </button>
         <a className="ghost-btn" href={targets.whatsapp} target="_blank" rel="noreferrer">
           WhatsApp
@@ -144,21 +144,68 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
         </div>
         <div>
           <dt>{project.lengthKm !== undefined ? 'Length' : 'Size'}</dt>
-          <dd>{project.lengthKm !== undefined ? `${project.lengthKm} km` : project.capacity}</dd>
+          <dd>
+            {project.lengthKm !== undefined
+              ? `${project.lengthKm} km`
+              : (project.capacity ?? 'Not publicly verified')}
+          </dd>
         </div>
         <div>
-          <dt>Cost</dt>
+          <dt>Cost (latest known)</dt>
           <dd>
             {project.estimatedCostCrore !== null
               ? `₹${project.estimatedCostCrore.toLocaleString('en-IN')} cr`
-              : 'No official figure'}
+              : 'Not publicly verified'}
           </dd>
+        </div>
+        <div>
+          <dt>Original target / budget</dt>
+          <dd>Not publicly verified</dd>
+        </div>
+        <div>
+          <dt>Last verified</dt>
+          <dd>{project.asOf}</dd>
         </div>
         <div>
           <dt>States</dt>
           <dd>{project.states.join(', ')}</dd>
         </div>
       </dl>
+
+      <section className="timeline-block">
+        <h3>Timeline</h3>
+        <ol className="project-timeline">
+          <li>
+            <span className="tl-dot" aria-hidden="true" />
+            <div>
+              <strong>{project.status}</strong>
+              <span>as checked on {project.asOf}</span>
+            </div>
+          </li>
+          <li>
+            <span className="tl-dot" aria-hidden="true" />
+            <div>
+              <strong>{project.expectedOpening}</strong>
+              <span>
+                {project.status === 'Operational'
+                  ? 'opened'
+                  : 'latest officially stated opening target — can shift'}
+              </span>
+            </div>
+          </li>
+          <li>
+            <span className="tl-dot" aria-hidden="true" />
+            <div>
+              <strong>{project.sourceAgency}</strong>
+              <span>implementing authority</span>
+            </div>
+          </li>
+        </ol>
+        <p className="muted">
+          Route line on the map is indicative, not a surveyed alignment. Original announced
+          target and package-wise progress: not publicly verified.
+        </p>
+      </section>
 
       {project.category !== 'airport' && project.stops.length > 0 && (
         <section>

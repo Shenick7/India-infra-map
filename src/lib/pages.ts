@@ -111,9 +111,43 @@ export function applyHead(template: string, meta: PageMeta): string {
   return `${template.slice(0, start + SEO_START.length)}\n    ${renderHead(meta)}\n    ${template.slice(end)}`
 }
 
+export const DIRECTORY_META: PageMeta = {
+  path: '/projects',
+  title: 'All tracked infrastructure projects in India | Bharat Build',
+  description:
+    'Directory of every flagship expressway, bullet train, metro, airport and mega-bridge tracked on Bharat Build, with status, opening target, authority and sources.',
+  image: `${SITE_URL}/og/home.png`,
+  imageAlt: 'Bharat Build project directory',
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'All tracked projects',
+    url: `${SITE_URL}/projects`,
+    isPartOf: { '@type': 'WebSite', name: 'Bharat Build', url: SITE_URL },
+  },
+}
+
+export const INSIGHTS_META: PageMeta = {
+  path: '/insights',
+  title: 'India infrastructure insights: status, states and openings | Bharat Build',
+  description:
+    'Computed from the Bharat Build dataset: projects by category, status and state, openings timeline, and an honest data-completeness report.',
+  image: `${SITE_URL}/og/home.png`,
+  imageAlt: 'Bharat Build insights',
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Bharat Build insights',
+    url: `${SITE_URL}/insights`,
+    isPartOf: { '@type': 'WebSite', name: 'Bharat Build', url: SITE_URL },
+  },
+}
+
 export function sitemapXml(projects: Project[]): string {
   const urls = [
     `${SITE_URL}/`,
+    `${SITE_URL}/projects`,
+    `${SITE_URL}/insights`,
     ...CITIES.map((city) => cityUrl(city)),
     ...projects.map((project) => projectUrl(project)),
   ]

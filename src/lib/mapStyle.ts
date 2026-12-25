@@ -1,10 +1,20 @@
 import type { LatLngBoundsExpression } from 'leaflet'
 import type { Status } from '../data/types'
 
-/** Whole of India, so the first view shows Kerala and the far south on phones too. */
+/**
+ * First view: India fills the screen. The far north-east is one pan away
+ * (maxBounds below still allows it); fitting to 97°E left the tracked
+ * projects small in the western half with Kabul-to-Bangkok around them.
+ */
 export const INDIA_FIT: LatLngBoundsExpression = [
-  [7.6, 68.6],
-  [35.2, 97.0],
+  [7.8, 68.4],
+  [35.4, 90.5],
+]
+
+/** Panning stays around India; nobody needs to drag to the Pacific. */
+export const INDIA_MAX_BOUNDS: LatLngBoundsExpression = [
+  [4.5, 64],
+  [39, 99],
 ]
 
 /** Search results are only framed on the map when there are few enough to be useful. */
