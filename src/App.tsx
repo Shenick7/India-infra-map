@@ -3,6 +3,7 @@ import { CITIES } from './data/cities'
 import { PROJECTS } from './data/projects'
 import {
   CATEGORY_META,
+  CATEGORY_ORDER,
   STATUS_ORDER,
   type Category,
   type Project,
@@ -11,11 +12,12 @@ import {
 } from './data/types'
 import { CategoryIcon } from './components/CategoryIcon'
 import { DetailPanel } from './components/DetailPanel'
+import { MapBoundary } from './components/MapBoundary'
 import { MapView } from './components/MapView'
 import { TimeMachine } from './components/TimeMachine'
 import { TripChecker } from './components/TripChecker'
 import { cityCardSvg, SQUARE_SIZE } from './lib/card'
-import { countByCategory, filterProjects, listSummary, projectsNearCity } from './lib/filters'
+import { allStates, countByCategory, filterProjects, listSummary, projectsNearCity } from './lib/filters'
 import { buildRoute, parseRoute } from './lib/route'
 import { cityUrl, formatCityShareText, shareTargets, SITE_URL } from './lib/share'
 import { delayLabel, formatDelaysShareText, promiseRows } from './lib/promises'
@@ -23,7 +25,8 @@ import { shareImage, shareLink } from './lib/shareImage'
 import { checkTrip } from './lib/trip'
 import './index.css'
 
-const CATEGORY_PILLS: Array<Category | 'all'> = ['all', 'expressway', 'hsr', 'metro', 'airport']
+const CATEGORY_PILLS: Array<Category | 'all'> = ['all', ...CATEGORY_ORDER]
+const STATES = allStates(PROJECTS)
 
 const YEAR_PILLS: Array<{ id: YearFilter; label: string }> = [
   { id: 'all', label: 'All years' },
@@ -32,7 +35,7 @@ const YEAR_PILLS: Array<{ id: YearFilter; label: string }> = [
   { id: '2028+', label: '2028 or later' },
 ]
 
-const BASE_TITLE = 'Bharat Build — Flagship expressways, bullet trains, metros & airports'
+const BASE_TITLE = 'Bharat Build — India’s expressways, rail, metros, airports, bridges & ports'
 
 function ProjectList({
   items,
@@ -79,6 +82,7 @@ export default function App() {
   const [category, setCategory] = useState<Category | 'all'>('all')
   const [status, setStatus] = useState<Status | 'all'>('all')
   const [year, setYear] = useState<YearFilter>('all')
+  const [stateName, setStateName] = useState<string>('')
   const [query, setQuery] = useState('')
   const [cityId, setCityId] = useState<string | null>(initial.cityId)
   const [selectedId, setSelectedId] = useState<string | null>(initial.projectId)
@@ -95,8 +99,8 @@ export default function App() {
   const aboutClose = useRef<HTMLButtonElement>(null)
 
   const visible = useMemo(
-    () => filterProjects(PROJECTS, { category, status, year, query, cityId }),
-    [category, status, year, query, cityId],
+    () => filterProjects(PROJECTS, { category, status, year, query, cityId, state: stateName || null }),
+    [category, status, year, query, cityId, stateName],
   )
 
   const tripResult = useMemo(
@@ -111,7 +115,7 @@ export default function App() {
   const counts = useMemo(() => countByCategory(PROJECTS), [])
   const selected = PROJECTS.find((project) => project.id === selectedId) ?? null
   const city = CITIES.find((item) => item.id === cityId) ?? null
-  const extraFilters = Number(status !== 'all') + Number(year !== 'all')
+  const extraFilters = Number(status !== 'all') + Number(year !== 'all') + Number(stateName !== '')
 
   useEffect(() => {
     const next = buildRoute({ projectId: selected?.id ?? null, cityId, year: timeYear })
@@ -146,6 +150,7 @@ export default function App() {
     setCategory('all')
     setStatus('all')
     setYear('all')
+    setStateName('')
     setQuery('')
     setCityId(null)
     setSelectedId(null)
@@ -269,6 +274,9 @@ export default function App() {
           >
             From → To
           </button>
+          <a className="ghost-btn directory-btn" href="/projects">
+            Directory
+          </a>
           <button type="button" className="ghost-btn about-btn" onClick={() => setAboutOpen(true)}>
             About
           </button>
@@ -328,6 +336,17 @@ export default function App() {
               </button>
             ))}
           </div>
+          <label className="state-select optional-row">
+            <span className="sr-only">State or union territory</span>
+            <select value={stateName} onChange={(event) => setStateName(event.target.value)}>
+              <option value="">All states</option>
+              {STATES.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="pill-row year-row optional-row" role="group" aria-label="Opening year">
             {YEAR_PILLS.map((item) => (
               <button
@@ -367,18 +386,20 @@ export default function App() {
       </div>
 
       <main className="stage">
-        <MapView
-          projects={visible}
-          selectedId={selected?.id ?? null}
-          city={city}
-          query={query}
-          timeYear={timeYear}
-          tripProjectIds={tripProjectIds}
-          onSelect={(id) => {
-            setSelectedId(id)
-            setListOpen(false)
-          }}
-        />
+        <MapBoundary>
+          <MapView
+            projects={visible}
+            selectedId={selected?.id ?? null}
+            city={city}
+            query={query}
+            timeYear={timeYear}
+            tripProjectIds={tripProjectIds}
+            onSelect={(id) => {
+              setSelectedId(id)
+              setListOpen(false)
+            }}
+          />
+        </MapBoundary>
 
         <div className="legend" aria-label="Map legend">
           {Object.entries(CATEGORY_META).map(([id, meta]) => (
@@ -397,6 +418,7 @@ export default function App() {
           <span className="legend-line">
             <b className="dotted" /> Planned
           </span>
+          <span className="legend-note">Lines are indicative</span>
         </div>
 
         <div className="map-top-left">
@@ -541,6 +563,9 @@ export default function App() {
               </button>
             </div>
             <p>With the filters above</p>
+            <a className="list-directory-link" href="/projects">
+              Open the full directory with costs and sources →
+            </a>
             <ProjectList items={visible} onSelect={setSelectedId} onReset={resetAll} />
           </aside>
         )}
@@ -607,15 +632,15 @@ export default function App() {
             <h2 id="about-title">Bharat Build</h2>
             <p className="credit">A Shenick Jain Product</p>
             <p>
-              A free, zero-login map of India’s flagship expressways, bullet train corridors, metro
-              expansions, greenfield airports and mega-bridges. Tap any corridor for status, opening
-              target, travel time saved and sources.
+              A free, zero-login map and directory of India’s major expressways, bullet train and rail
+              corridors, metro lines, airports, bridges and ports. Tap any line for status, targets and
+              sources, or open the <a href="/projects">project directory</a>.
             </p>
             <p className="disclaimer">
-              Project facts were checked on 25 December 2026 against public agency releases and news
-              reports (note: Chennai’s Parandur airport site was formally dropped by the TN Cabinet
-              on 24 December 2026 and removed). Opening dates are announced targets and can shift.
-              Map lines are approximate.
+              Every cost and date links to its source and was checked on 25 December 2026. Where no
+              source states a figure, the site says “Not publicly verified”. Targets can shift, and map
+              lines are indicative sketches, not surveyed alignments. See{' '}
+              <a href="/data">data and sources</a> for methods and limitations.
             </p>
             <button
               ref={aboutClose}

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { CategoryIcon } from './CategoryIcon'
 import { PROJECTS } from '../data/projects'
-import { CATEGORY_META, type Project } from '../data/types'
+import { CATEGORY_META, STAGE_LABEL, type Project } from '../data/types'
 import { projectCardSvg, SQUARE_SIZE } from '../lib/card'
-import { formatHours, hasTimeComparison, hoursSaved } from '../lib/filters'
+import { formatHours, hasTimeComparison, savesLabel } from '../lib/filters'
+import { CONFIDENCE_LABEL, NOT_VERIFIED, TIME_BASIS_LABEL, formatCrore, formatDate, recordFor } from '../lib/insights'
 import { formatShareText, projectUrl, shareTargets } from '../lib/share'
 import { shareImage, shareLink } from '../lib/shareImage'
 import { REPO_URL, splitTime } from '../lib/text'
@@ -25,6 +26,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
   const after = project.travelTimeAfterHours ?? 0
   const afterWidth = timed ? Math.max(8, (after / Math.max(before, 0.1)) * 100) : 0
   const { route, note } = splitTime(project.travelTimeBefore)
+  const record = recordFor(project)
   const promise = promiseFor(project.id)
   const milestone = project.status !== 'Operational' ? milestoneFor(project.id) : undefined
 
@@ -78,8 +80,13 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
           {project.status}
           {project.plannedTag && project.status === 'Planned' ? ' · DPR stage' : ''}
         </span>
-        <span className="muted">{project.sourceAgency}</span>
+        <span className={`conf-chip conf-${record.confidence}`} title={CONFIDENCE_LABEL[record.confidence]}>
+          {record.confidence[0].toUpperCase() + record.confidence.slice(1)} confidence
+        </span>
       </div>
+      <p className="authority">
+        {STAGE_LABEL[record.stage]} · {record.authority}
+      </p>
 
       {project.completionPct !== null ? (
         <section className="progress-block">
@@ -103,7 +110,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
         <section className="time-block">
           <div className="progress-label">
             <span>Travel time cut</span>
-            <strong style={{ color }}>Saves {formatHours(hoursSaved(project))}</strong>
+            <strong style={{ color }}>{savesLabel(project)}</strong>
           </div>
           <div className="time-row">
             <span>Today</span>
@@ -123,6 +130,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
             {route}
             {note ? ` · ${note}` : ''}
           </p>
+          <p className="time-basis">{TIME_BASIS_LABEL[record.travelTime.basis]}</p>
         </section>
       )}
 
@@ -195,8 +203,10 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
           <dt>Cost</dt>
           <dd>
             {project.estimatedCostCrore !== null
-              ? `₹${project.estimatedCostCrore.toLocaleString('en-IN')} cr`
-              : 'No official figure'}
+              ? formatCrore(project.estimatedCostCrore)
+              : record.costs.some((cost) => cost.partialScope)
+                ? 'Part-project figures only (see full page)'
+                : NOT_VERIFIED}
           </dd>
         </div>
         <div>
@@ -237,8 +247,14 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
         ) : (
           <p className="muted">Agency: {project.sourceAgency}. No direct source link yet.</p>
         )}
+        <p className="muted">Map line is indicative, not a surveyed alignment.</p>
+        <p>
+          <a className="full-link" href={`/projects/${project.id}`}>
+            Full project page: costs, timeline, calculator →
+          </a>
+        </p>
         <p className="muted">
-          Checked {project.asOf}.{' '}
+          Checked {formatDate(record.lastVerified)}.{' '}
           <a href={correction} target="_blank" rel="noreferrer">
             Report a correction
           </a>

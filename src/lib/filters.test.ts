@@ -87,7 +87,7 @@ describe('share formatter', () => {
     expect(project).toBeDefined()
     const text = formatShareText(project!)
     expect(text).toContain('Bengaluru–Chennai Expressway')
-    expect(text).toContain('6h 30m → 3h · Saves 3h 30m')
+    expect(text).toContain('6h 30m → 3h · Saves ~3h 30m (est.)')
     expect(text).toContain('https://bharatbuild-in.vercel.app/p/bengaluru-chennai-expressway')
     expect(text).toContain('Bharat Build — A Shenick Jain Product')
     expect(text).toContain('NHAI')
@@ -156,7 +156,7 @@ describe('time saved', () => {
   it('compares the bullet train with the fastest train today', () => {
     const mahsr = PROJECTS.find((p) => p.id === 'mahsr')!
     expect(formatHours(hoursSaved(mahsr))).toBe('3h 18m')
-    expect(listSummary(mahsr)).toBe('Saves 3h 18m · Under Construction')
+    expect(listSummary(mahsr)).toBe('Saves ~3h 18m (est.) · Under Construction')
   })
 
   it('formats hours and minutes', () => {

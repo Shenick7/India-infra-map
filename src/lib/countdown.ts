@@ -28,8 +28,8 @@ export const UPCOMING_MILESTONES: MilestoneSpec[] = [
   {
     projectId: 'mahsr',
     milestone: 'First bullet train section (Gujarat)',
-    targetDate: '2027-08-31',
-    targetLabel: 'Aug–Sep 2027 target',
+    targetDate: '2027-12-31',
+    targetLabel: 'Dec 2027 target (reported)',
   },
   {
     projectId: 'delhi-phase-4',

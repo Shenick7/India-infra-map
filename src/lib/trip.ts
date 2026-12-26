@@ -1,6 +1,6 @@
 import { CITIES } from '../data/cities'
 import type { LatLng, Project } from '../data/types'
-import { formatHours, hasTimeComparison, hoursSaved } from './filters'
+import { formatHours, hasTimeComparison, hoursSaved, savesLabel } from './filters'
 import { distanceToCorridorKm } from './geo'
 import { CREDIT, SITE_URL } from './share'
 
@@ -101,7 +101,7 @@ export function formatTripShareText(result: TripResult): string {
     )
     for (const p of result.matches.slice(0, 3)) {
       const save = hasTimeComparison(p)
-        ? ` · ${formatHours(p.travelTimeBeforeHours ?? 0)} → ${formatHours(p.travelTimeAfterHours ?? 0)} (saves ${formatHours(hoursSaved(p))})`
+        ? ` · ${formatHours(p.travelTimeBeforeHours ?? 0)} → ${formatHours(p.travelTimeAfterHours ?? 0)} (${savesLabel(p, 'saves')})`
         : ''
       lines.push(`• ${p.shortName} (${p.status})${save}`)
     }

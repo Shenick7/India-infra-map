@@ -11,13 +11,13 @@ describe('buildIcs', () => {
   const ics = buildIcs(project, milestone, NOW)
 
   it('is an all-day event on the target date, ending the next day', () => {
-    expect(ics).toContain('DTSTART;VALUE=DATE:20270831')
-    expect(ics).toContain('DTEND;VALUE=DATE:20270901')
+    expect(ics).toContain('DTSTART;VALUE=DATE:20271231')
+    expect(ics).toContain('DTEND;VALUE=DATE:20280101')
   })
 
   it('uses CRLF line endings and a stable UID', () => {
     expect(ics.split('\r\n')[0]).toBe('BEGIN:VCALENDAR')
-    expect(ics).toContain('UID:mahsr-20270831@bharatbuild-in.vercel.app')
+    expect(ics).toContain('UID:mahsr-20271231@bharatbuild-in.vercel.app')
     expect(ics).toContain('DTSTAMP:20261225T180000Z')
   })
 

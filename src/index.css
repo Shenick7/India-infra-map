@@ -1388,6 +1388,108 @@ input[type="search"]::-webkit-search-decoration {
   }
 }
 
+/* ---- Master upgrade: directory link, state filter, data quality labels, map fallback ---- */
+.directory-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.state-select {
+  flex: 0 0 auto;
+}
+
+.state-select select {
+  width: auto;
+  max-width: 220px;
+  min-height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(13, 18, 25, 0.9);
+  color: var(--text);
+  padding: 0 12px;
+  font: inherit;
+}
+
+.legend .legend-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.conf-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.conf-chip.conf-high {
+  border-color: rgba(61, 255, 168, 0.5);
+}
+
+.conf-chip.conf-low {
+  border-style: dashed;
+}
+
+.authority,
+.time-basis {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+.full-link {
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.list-directory-link {
+  display: inline-block;
+  margin: 4px 0 8px;
+  color: var(--cyan);
+}
+
+.map-failed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 24px;
+  background: #0a0e14;
+}
+
+.map-failed a,
+.bb-fallback a,
+.modal a {
+  color: var(--cyan);
+}
+
+/* Readable content inside #root before (or without) JavaScript; React replaces it on start. */
+.bb-fallback {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 18px;
+  line-height: 1.55;
+}
+
+.bb-fallback ul {
+  padding-left: 18px;
+}
+
+@media (max-width: 560px) {
+  .directory-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .state-select select {
+    min-height: 44px;
+  }
+}
+
 /* Promised vs now and Remind me */
 .late {
   color: #ff9f7a;

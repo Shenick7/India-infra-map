@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PROJECTS } from '../data/projects'
+import { CATEGORY_ORDER } from '../data/types'
 import { distanceToCorridorKm, inIndiaBounds } from './geo'
 import { hasTimeComparison } from './filters'
 
@@ -31,9 +32,9 @@ describe('dataset integrity', () => {
     }
   })
 
-  it('covers all four categories with required fields', () => {
+  it('covers every category with required fields', () => {
     const categories = new Set(PROJECTS.map((project) => project.category))
-    expect(categories).toEqual(new Set(['expressway', 'hsr', 'metro', 'airport']))
+    expect(categories).toEqual(new Set(CATEGORY_ORDER))
     for (const project of PROJECTS) {
       expect(project.name.length).toBeGreaterThan(0)
       expect(project.asOf).toBe('25 Dec 2026')

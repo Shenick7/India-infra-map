@@ -1,8 +1,15 @@
-import type { Project } from './types'
+import { RECORDS } from './records'
+import type { CostFigure, Project } from './types'
 
 const ASOF = '25 Dec 2026'
 
-export const PROJECTS: Project[] = [
+/**
+ * Map-facing project facts. Costs and sources are not written here: they come from the
+ * verification records in records.ts, so every figure shown has a linked source.
+ */
+type BaseProject = Omit<Project, 'sources' | 'estimatedCostCrore'>
+
+const BASE: BaseProject[] = [
   {
     id: 'mahsr',
     name: 'Mumbai–Ahmedabad High-Speed Rail',
@@ -11,10 +18,9 @@ export const PROJECTS: Project[] = [
     status: 'Under Construction',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Aug–Sep 2027 (first section)',
+    expectedOpening: 'December 2027 (first section, as reported)',
     openingYear: 2027,
     lengthKm: 508,
-    estimatedCostCrore: 198000,
     states: ['Maharashtra', 'Gujarat', 'Dadra and Nagar Haveli and Daman and Diu'],
     keyCities: ['Mumbai', 'Ahmedabad', 'Surat', 'Vadodara', 'Thane'],
     stops: [
@@ -36,13 +42,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 5.42,
     travelTimeAfterHours: 2.12,
     highlights: [
-      'Revised cost reported at about ₹1.98 lakh crore, up from the original ₹1.08 lakh crore.',
-      'First section in Gujarat is targeted for Aug–Sep 2027.',
+      'Revised cost reported at about ₹2 lakh crore, up from the original ₹1.08 lakh crore.',
+      'First section is now expected in December 2027; the original completion target was 2022.',
       'Designed for 320 km/h, with 12 stations on the 508 km corridor, including India’s first undersea rail tunnel.',
-    ],
-    sources: [
-      { label: 'Business Today: cost revision (Oct 2026)', url: 'https://www.businesstoday.in/india/story/rs1-08-lakh-crore-to-rs2-lakh-crore-why-indias-bullet-train-costs-have-surged-563453-2026-10-25' },
-      { label: 'NHSRCL', url: 'https://nhsrcl.in/' },
     ],
     sourceAgency: 'NHSRCL',
     waypoints: [
@@ -70,10 +72,8 @@ export const PROJECTS: Project[] = [
     plannedTag: 'Planned / DPR',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Approval announced Nov 2026; Cabinet note not yet published',
-    openingYear: 2032,
-    lengthKm: 813,
-    estimatedCostCrore: 171000,
+    expectedOpening: 'Approval announced Nov 2026; no Cabinet decision or timeline published',
+    openingYear: null,
     states: ['Delhi', 'Uttar Pradesh'],
     keyCities: ['Delhi', 'Lucknow', 'Varanasi', 'Agra', 'Kanpur', 'Prayagraj'],
     stops: [
@@ -89,17 +89,14 @@ export const PROJECTS: Project[] = [
       'Bhadohi',
       'Varanasi',
     ],
-    travelTimeBefore: 'Delhi → Varanasi: 8h 00m',
+    travelTimeBefore: 'Delhi → Varanasi: 8h 00m (Bharat Build estimate)',
     travelTimeAfter: 'Delhi → Varanasi: 3h 30m (UP CM, Nov 2026)',
     travelTimeBeforeHours: 8,
     travelTimeAfterHours: 3.5,
     highlights: [
-      'Railway Minister said in November 2026 that the PM had approved the corridor.',
-      'Would also cut Delhi–Lucknow to about 2h 10m.',
-      'An Ayodhya spur is part of the corridor concept.',
-    ],
-    sources: [
-      { label: 'India Blooms: approval report (Nov 2026)', url: 'https://www.indiablooms.com/travel/delhi-to-agra-in-59-minutes-delhi-varanasi-in-35-hours-centre-approves-new-bullet-train-corridor/details' },
+      'Railway Minister said on 1 November 2026 that the PM had approved the north corridor.',
+      'UP Chief Minister cited a Delhi–Varanasi journey of about 3.5 hours.',
+      'No length, cost or timeline has been published yet.',
     ],
     sourceAgency: 'NHSRCL',
     waypoints: [
@@ -126,24 +123,20 @@ export const PROJECTS: Project[] = [
     plannedTag: 'Planned / DPR',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'DPR complete; Cabinet sanction pending',
-    openingYear: 2033,
+    expectedOpening: 'DPR finalised (May 2026); no sanction yet',
+    openingYear: null,
     lengthKm: 671,
-    estimatedCostCrore: null,
     states: ['Maharashtra', 'Karnataka', 'Telangana'],
     keyCities: ['Mumbai', 'Pune', 'Hyderabad', 'Solapur'],
     stops: ['Mumbai', 'Pune', 'Solapur', 'Kalaburagi', 'Hyderabad'],
-    travelTimeBefore: 'Mumbai → Hyderabad: 14h 00m',
-    travelTimeAfter: 'Mumbai → Hyderabad: 3h 05m',
-    travelTimeBeforeHours: 14,
-    travelTimeAfterHours: 3.08,
+    travelTimeBefore: 'Mumbai → Hyderabad: about 12h by road today',
+    travelTimeAfter: 'Mumbai → Hyderabad: 3h 13m at most (DPR range 2h 55m–3h 13m, as reported)',
+    travelTimeBeforeHours: 12,
+    travelTimeAfterHours: 3.22,
     highlights: [
-      '671 km Mumbai–Pune–Hyderabad DPR finished in 2026.',
-      'Official target times: Mumbai–Pune 48 min, Pune–Hyderabad 1h 55m.',
-      'No Cabinet sanction or funding model announced yet.',
-    ],
-    sources: [
-      { label: 'Free Press Journal: 671 km DPR', url: 'https://www.freepressjournal.in/mumbai/hyderabad-to-mumbai-in-3-hours-dpr-ready-for-671-km-bullet-train-corridor-via-pune-all-you-need-to-know' },
+      'NHSRCL told Telangana in May 2026 that the 671 km DPR is finalised.',
+      'Route split: 93 km in Telangana, 121 km in Karnataka and 457 km in Maharashtra.',
+      'No Cabinet sanction, cost or funding model announced yet.',
     ],
     sourceAgency: 'NHSRCL',
     waypoints: [
@@ -166,10 +159,9 @@ export const PROJECTS: Project[] = [
     plannedTag: 'Planned / DPR',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Phase 1 Chennai–Bengaluru DPR being updated',
-    openingYear: 2033,
+    expectedOpening: 'Proposed; no sanction or timeline announced',
+    openingYear: null,
     lengthKm: 435,
-    estimatedCostCrore: null,
     states: ['Tamil Nadu', 'Andhra Pradesh', 'Karnataka'],
     keyCities: ['Chennai', 'Bengaluru', 'Mysuru', 'Kolar'],
     stops: [
@@ -187,12 +179,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 4.42,
     travelTimeAfterHours: 1.22,
     highlights: [
-      '306 km Chennai–Bengaluru Phase 1 DPR is being refreshed.',
-      'Mysuru is planned as a later phase of the same corridor.',
-      'No sanction or funding model announced yet.',
-    ],
-    sources: [
-      { label: 'Wikipedia: corridor overview', url: 'https://en.wikipedia.org/wiki/Chennai%E2%80%93Mysuru_high-speed_rail_corridor' },
+      'Proposed 435 km Chennai–Bengaluru–Mysuru corridor.',
+      'No sanction, cost or timeline has been announced.',
+      'Only older news reports were found; no current official status note.',
     ],
     sourceAgency: 'NHSRCL',
     waypoints: [
@@ -216,10 +205,9 @@ export const PROJECTS: Project[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Full corridor 2028',
+    expectedOpening: 'Last Gujarat packages March 2028 (reported)',
     openingYear: 2028,
     lengthKm: 1386,
-    estimatedCostCrore: 100000,
     states: [
       'Delhi',
       'Haryana',
@@ -249,11 +237,8 @@ export const PROJECTS: Project[] = [
     travelTimeAfterHours: 12,
     highlights: [
       'About 929 km was open by March 2026; the full corridor with spurs is about 1,445 km.',
-      'Southern packages toward Mumbai are targeted for 2028.',
-      'Eight-lane greenfield corridor, expandable to 12 lanes.',
-    ],
-    sources: [
-      { label: 'Business Today: what’s open (Nov 2026)', url: 'https://www.businesstoday.in/latest/trends/photo/delhi-mumbai-expressway-whats-open-what-isnt-and-when-it-may-finish-565752-2026-11-05' },
+      'Gujarat packages 8–10 (Gandeva to the Maharashtra border) are targeted for March 2028; the original target was 2024.',
+      'Sanctioned cost reported at ₹96,547 crore.',
     ],
     sourceAgency: 'NHAI',
     waypoints: [
@@ -286,7 +271,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Full road early 2028 (reported Sep 2026)',
     openingYear: 2028,
     lengthKm: 263,
-    estimatedCostCrore: 17000,
     states: ['Karnataka', 'Andhra Pradesh', 'Tamil Nadu'],
     keyCities: ['Bengaluru', 'Chennai', 'Kolar', 'Chittoor', 'Vellore'],
     stops: [
@@ -305,12 +289,8 @@ export const PROJECTS: Project[] = [
     travelTimeAfterHours: 3,
     highlights: [
       'About 100 km is open continuously, including 25 km in Andhra Pradesh since June 2026.',
-      'Passes Hoskote, Kolar, Chittoor, Ranipet and Sriperumbudur.',
-      'Remaining 25.5 km Arakkonam–Kancheepuram package was re-tendered in December 2026.',
-    ],
-    sources: [
-      { label: 'The Hans India: 100 km open', url: 'https://www.thehansindia.com/karnataka/100-km-of-bengaluruchennai-expressway-now-open-to-traffic-1091562' },
-      { label: 'OneIndia: full road likely early 2028 (Sep 2026)', url: 'https://www.oneindia.com/chennai/chennai-bengaluru-in-3-hours-expressway-may-not-be-fully-ready-before-2028-8200183.html' },
+      'Originally due by late 2024; ThePrint reported 2027 in June 2026, and a September 2026 report put the full road at early 2028.',
+      'The 25.5 km Arakkonam–Kancheepuram package stalled in May 2025 amid a contractor dispute.',
     ],
     sourceAgency: 'NHAI',
     waypoints: [
@@ -337,7 +317,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Opened 29 April 2026',
     openingYear: 2026,
     lengthKm: 594,
-    estimatedCostCrore: 36230,
     states: ['Uttar Pradesh'],
     keyCities: ['Meerut', 'Lucknow', 'Prayagraj', 'Hardoi'],
     stops: [
@@ -351,17 +330,14 @@ export const PROJECTS: Project[] = [
       'Pratapgarh',
       'Prayagraj',
     ],
-    travelTimeBefore: 'Meerut → Prayagraj: 11h 00m',
+    travelTimeBefore: 'Meerut → Prayagraj: nearly 12h 00m',
     travelTimeAfter: 'Meerut → Prayagraj: 6h 00m',
-    travelTimeBeforeHours: 11,
+    travelTimeBeforeHours: 12,
     travelTimeAfterHours: 6,
     highlights: [
       'Inaugurated in Hardoi on 29 April 2026.',
       'Six-lane greenfield spine across 12 districts of Uttar Pradesh.',
       'Links western UP industry with central and eastern markets.',
-    ],
-    sources: [
-      { label: 'News On AIR: inauguration', url: 'https://newsonair.gov.in/pm-modi-inaugurates-594-km-long-ganga-expressway-connecting-meerut-to-prayagraj/' },
     ],
     sourceAgency: 'UPEIDA',
     waypoints: [
@@ -390,7 +366,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Fully open 5 June 2025',
     openingYear: 2025,
     lengthKm: 701,
-    estimatedCostCrore: 55000,
     states: ['Maharashtra'],
     keyCities: ['Mumbai', 'Nashik', 'Aurangabad', 'Nagpur'],
     stops: [
@@ -411,8 +386,8 @@ export const PROJECTS: Project[] = [
     travelTimeAfterHours: 8,
     highlights: [
       'Fully operational end-to-end since June 2025.',
-      'Cuts the Mumbai–Nagpur drive by about eight hours.',
-      'Six-lane access-controlled state expressway.',
+      'The final 75 km Igatpuri–Amane stretch opened on 5 June 2025.',
+      '701 km state expressway built by MSRDC.',
     ],
     sourceAgency: 'MSRDC',
     waypoints: [
@@ -438,10 +413,9 @@ export const PROJECTS: Project[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Full opening 2027',
-    openingYear: 2027,
+    expectedOpening: 'Whole-route target (Dec 2025) has passed; no newer official date found',
+    openingYear: null,
     lengthKm: 1257,
-    estimatedCostCrore: 80000,
     states: ['Punjab', 'Haryana', 'Rajasthan', 'Gujarat'],
     keyCities: ['Amritsar', 'Jaipur', 'Ahmedabad', 'Jamnagar', 'Jodhpur'],
     stops: [
@@ -459,12 +433,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 26,
     travelTimeAfterHours: 13,
     highlights: [
-      'Rajasthan section has been open since July 2023; Punjab packages remain the last gap.',
-      'Connects landlocked north India to Gujarat ports.',
-      'Six-lane Bharatmala economic corridor.',
-    ],
-    sources: [
-      { label: 'Wikipedia: project overview and cost', url: 'https://en.wikipedia.org/wiki/Amritsar%E2%80%93Jamnagar_Expressway' },
+      'The Hanumangarh–Jalore section in Rajasthan was inaugurated on 8 July 2023.',
+      'Earlier targets of September 2023 and December 2025 have both passed.',
+      'Connects north India to the Gujarat coast.',
     ],
     sourceAgency: 'NHAI',
     waypoints: [
@@ -489,10 +460,9 @@ export const PROJECTS: Project[] = [
     status: 'Under Construction',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Phased through 2028',
+    expectedOpening: 'Between 2027 and early 2028 (reported)',
     openingYear: 2028,
     lengthKm: 900,
-    estimatedCostCrore: 45000,
     states: ['Maharashtra', 'Karnataka', 'Andhra Pradesh', 'Tamil Nadu'],
     keyCities: ['Surat', 'Nashik', 'Solapur', 'Chennai', 'Kurnool'],
     stops: [
@@ -507,12 +477,9 @@ export const PROJECTS: Project[] = [
       'Chennai',
     ],
     highlights: [
-      'Nashik → Chennai route (~900 km revised after the Surat–Nashik leg was dropped in Dec 2025; earlier Surat–Chennai DPR was 1,271 km).',
-      'Kurnool–Kadapa 189 km section is complete.',
-      'Maharashtra Nashik–Akkalkot package is India’s largest BOT highway.',
-    ],
-    sources: [
-      { label: 'News24: revised Nashik–Chennai route', url: 'https://news24online.com/photos/india/chennai-nashik-expressway-to-now-connect-4-indian-states-can-reach-from-chennai-to-maharashtra-in-just-16-hours-is-set-to-open-by-early-2028-833704' },
+      'Reported as realigned to start at Nashik (about 900 km); the original Surat–Chennai plan was over 1,200 km.',
+      'Construction on the Karnataka packages began in January 2023.',
+      'Bids were invited in May 2026 for the 374 km Nashik–Akkalkot section.',
     ],
     sourceAgency: 'NHAI',
     waypoints: [
@@ -540,7 +507,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Haryana section March 2024; Delhi section 17 August 2025',
     openingYear: 2024,
     lengthKm: 29,
-    estimatedCostCrore: null,
     states: ['Delhi', 'Haryana'],
     keyCities: ['Delhi', 'Gurugram'],
     stops: ['Mahipalpur', 'Dwarka', 'New Gurugram', 'Kherki Daula'],
@@ -550,11 +516,8 @@ export const PROJECTS: Project[] = [
     travelTimeAfterHours: 0.42,
     highlights: [
       'Delhi section opened 17 August 2025, completing the corridor.',
-      'Includes India’s widest 16-lane urban expressway stretch.',
+      'The Delhi section is 10.1 km and cost about ₹5,360 crore (PIB).',
       'Relieves NH-48 through Gurugram.',
-    ],
-    sources: [
-      { label: 'PIB: Delhi section opening (Aug 2025)', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2157088' },
     ],
     sourceAgency: 'NHAI',
     waypoints: [
@@ -577,7 +540,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Opened 14 April 2026',
     openingYear: 2026,
     lengthKm: 213,
-    estimatedCostCrore: 12000,
     states: ['Delhi', 'Uttar Pradesh', 'Uttarakhand'],
     keyCities: ['Delhi', 'Meerut', 'Dehradun'],
     stops: ['Akshardham', 'Baghpat', 'Shamli', 'Saharanpur', 'Dehradun'],
@@ -586,12 +548,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 6.5,
     travelTimeAfterHours: 2.5,
     highlights: [
-      'Inaugurated 14 April 2026 as a six-lane economic corridor.',
-      'Includes a 12 km elevated wildlife corridor.',
-      'Cuts the hill-station drive to about two and a half hours.',
-    ],
-    sources: [
-      { label: 'PIB: inauguration (Apr 2026)', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2251855' },
+      'Inaugurated 14 April 2026 as an economic corridor.',
+      'Includes a nearly 12 km elevated wildlife corridor.',
+      'PIB says ₹12,000 crore had been invested in construction by the opening.',
     ],
     sourceAgency: 'NHAI',
     waypoints: [
@@ -614,19 +573,18 @@ export const PROJECTS: Project[] = [
     asOf: ASOF,
     expectedOpening: 'Opened 12 March 2023',
     openingYear: 2023,
-    lengthKm: 119,
-    estimatedCostCrore: 8480,
+    lengthKm: 118,
     states: ['Karnataka'],
     keyCities: ['Bengaluru', 'Mysuru', 'Mandya'],
     stops: ['Bengaluru', 'Bidadi', 'Ramanagara', 'Channapatna', 'Maddur', 'Mandya', 'Mysuru'],
     travelTimeBefore: 'Bengaluru → Mysuru: 3h 00m',
-    travelTimeAfter: 'Bengaluru → Mysuru: 1h 30m',
+    travelTimeAfter: 'Bengaluru → Mysuru: about 1h 15m',
     travelTimeBeforeHours: 3,
-    travelTimeAfterHours: 1.5,
+    travelTimeAfterHours: 1.25,
     highlights: [
-      'Fully operational since March 2023.',
-      'Mix of brownfield upgrade and greenfield alignment.',
-      'Halves the Bengaluru–Mysuru drive on a good day.',
+      'Dedicated to the nation on 12 March 2023.',
+      'PIB: cuts the trip from around 3 hours to about 75 minutes.',
+      'Built at a cost of around ₹8,480 crore.',
     ],
     sourceAgency: 'NHAI',
     waypoints: [
@@ -645,14 +603,14 @@ export const PROJECTS: Project[] = [
     id: 'atal-setu',
     name: 'Mumbai Trans Harbour Link (Atal Setu)',
     shortName: 'Atal Setu',
-    category: 'expressway',
+    category: 'bridge',
     status: 'Operational',
     completionPct: 100,
     asOf: ASOF,
-    expectedOpening: 'Opened 13 January 2024',
+    typeLabel: 'Sea bridge',
+    expectedOpening: 'Inaugurated 12 January 2024',
     openingYear: 2024,
     lengthKm: 21.8,
-    estimatedCostCrore: 17843,
     states: ['Maharashtra'],
     keyCities: ['Mumbai', 'Navi Mumbai'],
     stops: ['Sewri', 'MTHL sea span', 'Chirle', 'Nhava Sheva'],
@@ -661,9 +619,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 2,
     travelTimeAfterHours: 0.33,
     highlights: [
-      'India’s longest sea bridge, open since January 2024.',
+      'India’s longest sea bridge, inaugurated on 12 January 2024.',
+      'About 16.5 km of its 21.8 km runs over the sea.',
       'Direct feed toward Navi Mumbai International Airport.',
-      'A 7.35 km connector toward the Mumbai–Pune Expressway is still being finished.',
     ],
     sourceAgency: 'MMRDA',
     waypoints: [
@@ -680,27 +638,26 @@ export const PROJECTS: Project[] = [
     name: 'Mumbai Coastal Road',
     shortName: 'Mumbai Coastal Road',
     category: 'expressway',
-    status: 'Partially Open',
-    completionPct: null,
+    status: 'Operational',
+    completionPct: 100,
     asOf: ASOF,
-    expectedOpening: 'Northern extension 2028',
-    openingYear: 2028,
-    lengthKm: 29.2,
-    estimatedCostCrore: null,
+    expectedOpening: 'Fully open 15 August 2025',
+    openingYear: 2025,
+    lengthKm: 10.58,
     states: ['Maharashtra'],
     keyCities: ['Mumbai'],
-    stops: ['Marine Drive', 'Worli', 'Bandra', 'Versova (planned north)'],
+    stops: [
+      'Marine Drive',
+      'Worli',
+    ],
     travelTimeBefore: 'Nariman Point → Worli: 0h 45m',
     travelTimeAfter: 'Nariman Point → Worli: 0h 12m',
     travelTimeBeforeHours: 0.75,
     travelTimeAfterHours: 0.2,
     highlights: [
-      'Southern 10.6 km stretch is open; its cost was revised to ₹14,977 cr.',
-      'Northern Bandra–Versova–Bhayandar extension is targeted for December 2028 and costed separately.',
-      'Reclaimed seafront corridor along Mumbai’s west coast.',
-    ],
-    sources: [
-      { label: 'Free Press Journal: cost revision', url: 'https://www.freepressjournal.in/mumbai/mumbai-coastal-road-project-cost-rises-to-14977-crore-after-seventh-revision' },
+      'The 10.58 km southern stretch has been fully open since 15 August 2025.',
+      'Cost revised seven times, from ₹12,721 crore (2018) to ₹14,977 crore.',
+      'The northern Bandra–Versova extension is a separate project and is not tracked here.',
     ],
     sourceAgency: 'BMC',
     waypoints: [
@@ -709,9 +666,6 @@ export const PROJECTS: Project[] = [
       [18.97, 72.81],
       [19.0, 72.815],
       [19.03, 72.818],
-      [19.06, 72.82],
-      [19.12, 72.825],
-      [19.17, 72.8],
     ],
     pin: [18.97, 72.81],
   },
@@ -725,8 +679,7 @@ export const PROJECTS: Project[] = [
     asOf: ASOF,
     expectedOpening: 'Opened 16 November 2021',
     openingYear: 2021,
-    lengthKm: 341,
-    estimatedCostCrore: 22494,
+    lengthKm: 340.8,
     states: ['Uttar Pradesh'],
     keyCities: ['Lucknow', 'Ayodhya', 'Ghazipur'],
     stops: [
@@ -773,7 +726,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Opened 16 July 2022',
     openingYear: 2022,
     lengthKm: 296,
-    estimatedCostCrore: 14850,
     states: ['Uttar Pradesh'],
     keyCities: ['Etawah', 'Jhansi', 'Chitrakoot'],
     stops: ['Etawah', 'Auraiya', 'Jalaun', 'Hamirpur', 'Mahoba', 'Banda', 'Chitrakoot'],
@@ -785,9 +737,6 @@ export const PROJECTS: Project[] = [
       'Operational since July 2022.',
       'Four-lane expressway ending on the Agra–Lucknow Expressway near Etawah.',
       'Opens up the Bundelkhand region to the UP expressway network.',
-    ],
-    sources: [
-      { label: 'PIB: inauguration (Jul 2022)', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1841987' },
     ],
     sourceAgency: 'UPEIDA',
     waypoints: [
@@ -812,7 +761,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Opened 10 August 2025',
     openingYear: 2025,
     lengthKm: 19.15,
-    estimatedCostCrore: 7000,
     states: ['Karnataka'],
     keyCities: ['Bengaluru'],
     stops: [
@@ -832,9 +780,6 @@ export const PROJECTS: Project[] = [
       'Fully operational since August 2025.',
       'Puts Electronic City on the metro map.',
       'Interchanges with Green, Pink and future Blue lines.',
-    ],
-    sources: [
-      { label: 'PIB: opening (Aug 2025)', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2154848' },
     ],
     sourceAgency: 'BMRCL',
     waypoints: [
@@ -857,10 +802,9 @@ export const PROJECTS: Project[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Underground stretch 2027 (target; reports differ on the month)',
-    openingYear: 2027,
-    lengthKm: 21.25,
-    estimatedCostCrore: 11000,
+    expectedOpening: 'Underground section: no confirmed date',
+    openingYear: null,
+    lengthKm: 21.26,
     states: ['Karnataka'],
     keyCities: ['Bengaluru'],
     stops: [
@@ -877,12 +821,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 1,
     travelTimeAfterHours: 0.47,
     highlights: [
-      '7.5 km elevated Kalena Agrahara–Tavarekere stretch opened November 2026.',
-      '13.8 km underground section toward Nagawara is still under construction.',
-      'North–south spine through central Bengaluru.',
-    ],
-    sources: [
-      { label: 'Siasat: 7.5 km stretch opens to commuters (13 Nov 2026)', url: 'https://www.siasat.com/pink-lines-7-5-km-stretch-to-open-for-commuters-on-november-14-3576124/' },
+      '7.5 km elevated SG Palya–Kalena Agrahara stretch opened on 14 November 2026.',
+      'The 13.76 km underground section toward Nagawara is still under construction.',
+      'Full line: 21.26 km with 18 stations.',
     ],
     sourceAgency: 'BMRCL',
     waypoints: [
@@ -906,10 +847,9 @@ export const PROJECTS: Project[] = [
     status: 'Under Construction',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Phased 2027–2028',
+    expectedOpening: 'Silk Board–KR Puram May 2027; airport March 2028 (targets)',
     openingYear: 2027,
     lengthKm: 58.19,
-    estimatedCostCrore: 14844,
     states: ['Karnataka'],
     keyCities: ['Bengaluru'],
     stops: [
@@ -930,9 +870,6 @@ export const PROJECTS: Project[] = [
       'Trial runs began in November 2026.',
       'Silk Board–KR Puram is targeted for May 2027; the airport section for March 2028.',
       'First metro link from the city to Kempegowda International Airport.',
-    ],
-    sources: [
-      { label: 'Construction World: new deadlines', url: 'https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/bengaluru-metro-pink-and-blue-lines-get-fresh-deadlines/100969' },
     ],
     sourceAgency: 'BMRCL',
     waypoints: [
@@ -956,10 +893,9 @@ export const PROJECTS: Project[] = [
     status: 'Under Construction',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'End 2028',
-    openingYear: 2028,
+    expectedOpening: 'Phase II target was 2027 (Oct 2024); no newer official date found',
+    openingYear: null,
     lengthKm: 45.8,
-    estimatedCostCrore: null,
     states: ['Tamil Nadu'],
     keyCities: ['Chennai'],
     stops: [
@@ -979,9 +915,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 2,
     travelTimeAfterHours: 0.92,
     highlights: [
-      'Most underground-heavy corridor in Chennai Phase 2.',
+      'Madhavaram–SIPCOT: 45.8 km with 50 stations (Cabinet approval, October 2024).',
       'Links north Chennai with the OMR IT belt.',
-      'Part of the 118.9 km Phase 2 programme (total ₹63,246 cr).',
+      'Part of the 118.9 km Phase II programme (total ₹63,246 crore).',
     ],
     sourceAgency: 'CMRL',
     waypoints: [
@@ -1005,10 +941,9 @@ export const PROJECTS: Project[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Lighthouse stretch 2027–2028',
-    openingYear: 2028,
+    expectedOpening: 'Underground run to Lighthouse: no confirmed date',
+    openingYear: null,
     lengthKm: 26.1,
-    estimatedCostCrore: null,
     states: ['Tamil Nadu'],
     keyCities: ['Chennai'],
     stops: [
@@ -1027,9 +962,6 @@ export const PROJECTS: Project[] = [
       '15 km Poonamallee Bypass–Vadapalani opened 11 October 2026.',
       'First passenger stretch of Chennai Metro Phase 2.',
       'Remaining underground run to Lighthouse is still under construction.',
-    ],
-    sources: [
-      { label: 'DT Next: Vadapalani–Poonamallee opening', url: 'https://www.dtnext.in/news/chennai/vadapalanipoonamallee-metro-10-key-features-station-list-and-train-timings' },
     ],
     sourceAgency: 'CMRL',
     waypoints: [
@@ -1052,10 +984,9 @@ export const PROJECTS: Project[] = [
     status: 'Under Construction',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'End 2028',
-    openingYear: 2028,
+    expectedOpening: 'Phase II target was 2027 (Oct 2024); no newer official date found',
+    openingYear: null,
     lengthKm: 47,
-    estimatedCostCrore: null,
     states: ['Tamil Nadu'],
     keyCities: ['Chennai'],
     stops: [
@@ -1073,9 +1004,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 2.17,
     travelTimeAfterHours: 1,
     highlights: [
-      'Almost entirely elevated ring-style corridor.',
+      'Madhavaram–Sholinganallur: 47 km with 48 stations (Cabinet approval, October 2024).',
       'Ties the western suburbs to OMR without entering the core.',
-      'Part of the 118.9 km Phase 2 programme.',
+      'Part of the 118.9 km Phase II programme (total ₹63,246 crore).',
     ],
     sourceAgency: 'CMRL',
     waypoints: [
@@ -1102,7 +1033,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Fully open October 2025',
     openingYear: 2025,
     lengthKm: 33.5,
-    estimatedCostCrore: 37276,
     states: ['Maharashtra'],
     keyCities: ['Mumbai'],
     stops: [
@@ -1147,10 +1077,9 @@ export const PROJECTS: Project[] = [
     status: 'Under Construction',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'First stretch Jan–Feb 2027',
+    expectedOpening: 'First stretch Jan–Feb 2027, subject to safety certification',
     openingYear: 2027,
     lengthKm: 32.32,
-    estimatedCostCrore: 14549,
     states: ['Maharashtra'],
     keyCities: ['Mumbai', 'Thane'],
     stops: [
@@ -1167,12 +1096,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 1.67,
     travelTimeAfterHours: 0.83,
     highlights: [
-      'Civil works largely complete; CMRS inspection began December 2026.',
-      'Cadbury Junction–Gaimukh 10.5 km is first in line to open.',
-      'Eastern suburbs and Thane finally get a north–south metro.',
-    ],
-    sources: [
-      { label: 'Free Press Journal: CMRS trials (Dec 2026)', url: 'https://www.freepressjournal.in/mumbai/thane-metro-connectivity-gets-closer-as-cmrs-trials-begin-on-lines-4-and-4a-joint-launch-with-lines-5-and-9-possible' },
+      'Safety (CMRS) trials were scheduled to start on 22 December 2026.',
+      'Cadbury Junction–Gaimukh is first in line to open.',
+      'Eastern suburbs and Thane get a north–south metro.',
     ],
     sourceAgency: 'MMRDA',
     waypoints: [
@@ -1198,7 +1124,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Priority corridors: Dec 2027 target; remaining corridors by Dec 2030',
     openingYear: 2030,
     lengthKm: 111,
-    estimatedCostCrore: 24949,
     states: ['Delhi', 'Haryana'],
     keyCities: ['Delhi', 'Gurugram'],
     stops: [
@@ -1217,12 +1142,8 @@ export const PROJECTS: Project[] = [
     travelTimeAfterHours: 0.58,
     highlights: [
       'Majlis Park–Maujpur Pink Line ring is commissioned (except Soorghat station, target June 2027).',
-      'Janakpuri West–RK Ashram and Tughlakabad–Aerocity priority corridors are over 80% built and target December 2027.',
-      '₹24,949 cr covers the three priority corridors; remaining Phase 4 corridors target December 2030.',
-    ],
-    sources: [
-      { label: 'Metro Rail News: Dec 2027 & 2030 timeline (Dec 2026)', url: 'https://metrorailnews.in/delhi-metro-phase-4-timeline-2027/' },
-      { label: 'PIB: Phase 4 progress', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2208099' },
+      'PIB said in December 2025 that 80.43% of civil works on the priority corridors were done, with completion in stages by December 2026.',
+      'DMRC officials now give December 2027 for the priority corridors and December 2030 for the rest.',
     ],
     segments: [
       [[28.724, 77.14], [28.71, 77.2], [28.7, 77.28]],
@@ -1254,9 +1175,8 @@ export const PROJECTS: Project[] = [
     status: 'Planned',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Tenders targeted 2027',
-    openingYear: 2030,
-    estimatedCostCrore: null,
+    expectedOpening: 'In-principle approval (May 2026); no timeline',
+    openingYear: null,
     states: ['Telangana'],
     keyCities: ['Hyderabad'],
     stops: [
@@ -1274,18 +1194,15 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 1.5,
     travelTimeAfterHours: 0.75,
     highlights: [
-      'Centre granted in-principle approval; funding model still being settled.',
-      'Seven corridors include the long-awaited airport link.',
-      'Telangana took over the Phase 1 network from L&T in December 2026.',
+      'Centre granted in-principle approval in May 2026; Telangana is to submit the DPR.',
+      'Funding is proposed as a 50:50 Centre–state partnership.',
+      'Length differs between reports (about 162 km vs 164 km).',
     ],
-    capacity: 'Length not final (state plan 122.9 km; Centre cited about 162 km)',
+    capacity: 'Length not final (reports say about 162–164 km)',
     segments: [
       [[17.371, 78.558], [17.345, 78.552], [17.3, 78.52], [17.24, 78.43]],
       [[17.494, 78.399], [17.53, 78.27]],
       [[17.447, 78.498], [17.63, 78.48]],
-    ],
-    sources: [
-      { label: 'Sakshi Post: Centre’s nod', url: 'https://www.sakshipost.com/news/telangana/hyderabad-metro-rail-phase-2-centre-nods-164-km-expansion-479694' },
     ],
     sourceAgency: 'HMRL',
     waypoints: [
@@ -1309,10 +1226,9 @@ export const PROJECTS: Project[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Opened November 2026; remaining stations soon',
+    expectedOpening: 'Opened 4 November 2026 with 17 of 23 stations',
     openingYear: 2026,
-    lengthKm: 23.3,
-    estimatedCostCrore: 8313,
+    lengthKm: 23.2,
     states: ['Maharashtra'],
     keyCities: ['Pune'],
     stops: [
@@ -1332,9 +1248,6 @@ export const PROJECTS: Project[] = [
       'Opened 4 November 2026 with 17 of 23 stations in service.',
       'PPP metro linking the Rajiv Gandhi Infotech Park to the city core.',
       'Elevated corridor via Baner and Ganeshkhind Road.',
-    ],
-    sources: [
-      { label: 'Swarajya: opening (Nov 2026)', url: 'https://swarajyamag.com/news-brief/punes-pink-line-metro-launches-4th-november-17-stations-ready-fares-range-from-12-to-62' },
     ],
     sourceAgency: 'Pune IT City Metro',
     waypoints: [
@@ -1360,7 +1273,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Beleghata–IT Centre awaits safety clearance; airport leg later',
     openingYear: 2027,
     lengthKm: 29.87,
-    estimatedCostCrore: null,
     states: ['West Bengal'],
     keyCities: ['Kolkata'],
     stops: [
@@ -1380,9 +1292,6 @@ export const PROJECTS: Project[] = [
       'Services currently run Kavi Subhash–Beleghata.',
       'Beleghata–IT Centre awaits safety clearance; no opening date confirmed.',
       'Airport leg runs through New Town.',
-    ],
-    sources: [
-      { label: 'Railly News: safety clearance (Dec 2026)', url: 'https://raillynews.com/2026/12/kolkata-orange-line-sector-v-extension-safety-clearance/' },
     ],
     sourceAgency: 'Metro Railway Kolkata',
     waypoints: [
@@ -1409,7 +1318,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Phase 2 completed January 2026',
     openingYear: 2026,
     lengthKm: 40,
-    estimatedCostCrore: null,
     states: ['Gujarat'],
     keyCities: ['Ahmedabad', 'Gandhinagar'],
     stops: [
@@ -1425,12 +1333,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 1,
     travelTimeAfterHours: 0.58,
     highlights: [
-      'Phase 2 Sector 10A–Mahatma Mandir opened 11 January 2026 (Phase 2 cost ₹5,384 cr).',
+      'Remaining Phase 2 stretch, Sector 10A–Mahatma Mandir, opened 11 January 2026.',
       'Twin-city metro now runs end to end.',
-      'Airport and GIFT City–Shahpur spurs were sanctioned in 2026.',
-    ],
-    sources: [
-      { label: 'PM India: last Phase 2 stretch inaugurated (11 Jan 2026)', url: 'https://www.pmindia.gov.in/en/news_updates/pm-shares-glimpses-of-inauguration-of-phase-2-of-ahmedabad-metro' },
+      'Links Ahmedabad and Gandhinagar.',
     ],
     sourceAgency: 'GMRC',
     waypoints: [
@@ -1455,7 +1360,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'August 2027',
     openingYear: 2027,
     lengthKm: 11.2,
-    estimatedCostCrore: 1957,
     states: ['Kerala'],
     keyCities: ['Kochi'],
     stops: ['JLN Stadium', 'Kakkanad', 'Infopark'],
@@ -1464,12 +1368,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 0.75,
     travelTimeAfterHours: 0.33,
     highlights: [
-      'Commissioning slipped from December 2026 to August 2027.',
-      'Takes metro into the Kakkanad IT corridor.',
-      '11.2 km Phase 2 Pink Line.',
-    ],
-    sources: [
-      { label: 'Construction World: Aug 2027 target', url: 'https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/kochi-metro-phase-ii-targets-august-2027-completion/98380' },
+      'Revised completion deadline is August 2027.',
+      'Takes metro from JLN Stadium into the Kakkanad IT corridor.',
+      'Project value reported at about ₹1,957 crore.',
     ],
     sourceAgency: 'KMRL',
     waypoints: [
@@ -1488,20 +1389,16 @@ export const PROJECTS: Project[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Phased through 2027–2028',
-    openingYear: 2027,
+    expectedOpening: 'Remaining stretches: no confirmed date',
+    openingYear: null,
     lengthKm: 31.4,
-    estimatedCostCrore: 13366,
     states: ['Bihar'],
     keyCities: ['Patna'],
     stops: ['Danapur', 'Patna Junction', 'Malahi Pakri', 'New ISBT', 'Khemnichak'],
     highlights: [
-      'Priority stretch extended to Malahi Pakri in July 2026.',
-      'Two corridors totaling about 33 km.',
-      'Khemnichak interchange targeted for 2027.',
-    ],
-    sources: [
-      { label: 'PIB: project approval', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1564352' },
+      'Union Cabinet approved two corridors in February 2019 at ₹13,365.77 crore.',
+      'The approval set a five-year completion period.',
+      'Part of the network is now in passenger service.',
     ],
     sourceAgency: 'PMRCL',
     waypoints: [
@@ -1525,7 +1422,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Corridor 1 remainder after safety inspection; Corridor 2 later',
     openingYear: 2027,
     lengthKm: 32.4,
-    estimatedCostCrore: 11076,
     states: ['Uttar Pradesh'],
     keyCities: ['Kanpur'],
     stops: ['IIT Kanpur', 'Kalyanpur', 'Kanpur Central', 'Naubasta', 'CSA', 'Barra'],
@@ -1534,9 +1430,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 0.83,
     travelTimeAfterHours: 0.42,
     highlights: [
-      '16 km IIT Kanpur–Kanpur Central is operational.',
-      'Central–Naubasta stretch of Corridor 1 passed its safety inspection in June 2026.',
-      'Corridor 2 underground testing began in 2026.',
+      'IIT Kanpur–Kanpur Central stretch is operational (14 stations by July 2026).',
+      'Safety inspection of Kanpur Central–Naubasta was completed in July 2026.',
+      'Corridor 1 will run IIT Kanpur–Naubasta once cleared.',
     ],
     sourceAgency: 'UPMRC',
     waypoints: [
@@ -1561,7 +1457,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'ISBT extension: opening date not confirmed',
     openingYear: 2027,
     lengthKm: 29.4,
-    estimatedCostCrore: 8379,
     states: ['Uttar Pradesh'],
     keyCities: ['Agra'],
     stops: ['Taj East Gate', 'Agra Fort', 'Mankameshwar', 'Raja Ki Mandi', 'ISBT', 'Sikandra'],
@@ -1570,9 +1465,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 0.67,
     travelTimeAfterHours: 0.3,
     highlights: [
-      '6 km Taj East Gate–Mankameshwar priority stretch is operational.',
-      'Five more stations to ISBT are built and awaiting inauguration.',
-      'Corridor 2 trials have started toward Sadar Bazar.',
+      'Taj East Gate–Jama Masjid (about 6.5 km) has run since March 2024.',
+      'Whole of Corridor 1 was targeted for June 2026; completion is not confirmed here.',
+      'Corridor 2 is targeted for June 2027.',
     ],
     sourceAgency: 'UPMRC',
     segments: [
@@ -1619,10 +1514,9 @@ export const PROJECTS: Project[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Remaining corridors 2027–2028',
-    openingYear: 2027,
+    expectedOpening: 'Remaining corridors: no confirmed date',
+    openingYear: null,
     lengthKm: 27.87,
-    estimatedCostCrore: 6941,
     states: ['Madhya Pradesh'],
     keyCities: ['Bhopal'],
     stops: ['Karond', 'AIIMS', 'Subhash Nagar', 'DB Mall', 'Bhadbhada'],
@@ -1631,12 +1525,9 @@ export const PROJECTS: Project[] = [
     travelTimeBeforeHours: 0.83,
     travelTimeAfterHours: 0.42,
     highlights: [
-      'Priority corridor has carried passengers since 21 December 2025.',
-      'Underground excavation started in December 2026.',
+      'The 7 km priority corridor (8 stations) was inaugurated on 20 December 2025.',
       'Two-corridor network across the capital.',
-    ],
-    sources: [
-      { label: 'News On AIR: service start', url: 'https://www.newsonair.gov.in/metro-train-services-officially-commenced-in-bhopal-madhya-pradesh' },
+      'Further stretches are under construction.',
     ],
     sourceAgency: 'MPMRCL',
     waypoints: [
@@ -1657,10 +1548,9 @@ export const PROJECTS: Project[] = [
     status: 'Partially Open',
     completionPct: null,
     asOf: ASOF,
-    expectedOpening: 'Remaining ring 2027–2028',
-    openingYear: 2027,
+    expectedOpening: 'Remaining ring: no confirmed date',
+    openingYear: null,
     lengthKm: 31.5,
-    estimatedCostCrore: 7500,
     states: ['Madhya Pradesh'],
     keyCities: ['Indore'],
     stops: ['Gandhi Nagar', 'Radisson Square', 'Airport', 'Palasia', 'Railway Station', 'Super Corridor'],
@@ -1672,9 +1562,6 @@ export const PROJECTS: Project[] = [
       'Priority Corridor 2 opened September 2026, taking the network to 17 km.',
       'Yellow Line ring is being built in phases.',
       'Links the airport and Super Corridor IT belt.',
-    ],
-    sources: [
-      { label: 'GK Today: Priority Corridor 2', url: 'https://www.gktoday.in/indore-metro-priority-corridor-2-inaugurated/' },
     ],
     sourceAgency: 'MPMRCL',
     waypoints: [
@@ -1699,7 +1586,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Inaugurated 28 March 2026; commercial flights from 15 June 2026',
     openingYear: 2026,
     capacity: 'Phase 1 · ~12 million passengers/year',
-    estimatedCostCrore: 11200,
     states: ['Uttar Pradesh'],
     keyCities: ['Delhi', 'Noida', 'Jewar'],
     stops: ['Jewar', 'Yamuna Expressway', 'Noida', 'Delhi-NCR'],
@@ -1707,9 +1593,6 @@ export const PROJECTS: Project[] = [
       'Commercial flights began 15 June 2026; NCR’s second international airport.',
       'Sits on the Yamuna Expressway.',
       'Designed to grow into a multi-runway hub.',
-    ],
-    sources: [
-      { label: 'News On AIR: first commercial flights', url: 'https://newsonair.gov.in/noida-international-airport-in-jewar-begins-commercial-flight-operations-this-morning/' },
     ],
     sourceAgency: 'NIAL',
     waypoints: [
@@ -1730,7 +1613,6 @@ export const PROJECTS: Project[] = [
     expectedOpening: 'Commercial flights 25 December 2025',
     openingYear: 2025,
     capacity: 'Phase 1 · 20 million passengers/year',
-    estimatedCostCrore: 19650,
     states: ['Maharashtra'],
     keyCities: ['Mumbai', 'Navi Mumbai'],
     stops: ['Ulwe', 'Atal Setu', 'Panvel', 'Navi Mumbai'],
@@ -1738,9 +1620,6 @@ export const PROJECTS: Project[] = [
       'Commercial operations began 25 December 2025.',
       'Second airport for the Mumbai Metropolitan Region.',
       'Atal Setu is the primary island-city road link.',
-    ],
-    sources: [
-      { label: 'Business Standard: operations begin', url: 'https://www.business-standard.com/industry/aviation/navi-mumbai-airport-adani-flight-operations-indigo-aviation-125122500119_1.html' },
     ],
     sourceAgency: 'CIDCO / NMIAL',
     waypoints: [
@@ -1758,21 +1637,16 @@ export const PROJECTS: Project[] = [
     status: 'Operational',
     completionPct: 100,
     asOf: ASOF,
-    expectedOpening: 'Commercial flights 17 August 2026',
+    expectedOpening: 'Inaugurated 1 August 2026',
     openingYear: 2026,
     capacity: '6 million passengers/year',
-    estimatedCostCrore: 4592,
     states: ['Andhra Pradesh'],
     keyCities: ['Visakhapatnam', 'Vizianagaram'],
     stops: ['Bhogapuram', 'NH-16', 'Visakhapatnam'],
     highlights: [
-      'Inaugurated 1 August 2026 and named after Alluri Sitarama Raju; commercial flights from 17 August.',
-      'Takes over scheduled traffic from the old Visakhapatnam airport, about 45 km to the south.',
-      'Phase 1 cost per PIB: about ₹4,592 cr.',
-    ],
-    sources: [
-      { label: 'PIB: Phase 1 approval', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1922036' },
-      { label: 'The News Minute: inauguration and name', url: 'https://www.thenewsminute.com/amp/story/andhra-pradesh/pm-modi-inaugurates-bhogapuram-airport-names-it-after-alluri-sitarama-raju' },
+      'Inaugurated on 1 August 2026 and named after Alluri Sitarama Raju.',
+      'Phase 1 approved in May 2023 at about ₹4,592 crore for 6 million passengers a year (PIB).',
+      'Serves Visakhapatnam and north coastal Andhra Pradesh.',
     ],
     sourceAgency: 'GVIAL / AAI',
     waypoints: [
@@ -1790,16 +1664,15 @@ export const PROJECTS: Project[] = [
     status: 'Operational',
     completionPct: 100,
     asOf: ASOF,
-    expectedOpening: 'Opened January 2023',
-    openingYear: 2023,
+    expectedOpening: 'Inaugurated 11 December 2022',
+    openingYear: 2022,
     capacity: 'Phase 1 · 4.4 million passengers/year',
-    estimatedCostCrore: 2870,
     states: ['Goa'],
     keyCities: ['Goa', 'Panaji'],
     stops: ['Mopa', 'NH-66', 'Panaji'],
     highlights: [
-      'Operational since January 2023.',
-      'Greenfield airport serving north Goa.',
+      'Inaugurated on 11 December 2022.',
+      'Greenfield airport serving north Goa, built for about 4.4 million passengers a year in Phase I.',
       'Complements Dabolim rather than replacing it.',
     ],
     sourceAgency: 'GGIAL',
@@ -1814,26 +1687,22 @@ export const PROJECTS: Project[] = [
     id: 'chenab-usbrl',
     name: 'Chenab Rail Bridge / USBRL Kashmir Link',
     shortName: 'Chenab Bridge & USBRL',
-    category: 'airport',
+    category: 'rail',
     status: 'Operational',
     completionPct: 100,
     asOf: ASOF,
-    expectedOpening: 'USBRL commissioned; full operations 2025–2026',
+    expectedOpening: 'Opened June 2025',
     openingYear: 2025,
     lengthKm: 272,
-    estimatedCostCrore: 43780,
     states: ['Jammu and Kashmir'],
     keyCities: ['Jammu', 'Katra', 'Srinagar'],
     stops: ['Udhampur', 'Katra', 'Chenab Bridge', 'Banihal', 'Srinagar', 'Baramulla'],
     highlights: [
-      'World’s highest railway bridge, 359 m above the Chenab river bed.',
-      'PIB: cuts Katra–Srinagar travel time by about 2–3 hours.',
+      'World’s highest railway bridge, 359 m above the Chenab river bed and 1,315 m long.',
+      'The 272 km USBRL was built at ₹43,780 crore (PIB).',
       'Includes the Anji Khad cable-stayed bridge.',
     ],
     typeLabel: 'Rail link',
-    sources: [
-      { label: 'PIB: USBRL factsheet (Jun 2025)', url: 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/jun/doc202564562401.pdf' },
-    ],
     sourceAgency: 'Indian Railways',
     waypoints: [
       [32.916, 75.142],
@@ -1851,14 +1720,13 @@ export const PROJECTS: Project[] = [
     id: 'pamban-bridge',
     name: 'New Pamban Rail Bridge',
     shortName: 'New Pamban Bridge',
-    category: 'airport',
+    category: 'bridge',
     status: 'Operational',
     completionPct: 100,
     asOf: ASOF,
     expectedOpening: 'Opened 6 April 2025',
     openingYear: 2025,
     lengthKm: 2.08,
-    estimatedCostCrore: 535,
     states: ['Tamil Nadu'],
     keyCities: ['Rameswaram', 'Mandapam'],
     stops: ['Mandapam', 'Pamban', 'Rameswaram'],
@@ -1868,9 +1736,6 @@ export const PROJECTS: Project[] = [
       'Opened to trains in April 2025.',
     ],
     typeLabel: 'Bridge',
-    sources: [
-      { label: 'PIB: opening (Apr 2025)', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2118895' },
-    ],
     sourceAgency: 'Indian Railways',
     waypoints: [
       [9.279, 79.189],
@@ -1878,4 +1743,115 @@ export const PROJECTS: Project[] = [
     ],
     pin: [9.2795, 79.198],
   },
+  {
+    id: 'delhi-meerut-rrts',
+    name: 'Delhi–Meerut Namo Bharat RRTS',
+    shortName: 'Delhi–Meerut Namo Bharat',
+    category: 'rail',
+    status: 'Operational',
+    completionPct: 100,
+    asOf: ASOF,
+    expectedOpening: 'Full 82 km corridor dedicated 22 February 2026',
+    openingYear: 2026,
+    lengthKm: 82,
+    states: ['Delhi', 'Uttar Pradesh'],
+    keyCities: ['Delhi', 'Ghaziabad', 'Meerut'],
+    stops: ['Delhi', 'Sahibabad', 'Ghaziabad', 'Modinagar', 'Meerut South', 'Shatabdi Nagar', 'Modipuram'],
+    highlights: [
+      'The entire 82 km Delhi–Meerut corridor was dedicated to the nation on 22 February 2026.',
+      'India’s first regional rapid transit system, designed for 180 km/h.',
+      'Meerut Metro shares the corridor between Meerut South and Modipuram.',
+    ],
+    typeLabel: 'RRTS',
+    sourceAgency: 'NCRTC',
+    waypoints: [
+      [28.588, 77.258],
+      [28.65, 77.315],
+      [28.672, 77.357],
+      [28.671, 77.43],
+      [28.78, 77.5],
+      [28.83, 77.58],
+      [28.93, 77.65],
+      [28.985, 77.705],
+      [29.06, 77.71],
+    ],
+    pin: [28.83, 77.58],
+  },
+  {
+    id: 'western-dfc',
+    name: 'Western Dedicated Freight Corridor',
+    shortName: 'Western Freight Corridor',
+    category: 'rail',
+    status: 'Operational',
+    completionPct: 100,
+    asOf: ASOF,
+    expectedOpening: 'Fully operational 8 September 2026',
+    openingYear: 2026,
+    lengthKm: 1506,
+    states: ['Uttar Pradesh', 'Haryana', 'Rajasthan', 'Gujarat', 'Maharashtra'],
+    keyCities: ['Dadri', 'Rewari', 'Palanpur', 'Vadodara', 'Mumbai'],
+    stops: ['Dadri', 'Rewari', 'Phulera', 'Marwar', 'Palanpur', 'Vadodara', 'Vaitarna', 'JNPT'],
+    highlights: [
+      'The 1,506 km Dadri–JNPT freight-only line became fully operational on 8 September 2026.',
+      'Connects the NCR with Jawaharlal Nehru Port in Mumbai.',
+      'Freight corridor: it carries goods trains, not passengers.',
+    ],
+    typeLabel: 'Freight corridor',
+    sourceAgency: 'DFCCIL',
+    waypoints: [
+      [28.55, 77.55],
+      [28.19, 76.62],
+      [26.87, 75.24],
+      [25.73, 73.61],
+      [24.17, 72.43],
+      [22.26, 73.19],
+      [21.1, 72.85],
+      [19.52, 72.85],
+      [18.95, 72.95],
+    ],
+    pin: [24.17, 72.43],
+  },
+  {
+    id: 'vadhavan-port',
+    name: 'Vadhavan Port',
+    shortName: 'Vadhavan Port',
+    category: 'port',
+    status: 'Planned',
+    completionPct: null,
+    asOf: ASOF,
+    expectedOpening: 'Approved June 2024; no completion date in the Cabinet release',
+    openingYear: null,
+    capacity: '298 million tonnes a year planned',
+    states: ['Maharashtra'],
+    keyCities: ['Dahanu', 'Palghar', 'Mumbai'],
+    stops: [],
+    highlights: [
+      'Union Cabinet approved the all-weather deep-draft port on 19 June 2024 at ₹76,220 crore.',
+      'Planned capacity of 298 million tonnes a year, including about 23.2 million TEUs of containers.',
+      'Built by Vadhavan Port Project Ltd (JNPA 74%, Maharashtra Maritime Board 26%).',
+    ],
+    sourceAgency: 'VPPL (JNPA / MMB)',
+    waypoints: [[19.93, 72.67]],
+    pin: [19.93, 72.67],
+  },
 ]
+
+/**
+ * The cost shown on the map: the latest revised figure, else approved, else reported. Figures
+ * that cover only one section or a wider programme are left to the project page.
+ */
+export function headlineCost(costs: CostFigure[]): number | null {
+  const whole = costs.filter((cost) => !cost.partialScope)
+  const pick = (kind: CostFigure['kind']) => whole.filter((cost) => cost.kind === kind).at(-1)
+  return (pick('revised') ?? pick('approved') ?? pick('reported'))?.crore ?? null
+}
+
+export const PROJECTS: Project[] = BASE.map((project) => {
+  const record = RECORDS[project.id]
+  if (!record) throw new Error(`Missing verification record for ${project.id}`)
+  return {
+    ...project,
+    estimatedCostCrore: headlineCost(record.costs),
+    sources: record.sources.map((source) => ({ label: `${source.publisher}: ${source.label}`, url: source.url })),
+  }
+})
