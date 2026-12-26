@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { PROJECTS } from '../data/projects'
 import { sitemapXml } from './pages'
+import { CITIES } from '../data/cities'
 import {
   accountabilityPage,
+  cityMapFallback,
   dataPage,
   directoryPage,
   esc,
@@ -96,7 +98,19 @@ describe('static pages', () => {
   it('gives map pages readable fallback content', () => {
     const html = mapFallback(PROJECTS, PROJECTS[0])
     expect(html).toContain(PROJECTS[0].name)
+    expect(html).toContain(PROJECTS[0].status)
+    expect(html).toContain(PROJECTS[0].expectedOpening)
     expect(html).toContain('href="/projects"')
+    expect(html).toContain('Official source:')
+  })
+
+  it('gives city map pages the city name and ranked nearby projects', () => {
+    const city = CITIES.find((item) => item.id === 'chennai')!
+    const nearby = PROJECTS.filter((project) => project.keyCities.includes('Chennai'))
+    const html = cityMapFallback(city, nearby)
+    expect(html).toContain('Infrastructure projects near Chennai')
+    expect(html).toContain('<ol>')
+    expect(html).toContain(nearby[0].name)
   })
 
   it('puts static pages in the sitemap and leaves out map deep links', () => {

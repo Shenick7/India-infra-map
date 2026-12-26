@@ -17,7 +17,7 @@ import { PROJECTS } from '../data/projects'
 import { CATEGORY_META, type City, type Project } from '../data/types'
 import { boundsOf } from '../lib/geo'
 import { stateInYear } from '../lib/timeline'
-import { dashFor, INDIA_FIT, SEARCH_FIT_MAX, showDetailTiles } from '../lib/mapStyle'
+import { dashFor, INDIA_FIT, INDIA_FIT_MOBILE, INDIA_FIT_MOBILE_PADDING, SEARCH_FIT_MAX, showDetailTiles } from '../lib/mapStyle'
 
 const ESRI_BASE =
   'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
@@ -97,6 +97,14 @@ function isMobile(): boolean {
   return window.innerWidth <= 820
 }
 
+function indiaFit() {
+  return isMobile() ? INDIA_FIT_MOBILE : INDIA_FIT
+}
+
+function indiaPadding(): [number, number] {
+  return isMobile() ? INDIA_FIT_MOBILE_PADDING : [8, 8]
+}
+
 function sheetPadding(): { paddingTopLeft: [number, number]; paddingBottomRight: [number, number] } {
   return {
     paddingTopLeft: [28, 28],
@@ -125,7 +133,7 @@ function SizeWatcher({ idle }: { idle: boolean }) {
     container.addEventListener('wheel', markTouched, { passive: true })
     const observer = new ResizeObserver(() => {
       map.invalidateSize({ pan: false })
-      if (!touched && idleRef.current) map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: false })
+      if (!touched && idleRef.current) map.fitBounds(indiaFit(), { padding: indiaPadding(), animate: false })
     })
     observer.observe(container)
     return () => {
@@ -149,13 +157,13 @@ function TimeMachineFit({ on }: { on: boolean }) {
     first.current = false
     if (!isMobile()) return
     if (on) {
-      map.fitBounds(INDIA_FIT, {
-        paddingTopLeft: [8, 8],
-        paddingBottomRight: [8, Math.round(window.innerHeight * 0.34)],
+      map.fitBounds(indiaFit(), {
+        paddingTopLeft: indiaPadding(),
+        paddingBottomRight: [indiaPadding()[0], Math.round(window.innerHeight * 0.34)],
         animate: true,
       })
     } else {
-      map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: true })
+      map.fitBounds(indiaFit(), { padding: indiaPadding(), animate: true })
     }
   }, [map, on])
   return null
@@ -178,7 +186,7 @@ function ViewController({
   const first = useRef(true)
 
   useEffect(() => {
-    const onReset = () => map.fitBounds(INDIA_FIT, { padding: [8, 8], animate: true })
+    const onReset = () => map.fitBounds(indiaFit(), { padding: indiaPadding(), animate: true })
     window.addEventListener('india-infra:reset-view', onReset)
     return () => window.removeEventListener('india-infra:reset-view', onReset)
   }, [map])
@@ -236,7 +244,7 @@ function ViewController({
       return
     }
     if (q.length === 0) {
-      map.fitBounds(INDIA_FIT, { padding: [8, 8], animate })
+      map.fitBounds(indiaFit(), { padding: indiaPadding(), animate })
     }
   }, [city, map, projects, query, selected, tripProjectIds])
 
@@ -293,8 +301,8 @@ export function MapView({
         </div>
       )}
       <MapContainer
-        bounds={INDIA_FIT}
-        boundsOptions={{ padding: [8, 8] }}
+        bounds={indiaFit()}
+        boundsOptions={{ padding: indiaPadding() }}
         minZoom={4}
         maxZoom={16}
         zoomSnap={narrow ? 1 : 0.25}

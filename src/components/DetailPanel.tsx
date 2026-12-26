@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CategoryIcon } from './CategoryIcon'
 import { PROJECTS } from '../data/projects'
 import { CATEGORY_META, STAGE_LABEL, type Project } from '../data/types'
@@ -18,6 +18,7 @@ interface DetailPanelProps {
 
 export function DetailPanel({ project, onClose }: DetailPanelProps) {
   const [status, setStatus] = useState<string | null>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
   const color = CATEGORY_META[project.category].color
   const text = formatShareText(project)
   const targets = shareTargets(text)
@@ -54,12 +55,16 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
     }
   }
 
+  useEffect(() => {
+    closeRef.current?.focus()
+  }, [project.id])
+
   const correction = `${REPO_URL}/issues/new?title=${encodeURIComponent(
     `Correction: ${project.name}`,
   )}&body=${encodeURIComponent(`What should change, and the official source:\n\n${projectUrl(project)}`)}`
 
   return (
-    <aside className="detail-panel" aria-label={project.name}>
+    <aside className="detail-panel" role="dialog" aria-modal="true" aria-label={project.name}>
       <div className="detail-handle" aria-hidden="true" />
       <header className="detail-head">
         <div>
@@ -70,7 +75,7 @@ export function DetailPanel({ project, onClose }: DetailPanelProps) {
           </p>
           <h2>{project.name}</h2>
         </div>
-        <button type="button" className="icon-btn" onClick={onClose} aria-label="Close details">
+        <button ref={closeRef} type="button" className="icon-btn" onClick={onClose} aria-label="Close details">
           ×
         </button>
       </header>

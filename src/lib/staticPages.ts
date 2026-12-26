@@ -5,6 +5,7 @@
  * A small shared script (STATIC_JS) adds filters, the travel calculator and "near me".
  */
 import { CITIES } from '../data/cities'
+import type { City } from '../data/types'
 import {
   CATEGORY_META,
   CATEGORY_ORDER,
@@ -116,6 +117,7 @@ export function layout({ meta, active, body, data }: LayoutOptions): string {
     <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/static.css" />
     ${renderHead(meta)}
   </head>
@@ -633,15 +635,53 @@ export function dataPage(projects: Project[]): string {
 
 // ---------------------------------------------------------------- fallback for the map app
 
+function officialSource(project: Project): SourceRef | undefined {
+  const record = recordFor(project)
+  return record.sources.find((source) => source.official) ?? record.sources[0]
+}
+
+function projectFacts(project: Project): string {
+  const record = recordFor(project)
+  const source = officialSource(project)
+  const length =
+    project.lengthKm !== undefined ? `${project.lengthKm} km` : (project.capacity ?? NOT_VERIFIED)
+  const summary = project.highlights[0] ?? project.expectedOpening
+  return `<dl>
+      <div><dt>Status</dt><dd>${esc(project.status)}</dd></div>
+      <div><dt>Category</dt><dd>${esc(CATEGORY_META[project.category].label)}</dd></div>
+      <div><dt>Timeline</dt><dd>${esc(project.expectedOpening)}</dd></div>
+      <div><dt>Cost</dt><dd>${costCell(project, record)}</dd></div>
+      <div><dt>Length</dt><dd>${esc(length)}</dd></div>
+      <div><dt>Cities</dt><dd>${esc(project.keyCities.join(', '))}</dd></div>
+    </dl>
+    <p>${esc(summary)}</p>
+    ${
+      source
+        ? `<p>Official source: <a href="${esc(source.url)}" rel="noopener" target="_blank">${esc(source.publisher)}: ${esc(source.label)}</a></p>`
+        : ''
+    }`
+}
+
 /** Readable content placed inside #root of map pages; React replaces it once the map app starts. */
 export function mapFallback(projects: Project[], focus?: Project): string {
   const list = projects
     .map((p) => `<li><a href="${directoryPath(p)}">${esc(p.name)}</a> — ${esc(p.status)}</li>`)
     .join('')
   const lead = focus
-    ? `<h1>${esc(focus.name)}</h1><p>${esc(focus.status)} · ${esc(focus.expectedOpening)}</p><p><a href="${directoryPath(focus)}">Read the full project page with sources</a></p>`
+    ? `<h1>${esc(focus.name)}</h1>${projectFacts(focus)}<p><a href="${directoryPath(focus)}">Read the full project page with sources</a></p>`
     : `<h1>Bharat Build</h1><p>A free map and directory of India’s major expressways, bullet train and rail corridors, metro lines, airports, bridges and ports, with status, targets and sources.</p>`
   return `<div class="bb-fallback">${lead}<p><a href="/projects">Browse all ${projects.length} projects</a> · <a href="/states">States</a> · <a href="/timeline">Timeline</a> · <a href="/data">Data &amp; sources</a></p><ul>${list}</ul></div>`
+}
+
+/** City map pages: city name plus nearby projects ranked by travel time saved. */
+export function cityMapFallback(city: City, nearby: Project[]): string {
+  const list = nearby
+    .map(
+      (project) =>
+        `<li><a href="${directoryPath(project)}">${esc(project.name)}</a> — ${esc(project.status)} · ${esc(project.expectedOpening)}</li>`,
+    )
+    .join('')
+  return `<div class="bb-fallback"><h1>Infrastructure projects near ${esc(city.name)}</h1><p>${nearby.length} flagship projects ranked by travel time saved.</p><ol>${list}</ol><p><a href="/projects">Browse all projects</a> · <a href="/">Open the map</a></p></div>`
 }
 
 // ---------------------------------------------------------------- sitemap

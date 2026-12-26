@@ -64,13 +64,13 @@ export const CATEGORY_META: Record<
   Category,
   { label: string; short: string; color: string }
 > = {
-  expressway: { label: 'Expressways', short: 'Expressway', color: '#f0b429' },
-  hsr: { label: 'Bullet Train', short: 'Bullet train', color: '#3ee0ff' },
+  expressway: { label: 'Expressways', short: 'Expressways', color: '#f0b429' },
+  hsr: { label: 'Bullet Train', short: 'Bullet Train', color: '#3ee0ff' },
   metro: { label: 'Metro', short: 'Metro', color: '#3dffa8' },
-  rail: { label: 'Rail & RRTS', short: 'Rail', color: '#ff8a65' },
-  airport: { label: 'Airports', short: 'Airport', color: '#c084fc' },
-  bridge: { label: 'Bridges', short: 'Bridge', color: '#f472b6' },
-  port: { label: 'Ports', short: 'Port', color: '#a5b4fc' },
+  rail: { label: 'Rail & RRTS', short: 'Rail & RRTS', color: '#ff8a65' },
+  airport: { label: 'Airports', short: 'Airports', color: '#c084fc' },
+  bridge: { label: 'Bridges', short: 'Bridges', color: '#f472b6' },
+  port: { label: 'Ports', short: 'Ports', color: '#a5b4fc' },
 }
 
 export const CATEGORY_ORDER: Category[] = ['expressway', 'hsr', 'metro', 'rail', 'airport', 'bridge', 'port']

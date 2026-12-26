@@ -23,6 +23,7 @@ import { cityUrl, formatCityShareText, shareTargets, SITE_URL } from './lib/shar
 import { delayLabel, formatDelaysShareText, promiseRows } from './lib/promises'
 import { shareImage, shareLink } from './lib/shareImage'
 import { checkTrip } from './lib/trip'
+import { cityMeta, HOME_META, projectMeta } from './lib/pages'
 import './index.css'
 
 const CATEGORY_PILLS: Array<Category | 'all'> = ['all', ...CATEGORY_ORDER]
@@ -35,7 +36,7 @@ const YEAR_PILLS: Array<{ id: YearFilter; label: string }> = [
   { id: '2028+', label: '2028 or later' },
 ]
 
-const BASE_TITLE = 'Bharat Build — India’s expressways, rail, metros, airports, bridges & ports'
+const BASE_TITLE = HOME_META.title
 
 function ProjectList({
   items,
@@ -123,9 +124,9 @@ export default function App() {
       window.history.replaceState(null, '', next)
     }
     document.title = selected
-      ? `${selected.name} — Bharat Build`
+      ? projectMeta(selected).title
       : city
-        ? `Projects near ${city.name} — Bharat Build`
+        ? cityMeta(city, PROJECTS).title
         : BASE_TITLE
   }, [selected, city, cityId, timeYear])
 
@@ -284,6 +285,7 @@ export default function App() {
       </header>
 
       <div className="filter-stack">
+        <div className="pill-scroll">
         <div className="pill-row" role="group" aria-label="Project category">
           {CATEGORY_PILLS.map((id) => (
             <button
@@ -312,6 +314,7 @@ export default function App() {
           >
             Filters{extraFilters ? ` · ${extraFilters}` : ''}
           </button>
+        </div>
         </div>
 
         <div className="desktop-combined-row">
@@ -362,6 +365,7 @@ export default function App() {
           </div>
         </div>
 
+        <div className="pill-scroll">
         <div className="pill-row" role="group" aria-label="Near my city">
           <button
             type="button"
@@ -382,6 +386,7 @@ export default function App() {
               {item.name}
             </button>
           ))}
+        </div>
         </div>
       </div>
 
