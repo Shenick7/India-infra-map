@@ -7,6 +7,14 @@ export const INDIA_FIT: LatLngBoundsExpression = [
   [35.2, 97.0],
 ]
 
+/** Tighter India frame for ~390px phones so the country fills the map instead of the surrounding ocean. */
+export const INDIA_FIT_MOBILE: LatLngBoundsExpression = [
+  [8.05, 68.2],
+  [35.05, 97.15],
+]
+
+export const INDIA_FIT_MOBILE_PADDING: [number, number] = [2, 2]
+
 /** Search results are only framed on the map when there are few enough to be useful. */
 export const SEARCH_FIT_MAX = 12
 

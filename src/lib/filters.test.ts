@@ -47,6 +47,13 @@ describe('search filter', () => {
     expect(bullet.length).toBeGreaterThan(0)
     expect(bullet.every((p) => p.category === 'hsr')).toBe(true)
   })
+
+  it('matches whole words so Pune does not pull in Poonamallee descriptions', () => {
+    const pune = PROJECTS.filter((p) => matchesSearch(p, 'Pune'))
+    expect(pune.map((p) => p.id)).toContain('pune-line-3')
+    expect(pune.some((p) => p.id === 'chennai-c4')).toBe(false)
+    expect(pune.some((p) => p.stops.some((stop) => /poonamallee/i.test(stop)))).toBe(false)
+  })
 })
 
 describe('year filter', () => {

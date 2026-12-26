@@ -17,6 +17,7 @@ import { STATIC_CSS, STATIC_JS } from '../src/lib/staticAssets'
 import {
   accountabilityPage,
   dataPage,
+  cityMapFallback,
   directoryPage,
   mapFallback,
   projectPage,
@@ -60,10 +61,10 @@ png(homeCardSvg(PROJECTS, OG_SIZE), join(dist, 'og', 'home.png'))
 
 let reminders = 0
 for (const project of PROJECTS) {
-  writeFileSync(
-    join(dist, 'p', `${project.id}.html`),
-    withFallback(applyHead(template, projectMeta(project)), mapFallback(PROJECTS, project)),
-  )
+  const projectHtml = withFallback(applyHead(template, projectMeta(project)), mapFallback(PROJECTS, project))
+  mkdirSync(join(dist, 'p', project.id), { recursive: true })
+  writeFileSync(join(dist, 'p', `${project.id}.html`), projectHtml)
+  writeFileSync(join(dist, 'p', project.id, 'index.html'), projectHtml)
   png(projectCardSvg(project, PROJECTS, OG_SIZE), join(dist, 'og', 'p', `${project.id}.png`))
   const milestone = milestoneFor(project.id)
   if (milestone && project.status !== 'Operational') {
@@ -73,10 +74,11 @@ for (const project of PROJECTS) {
 }
 
 for (const city of CITIES) {
-  writeFileSync(
-    join(dist, 'city', `${city.id}.html`),
-    withFallback(applyHead(template, cityMeta(city, PROJECTS)), mapFallback(projectsNearCity(PROJECTS, city.id))),
-  )
+  const nearby = projectsNearCity(PROJECTS, city.id)
+  const cityHtml = withFallback(applyHead(template, cityMeta(city, PROJECTS)), cityMapFallback(city, nearby))
+  mkdirSync(join(dist, 'city', city.id), { recursive: true })
+  writeFileSync(join(dist, 'city', `${city.id}.html`), cityHtml)
+  writeFileSync(join(dist, 'city', city.id, 'index.html'), cityHtml)
   png(
     cityCardSvg(city, projectsNearCity(PROJECTS, city.id), PROJECTS, OG_SIZE),
     join(dist, 'og', 'city', `${city.id}.png`),

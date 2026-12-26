@@ -179,6 +179,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     sources: [
       src('air', 'CM to inaugurate final 75 km phase of Samruddhi highway', 'News On AIR (Prasar Bharati)', 'https://www.newsonair.gov.in/maharashtra-cm-fadnavis-to-inaugurate-final-75-km-phase-of-samruddhi-highway', '2025-06-05', true),
       src('cw', 'CM Fadnavis opens last stretch of 701-km Samruddhi Mahamarg', 'Construction World', 'https://www.constructionworld.in/amp/transport-infrastructure/highways-and-roads-infrastructure/cm-fadnavis-opens-last-stretch-of-701-km-samruddhi-mahamarg-/74660', '2025-06-05', false),
+      src('msrdc', 'MSRDC official website', 'MSRDC', 'https://msrdc.in/', V, true),
     ],
     lastVerified: V,
     confidence: 'high',
@@ -271,6 +272,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'official', source: 'pib', note: 'PIB: from around 3 hours to about 75 minutes.' },
     sources: [
       src('pib', 'PM dedicates Bengaluru–Mysuru Expressway', 'PIB', 'https://pib.gov.in/PressReleasePage.aspx?PRID=1906087', '2023-03-12', true),
+      src('nhai', 'NHAI official website', 'NHAI', 'https://www.nhai.gov.in/', V, true),
     ],
     lastVerified: V,
     confidence: 'high',
@@ -285,6 +287,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'estimate', note: 'PIB gives no numeric travel time.' },
     sources: [
       src('pib', 'PM inaugurates Atal Bihari Vajpayee Sewri–Nhava Sheva Atal Setu', 'PIB', 'https://pib.gov.in/PressReleasePage.aspx?PRID=1995650', '2024-01-12', true),
+      src('mmrda', 'MMRDA official website', 'MMRDA', 'https://mmrda.maharashtra.gov.in/', V, true),
     ],
     lastVerified: V,
     confidence: 'high',
@@ -319,6 +322,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'estimate', note: 'Not confirmed by a linked source.' },
     sources: [
       src('upeida', 'The Purvanchal Expressway', 'UPEIDA', 'https://upeida.up.gov.in/en/page/the-purvanchal-expressway', V, true),
+      src('upeida-home', 'UPEIDA official website', 'UPEIDA', 'https://upeida.up.gov.in/', V, true),
       src('pib', 'PM inaugurates Purvanchal Expressway', 'PIB', 'https://pib.gov.in/PressReleasePage.aspx?PRID=1772308', '2021-11-16', true),
     ],
     lastVerified: V,
@@ -367,6 +371,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked report.' },
     sources: [
       src('siasat', 'Pink Line’s 7.5 km stretch to open on November 14', 'Siasat', 'https://www.siasat.com/pink-lines-7-5-km-stretch-to-open-for-commuters-on-november-14-3576124/', '2026-11-13', false),
+      src('bmrcl', 'BMRCL official website', 'BMRCL', 'https://english.bmrc.co.in/', V, true),
     ],
     lastVerified: V,
     confidence: 'medium',
@@ -401,6 +406,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked release.' },
     sources: [
       src('pib', 'Cabinet approves Chennai Metro Rail Phase II', 'PIB', 'https://pib.gov.in/PressReleasePage.aspx?PRID=2061653', '2024-10-03', true),
+      src('cmrl', 'CMRL official website', 'CMRL', 'https://chennaimetrorail.org/', V, true),
     ],
     lastVerified: V,
     confidence: 'medium',
@@ -435,6 +441,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked release.' },
     sources: [
       src('pib', 'Cabinet approves Chennai Metro Rail Phase II', 'PIB', 'https://pib.gov.in/PressReleasePage.aspx?PRID=2061653', '2024-10-03', true),
+      src('cmrl', 'CMRL official website', 'CMRL', 'https://chennaimetrorail.org/', V, true),
     ],
     lastVerified: V,
     confidence: 'medium',
@@ -449,6 +456,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked release.' },
     sources: [
       src('jica', 'Mumbai Metro Line 3 fully operational', 'JICA', 'https://www.jica.go.jp/english/overseas/india/information/press/2025/1574477_59609.html', '2025-10-08', true),
+      src('mmrc', 'MMRC official website', 'MMRC', 'https://www.mmrcl.com/', V, true),
     ],
     lastVerified: V,
     confidence: 'high',
@@ -552,6 +560,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked page.' },
     sources: [
       src('pmi', 'PM shares glimpses of Ahmedabad Metro Phase 2 inauguration', 'PM India', 'https://www.pmindia.gov.in/en/news_updates/pm-shares-glimpses-of-inauguration-of-phase-2-of-ahmedabad-metro', '2026-01-11', true),
+      src('gmrc', 'GMRC official website', 'GMRC', 'https://www.gujaratmetrorail.com/', V, true),
     ],
     lastVerified: V,
     confidence: 'high',
@@ -600,6 +609,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked report.' },
     sources: [
       src('cw', 'CMRS completes safety inspection of Kanpur Metro Corridor One', 'Construction World', 'https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/cmrs-completes-safety-inspection-of-kanpur-metro-corridor-one/93942', '2026-07-06', false),
+      src('upmrc', 'UPMRC official website', 'UPMRC', 'https://www.upmetrorail.com/', V, true),
     ],
     lastVerified: V,
     confidence: 'medium',
@@ -619,6 +629,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked report.' },
     sources: [
       src('pk', 'Agra Metro Corridor-1 nears completion', 'Prokerala (IANS)', 'https://www.prokerala.com/news/articles/a1742375.html', '2026-03-23', false),
+      src('upmrc', 'UPMRC official website', 'UPMRC', 'https://www.upmetrorail.com/', V, true),
     ],
     lastVerified: V,
     confidence: 'low',
@@ -717,6 +728,7 @@ export const RECORDS: Record<string, ProjectRecord> = {
     travelTime: { basis: 'estimate', note: 'Airports have no travel-time comparison.' },
     sources: [
       src('pib', 'PM inaugurates greenfield international airport at Mopa, Goa', 'PIB', 'https://pib.gov.in/PressReleasePage.aspx?PRID=1882570', '2022-12-11', true),
+      src('ggial', 'Manohar International Airport official website', 'GGIAL', 'https://www.miagoaairport.com/', V, true),
     ],
     lastVerified: V,
     confidence: 'high',

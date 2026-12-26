@@ -25,6 +25,16 @@ export const HOME_META: PageMeta = {
     'Free map of India’s flagship expressways, bullet train corridors, metros, new airports and mega-bridges, with status, opening targets and sources. No login.',
   image: `${SITE_URL}/og/home.png`,
   imageAlt: 'Bharat Build: flagship corridors across India',
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Bharat Build',
+    url: 'https://bharatbuild-in.vercel.app',
+    description:
+      'Free map of India’s flagship expressways, bullet train corridors, metros, new airports and mega-bridges, with status, opening targets and sources.',
+    inLanguage: 'en-IN',
+    publisher: { '@type': 'Organization', name: 'Bharat Build', url: 'https://bharatbuild-in.vercel.app' },
+  },
 }
 
 export function projectMeta(project: Project): PageMeta {

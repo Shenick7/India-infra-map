@@ -94,7 +94,7 @@ export function matchesSearch(project: Project, query: string): boolean {
       ...project.highlights,
     ].join(' '),
   )
-  return q.split(' ').every((token) => haystack.includes(token))
+  return q.split(' ').every((token) => containsWords(haystack, token))
 }
 
 /** How far from a city a project's line may pass and still count as "near" it. */

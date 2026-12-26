@@ -15,6 +15,21 @@ const OFFICIAL_HOSTS = [
   'upeida.up.gov.in',
   'www.jica.go.jp',
   'nhsrcl.in',
+  'msrdc.in',
+  'www.msrdc.in',
+  'nhai.gov.in',
+  'www.nhai.gov.in',
+  'mmrda.maharashtra.gov.in',
+  'www.mmrda.maharashtra.gov.in',
+  'english.bmrc.co.in',
+  'chennaimetrorail.org',
+  'www.mmrcl.com',
+  'mmrcl.com',
+  'www.gujaratmetrorail.com',
+  'www.upmetrorail.com',
+  'upmetrorail.com',
+  'www.miagoaairport.com',
+  'miagoaairport.com',
 ]
 
 describe('verification records', () => {
