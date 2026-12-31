@@ -19,6 +19,7 @@ import { COUNTDOWN_CSS, COUNTDOWN_JS, countdownPage, countdownPath } from '../sr
 import { KYA_BADLA_CSS, kyaBadlaPages, latestEdition, whatsappText, whatsappTextPath } from '../src/lib/kyaBadla'
 import { VANDE_BHARAT_CSS, vandeBharatPage, vandeBharatPath } from '../src/lib/vandeBharatPage'
 import { BUDGET_CSS, budgetPage, budgetPath } from '../src/lib/budget'
+import { QUIZ_CSS, QUIZ_JS, quizPage, quizPath } from '../src/lib/quiz'
 import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
 import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
@@ -96,8 +97,8 @@ for (const city of CITIES) {
 // Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
 mkdirSync(join(dist, 'projects'), { recursive: true })
 mkdirSync(join(dist, 'states'), { recursive: true })
-writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS)
-writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS)
+writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + QUIZ_CSS)
+writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS + QUIZ_JS)
 writeFileSync(join(dist, 'projects.html'), directoryPage(PROJECTS))
 for (const project of PROJECTS) {
   writeFileSync(join(dist, 'projects', `${project.id}.html`), projectPage(project))
@@ -112,6 +113,8 @@ writeFileSync(join(dist, 'accountability.html'), accountabilityPage(PROJECTS))
 writeFileSync(join(dist, 'data.html'), dataPage(PROJECTS))
 writeFileSync(join(dist, `${leaderboardPath.slice(1)}.html`), leaderboardPage(PROJECTS))
 writeFileSync(join(dist, `${countdownPath.slice(1)}.html`), countdownPage(PROJECTS))
+// Weekly quiz: five official-source questions picked by the ISO week in India (src/lib/quiz.ts).
+writeFileSync(join(dist, `${quizPath.slice(1)}.html`), quizPage(PROJECTS))
 
 // Transit side: official timetables compiled into src/data/transit by scripts/transit/compile.ts.
 const transitDir = join(root, 'src', 'data', 'transit')
@@ -150,10 +153,10 @@ writeFileSync(join(dist, `${vandeBharatPath.slice(1)}.html`), vandeBharatPage())
 // Budget special: Union Budget figures for infrastructure (src/data/budget.ts).
 writeFileSync(join(dist, 'budget.html'), budgetPage(today))
 
-writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath]))
+writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, quizPath]))
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, quiz, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, sitemap and robots.txt`,
 )
