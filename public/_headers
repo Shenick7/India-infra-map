@@ -1,0 +1,4 @@
+# Cloudflare static assets: embed cards are made to be shown inside other sites' iframes.
+/embed/*
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors *
+  ! X-Frame-Options

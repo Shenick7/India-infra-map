@@ -89,6 +89,7 @@ const NAV: Array<[string, string]> = [
   ['/timeline', 'Timeline'],
   ['/countdown', 'Countdown'],
   ['/accountability', 'Delays & costs'],
+  ['/embed', 'Embed'],
   ['/data', 'Data & sources'],
 ]
 

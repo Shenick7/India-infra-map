@@ -23,6 +23,7 @@ import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
 import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
 import { comparePages } from '../src/lib/comparePages'
+import { embedCards, embedIndexPage, embedPath } from '../src/lib/embedPages'
 import {
   accountabilityPage,
   dataPage,
@@ -159,13 +160,22 @@ for (const page of cPages) {
   writeFileSync(file, page.html)
 }
 
+// Embed cards: small standalone cards for other sites' iframes, and the /embed page that explains them.
+const eCards = embedCards(feeds)
+for (const page of eCards) {
+  const file = join(dist, `${page.path.slice(1)}.html`)
+  mkdirSync(join(file, '..'), { recursive: true })
+  writeFileSync(file, page.html)
+}
+writeFileSync(join(dist, `${embedPath.slice(1)}.html`), embedIndexPage(feeds))
+
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, ...cPages.map((p) => p.path)]),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, ...cPages.map((p) => p.path), embedPath]),
 )
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, ${cPages.length} city comparison pages, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, ${cPages.length} city comparison pages, ${eCards.length} embed cards, sitemap and robots.txt`,
 )
