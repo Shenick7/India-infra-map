@@ -475,9 +475,12 @@ export function transitIndexPage(feeds: LoadedFeed[], today: string): string {
           c.live.length
             ? `<p><b>Aaj:</b> ${lines} line${lines === 1 ? '' : 's'} and ${stops} stations or stops from official data.</p>`
             : c.metros.length
-              ? `<p><b>Aaj:</b> ${esc(c.metros.map((m) => m.system).join(', '))}. ${
-                  c.metros.some((m) => m.lines.length) ? `${c.metros.reduce((n, m) => n + m.lines.length, 0)} lines named from the operator’s own pages; ` : ''
-                }timings on the operator’s site.</p>`
+              ? (() => {
+                  const n = c.metros.reduce((k, m) => k + m.lines.length, 0)
+                  const named = n ? `${n} line${n === 1 ? '' : 's'} named from the operator’s own pages. ` : ''
+                  const times = c.metros.some((m) => m.timingsPage) ? 'First and last trains on the operator’s site.' : 'No official timetable page linked yet.'
+                  return `<p><b>Aaj:</b> ${esc(c.metros.map((m) => m.system).join(', '))}. ${esc(named + times)}</p>`
+                })()
               : c.waiting.length
               ? '<p class="muted"><b>Aaj:</b> the official file needs a request or sign-up first.</p>'
               : '<p class="muted"><b>Aaj:</b> no official open timetable published.</p>'
