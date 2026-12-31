@@ -15,14 +15,8 @@ jobs:
           mkdir -p out && cd out
           UA='BharatBuild-data-fetch/1.0 (+https://github.com/Shenick7/India-infra-map)'
           sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1 || true
-          # NHAI: State/UT wise National Highway length
-          curl -s -A "$UA" -m 60 -L -o nhai-sw-nh.pdf "https://nhai.gov.in/nhai/sites/default/files/mix_file/sw_NH_Details_20-06-26.pdf" || true
-          # Rajya Sabha unstarred question 1219 (session 271), toll plazas
-          curl -s -A "$UA" -m 60 -L -o rs-au1219-a.pdf "https://sansad.in/getFile/annex/271/AU1219.pdf?source=pqars" || true
-          curl -s -A "$UA" -m 60 -L -o rs-au1219-b.pdf "https://pqars.nic.in/annex/271/AU1219.pdf" || true
-          curl -s -A "$UA" -m 60 -L -o rs-au1219-c.pdf "https://rsdoc.nic.in/annex/271/AU1219.pdf" || true
-          curl -s -A "$UA" -m 60 -L -o rs-api-1.json "https://sansad.in/api_rs/Questions/questionsList?sessionNo=271&qno=1219&qtype=U&locale=en" || true
-          curl -s -A "$UA" -m 60 -L -o rs-api-2.json "https://rsdoc.nic.in/Question/Search_Questions?SessionNo=271&QuesNo=1219&QType=U" || true
+          # Lok Sabha unstarred question 786 (23 Jul 2026), toll collection on NHs
+          curl -s -A "$UA" -m 60 -L -o ls-au786.pdf "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU786_yWfsR3.pdf" || true
           for f in *.pdf; do pdftotext -layout "$f" "${f%.pdf}.txt" || true; done
           ls -la
           for f in *.txt *.json; do echo "== $f"; head -c 400 "$f"; echo; done
