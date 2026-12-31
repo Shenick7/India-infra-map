@@ -394,6 +394,13 @@ function lineSvg(feed: CompiledFeed, route: CompiledRoute, pattern: CompiledPatt
         p.stop.name,
       )}</title></circle></a>`
     })
+    .join('')}${[stopPts[0], stopPts[stopPts.length - 1]]
+    .filter(Boolean)
+    .map((p) => {
+      const [x, y] = xy(p.pt).split(',').map(Number)
+      const right = x < w / 2
+      return `<text x="${(right ? x + 10 : x - 10).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}" class="term-label">${esc(p.stop.name)}</text>`
+    })
     .join('')}</svg><figcaption class="muted">${
     pattern.shape
       ? 'Drawn from the operator’s own track shape (shapes.txt) and station coordinates, north at the top.'

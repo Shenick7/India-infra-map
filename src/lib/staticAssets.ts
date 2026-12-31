@@ -92,6 +92,7 @@ table.board th[scope=row]{color:#fff;width:4.5em}
 .dir{border-top:1px solid var(--line);margin-top:20px}
 .line-fig{margin:12px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
 .line-fig svg{width:100%;height:auto;max-height:420px;display:block}
+.term-label{font:600 13px Inter,system-ui,sans-serif;fill:var(--text)}
 .az{columns:3 180px;padding-left:18px}
 .results{list-style:none;padding:0;margin:0;flex-basis:100%}
 .results li{padding:6px 0;border-top:1px solid var(--line)}.results small{color:var(--muted)}
