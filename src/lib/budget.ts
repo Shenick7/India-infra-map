@@ -186,6 +186,7 @@ export const BUDGET_CSS = `
 .bj-count{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0}
 .bj-count p{margin:0}.bj-count b[data-days]{font-size:34px;color:var(--warn)}
 .bj-jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bj-jump a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;text-decoration:none}
+.bj-kpis{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.bj-kpis b{font-size:26px}
 .bj-kpis small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
 .bj-table th small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .bj-table th small.bj-chg{color:var(--accent)}
