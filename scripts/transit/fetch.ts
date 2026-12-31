@@ -81,7 +81,9 @@ async function main() {
     // Files the operator only gives out after a form or sign-up are added by hand; keep them as they are.
     if (source.fetch.kind !== 'url') {
       const before = previous.get(source.id)
-      if (before) results.push(before)
+      results.push(
+        before?.ok ? before : { id: source.id, ok: false, error: 'Waiting for the file: the operator gives it out after a request', fetchedAt: new Date().toISOString() },
+      )
       console.log(`skip ${source.id}: ${before?.ok ? 'kept the file added by hand' : 'waiting for the file to be requested'}`)
       continue
     }
