@@ -166,13 +166,27 @@ interface OfficialEvent {
   source: SourceRef
 }
 
+/**
+ * Official and primary: flagged official, and not a news outlet. News On AIR is the public
+ * broadcaster's news service, so its reports stay out even though the data marks them official.
+ */
+const NEWS_HOSTS = ['newsonair.gov.in', 'www.newsonair.gov.in']
+export function isPrimaryOfficial(s: { url: string; official: boolean } | undefined): boolean {
+  if (!s?.official) return false
+  try {
+    return !NEWS_HOSTS.includes(new URL(s.url).hostname)
+  } catch {
+    return false
+  }
+}
+
 /** Actual milestones (things that happened) from official sources. */
 function officialEvents(projects: Project[]): OfficialEvent[] {
   return projects.flatMap((project) => {
     const record = recordFor(project)
     return record.milestones.flatMap((m, index) => {
       const source = sourceById(record, m.source)
-      return m.kind === 'actual' && source?.official ? [{ project, index, date: m.date, label: m.label, source }] : []
+      return m.kind === 'actual' && isPrimaryOfficial(source) ? [{ project, index, date: m.date, label: m.label, source }] : []
     })
   })
 }
@@ -206,7 +220,7 @@ function yearQuestions(projects: Project[]): QuizQuestion[] {
 function officialSource(project: Project): SourceRef | undefined {
   const record = recordFor(project)
   const used = [...record.milestones.map((m) => m.source), ...record.costs.map((c) => c.source)]
-  const official = record.sources.filter((s) => s.official)
+  const official = record.sources.filter((s) => isPrimaryOfficial(s))
   return official.find((s) => used.includes(s.id)) ?? official[0]
 }
 
@@ -280,7 +294,7 @@ interface OfficialCost {
 function officialCosts(projects: Project[]): OfficialCost[] {
   return projects.flatMap((project) => {
     const record = recordFor(project)
-    const cost = record.costs.find((c) => c.kind === 'approved' && !c.partialScope && sourceById(record, c.source)?.official)
+    const cost = record.costs.find((c) => c.kind === 'approved' && !c.partialScope && isPrimaryOfficial(sourceById(record, c.source)))
     return cost ? [{ project, crore: cost.crore, source: sourceById(record, cost.source)! }] : []
   })
 }

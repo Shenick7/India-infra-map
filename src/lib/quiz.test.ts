@@ -97,4 +97,8 @@ describe('weekly quiz', () => {
     expect(QUIZ_JS).toContain("'I scored '+score+'/'+picked.length+' on the Bharat Build weekly quiz. '+url")
     expect(QUIZ_JS).not.toMatch(/fetch\(|XMLHttpRequest|innerHTML/)
   })
+
+  it('never cites a news outlet, even one flagged official', () => {
+    for (const q of quizPool(PROJECTS)) expect(q.source.url).not.toMatch(/newsonair\.gov\.in/)
+  })
 })
