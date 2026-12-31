@@ -289,7 +289,15 @@ function TransitLines() {
   const map = useMap()
   const [lines, setLines] = useState<TransitMapLine[]>([])
   const [zoom, setZoom] = useState(() => map.getZoom())
-  useMapEvents({ zoomend: () => setZoom(map.getZoom()) })
+  // Read the zoom after mount too: a city view can be fitted before this layer starts listening.
+  useEffect(() => {
+    const sync = () => setZoom(map.getZoom())
+    sync()
+    map.on('zoomend', sync)
+    return () => {
+      map.off('zoomend', sync)
+    }
+  }, [map])
   useEffect(() => {
     let live = true
     fetch('/transit/lines.json')
