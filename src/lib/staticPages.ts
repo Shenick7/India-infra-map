@@ -43,6 +43,7 @@ import { escapeAttr, renderHead, type PageMeta } from './pages'
 import { SITE_URL, projectPath, sizeLabel, typeLabel } from './share'
 import { REPO_URL } from './text'
 import { TRANSIT_FEEDS, TRANSIT_GAPS } from '../data/transitSources'
+import { projectCountdownSection } from './openingCountdown'
 
 export const esc = escapeAttr
 
@@ -85,6 +86,7 @@ const NAV: Array<[string, string]> = [
   ['/states', 'States'],
   ['/leaderboard', 'Leaderboard'],
   ['/timeline', 'Timeline'],
+  ['/countdown', 'Countdown'],
   ['/accountability', 'Delays & costs'],
   ['/data', 'Data & sources'],
 ]
@@ -382,6 +384,7 @@ export function projectPage(project: Project): string {
         ${project.stops.length && project.category !== 'airport' ? `<p class="muted">Main stops: ${esc(project.stops.join(' · '))}</p>` : ''}
       </section>
       <section aria-labelledby="tl-h"><h2 id="tl-h">Timeline</h2>${timelineList(project, record)}</section>
+      ${projectCountdownSection(project)}
       ${accountability}
       ${calculator(project, record)}
       <section aria-labelledby="lim-h"><h2 id="lim-h">Limitations of this record</h2>

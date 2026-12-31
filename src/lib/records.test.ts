@@ -7,6 +7,7 @@ const DATE = /^\d{4}(-\d{2}(-\d{2})?)?$/
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const OFFICIAL_HOSTS = [
   'pib.gov.in',
+  'sansad.in',
   'www.pib.gov.in',
   'static.pib.gov.in',
   'www.pmindia.gov.in',

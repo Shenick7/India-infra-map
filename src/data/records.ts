@@ -489,13 +489,16 @@ export const RECORDS: Record<string, ProjectRecord> = {
     latestTarget: { text: 'Priority corridors in phases by December 2027; remaining corridors by December 2030', year: 2027, source: 'mrn', stated: '2026-12-25' },
     milestones: [
       { date: '2025-12-24', kind: 'actual', label: 'PIB: 80.43% of civil works on the priority corridors complete', source: 'pib' },
-      { date: '2026-12-25', kind: 'actual', label: 'Majlis Park–Maujpur commissioned except Soorghat station', source: 'mrn' },
+      { date: '2026-03-09', kind: 'actual', label: 'Majlis Park–Maujpur (12.3 km, Pink Line) and Deepali Chowk–Majlis Park (9.9 km, Magenta Line) inaugurated', source: 'mohua' },
+      { date: '2026-06', kind: 'actual', label: 'Priority corridors (65.202 km) at 82.20% physical progress, as of June 2026', source: 'ls1943' },
       { date: '2027-12', kind: 'target', label: 'Priority corridors (DMRC officials)', source: 'mrn' },
       { date: '2030-12', kind: 'target', label: 'Remaining three corridors', source: 'mrn' },
     ],
     travelTime: { basis: 'estimate', note: 'Not confirmed by the linked sources.' },
     sources: [
       src('pib', 'Cabinet approves Delhi Metro Phase V(A); Phase IV status', 'PIB', 'https://pib.gov.in/PressReleasePage.aspx?PRID=2208099', '2025-12-24', true),
+      src('mohua', 'Year End Review of Ministry of Housing and Urban Affairs 2026 (Release ID 2352859)', 'Ministry of Housing and Urban Affairs (PIB)', 'https://pib.gov.in/PressReleasePage.aspx?PRID=2352859', '2026-12-22', true),
+      src('ls1943', 'Lok Sabha unstarred question 1943, Annexure-I', 'Ministry of Housing and Urban Affairs', 'https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1943_vmUqd2.pdf', '2026-07-30', true),
       src('mrn', 'Delhi Metro Phase 4 timeline', 'Metro Rail News', 'https://metrorailnews.in/delhi-metro-phase-4-timeline-2027/', '2026-12-25', false),
     ],
     lastVerified: V,

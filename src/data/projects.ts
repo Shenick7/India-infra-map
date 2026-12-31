@@ -1141,7 +1141,7 @@ const BASE: BaseProject[] = [
     travelTimeBeforeHours: 1.33,
     travelTimeAfterHours: 0.58,
     highlights: [
-      'Majlis Park–Maujpur Pink Line ring is commissioned (except Soorghat station, target June 2027).',
+      'Majlis Park–Maujpur (12.3 km, Pink Line) and Deepali Chowk–Majlis Park (9.9 km, Magenta Line) were inaugurated on 9 Mar 2026, per the Housing Ministry’s 2026 year-end review.',
       'PIB said in December 2025 that 80.43% of civil works on the priority corridors were done, with completion in stages by December 2026.',
       'DMRC officials now give December 2027 for the priority corridors and December 2030 for the rest.',
     ],
