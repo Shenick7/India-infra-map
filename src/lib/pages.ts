@@ -29,11 +29,11 @@ export const HOME_META: PageMeta = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Bharat Build',
-    url: 'https://bharatbuild-in.vercel.app',
+    url: 'https://bharatbuild.darshancalendar.workers.dev',
     description:
       'Free map of India’s flagship expressways, bullet train corridors, metros, new airports and mega-bridges, with status, opening targets and sources.',
     inLanguage: 'en-IN',
-    publisher: { '@type': 'Organization', name: 'Bharat Build', url: 'https://bharatbuild-in.vercel.app' },
+    publisher: { '@type': 'Organization', name: 'Bharat Build', url: 'https://bharatbuild.darshancalendar.workers.dev' },
   },
 }
 
