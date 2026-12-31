@@ -1,0 +1,19 @@
+﻿id,city_or_region,states,operational_km,kind,as_on,source_url
+delhi-ncr,"Delhi and NCR (Delhi, Noida, Ghaziabad, Faridabad, Ballabgarh, Bahadurgarh, Greater Noida, Gurugram)",Delhi | Haryana | Uttar Pradesh,418.017,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+rrts,Delhi–Ghaziabad–Meerut Namo Bharat (RRTS),Delhi | Uttar Pradesh,82.15,Rapid rail (RRTS),2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+mumbai,Mumbai,Maharashtra,120.7,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+bengaluru,Bengaluru,Karnataka,103.6,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+kolkata,Kolkata,West Bengal,72.98,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+hyderabad,Hyderabad,Telangana,69,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+chennai,Chennai,Tamil Nadu,68.885,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+ahmedabad,Ahmedabad–Gandhinagar,Gujarat,68.28,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+pune,Pune,Maharashtra,56.56,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+nagpur,Nagpur,Maharashtra,40.022,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+kochi,Kochi,Kerala,28.78,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+lucknow,Lucknow,Uttar Pradesh,22.878,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+indore,Indore,Madhya Pradesh,17.9,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+kanpur,Kanpur,Uttar Pradesh,15.128,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+jaipur,Jaipur,Rajasthan,12.1,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+bhopal,Bhopal,Madhya Pradesh,6.942,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+agra,Agra,Uttar Pradesh,6,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883
+patna,Patna,Bihar,6,Metro,2026-12-28,https://pib.gov.in/PressReleasePage.aspx?PRID=2355883

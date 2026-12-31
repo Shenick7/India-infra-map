@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bharat Build//Opening reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kochi-phase-2-20270815@bharatbuild-in.vercel.app
+DTSTAMP:20261231T195236Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Kochi Metro Phase 2: Pink Line to Infopark (Aug 2027 target)
+DESCRIPTION:Aug 2027 target for Kochi Metro Phase 2 (Pink Line) – Pink Li
+ ne to Infopark. This is an announced target\, not a confirmed opening date
+ \; it can move. Check the latest status: https://bharatbuild.darshancalend
+ ar.workers.dev/p/kochi-phase-2
+URL:https://bharatbuild.darshancalendar.workers.dev/p/kochi-phase-2
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Kochi Metro Phase 2: Pink Line to Infopark (Aug 2027 target)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

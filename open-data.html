@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/static.css" />
+    <title>Open data: every Bharat Build list as a free CSV | Bharat Build</title>
+    <meta name="description" content="Download India’s infrastructure projects, sources, timeline, delays, cost changes, metro, Vande Bharat, weekly changes and Budget figures as CSV, free under CC BY 4.0, each row with its official source." />
+    <link rel="canonical" href="https://bharatbuild.darshancalendar.workers.dev/open-data" />
+    <meta property="og:site_name" content="Bharat Build" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bharatbuild.darshancalendar.workers.dev/open-data" />
+    <meta property="og:title" content="Open data: every Bharat Build list as a free CSV | Bharat Build" />
+    <meta property="og:description" content="Download India’s infrastructure projects, sources, timeline, delays, cost changes, metro, Vande Bharat, weekly changes and Budget figures as CSV, free under CC BY 4.0, each row with its official source." />
+    <meta property="og:image" content="https://bharatbuild.darshancalendar.workers.dev/og/home.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bharat Build open data" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Open data: every Bharat Build list as a free CSV | Bharat Build" />
+    <meta name="twitter:description" content="Download India’s infrastructure projects, sources, timeline, delays, cost changes, metro, Vande Bharat, weekly changes and Budget figures as CSV, free under CC BY 4.0, each row with its official source." />
+    <meta name="twitter:image" content="https://bharatbuild.darshancalendar.workers.dev/og/home.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span><b>Bharat Build</b><small>A Shenick Jain Product</small></span></a>
+      <nav aria-label="Main"><a href="/">Map</a><a href="/projects">Projects</a><a href="/transit">Transit</a><a href="/compare">Compare</a><a href="/kya-badla">Kya badla</a><a href="/vande-bharat">Trains</a><a href="/budget">Budget</a><a href="/states">States</a><a href="/leaderboard">Leaderboard</a><a href="/timeline">Timeline</a><a href="/countdown">Countdown</a><a href="/accountability">Delays &amp; costs</a><a href="/data">Data &amp; sources</a></nav>
+    </header>
+    <main id="main"><section class="intro od-hero">
+      <p class="stamp"><span lang="hi">Khula data</span> · Open data</p>
+      <h1>Every list on Bharat Build, free to download</h1>
+      <p>12 CSV files, made from the same data as the pages, each row with its original source link. Use them for study, reporting or your own maps, and link back.</p>
+      <div class="kpis od-kpis"><div><b>12</b><span>files</span></div><div><b>456</b><span>rows in all</span></div><div><b>CC BY 4.0</b><span>free to reuse with credit</span></div></div>
+      <p class="muted">CSV, UTF-8, comma separated, first row is the header. Opens in Excel, Google Sheets or LibreOffice. A text cell that begins with = + - or @ starts with a ' so a spreadsheet does not treat it as a formula. Also: <a href="/open-data/README.txt">README.txt</a>.</p>
+    </section>
+    <section aria-labelledby="h-files"><h2 id="h-files">The files</h2>
+      <article class="od-file" id="projects">
+      <h3>Projects <code>projects.csv</code></h3>
+      <p>One row per tracked project: status, stage, authority, where it is, length, approved and revised cost with notes, original and latest stated targets, when it was last checked and how sure we are.</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>45</dd></div>
+        <div><dt>Last checked</dt><dd>25 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>Each row lists its own sources (source_urls). Costs and targets link to the source that states them.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>id</code> <code>name</code> <code>category</code> <code>status</code> <code>stage</code> <code>authority</code> <code>states</code> <code>key_cities</code> <code>length_km</code> <code>approved_cost_crore</code> <code>approved_cost_note</code> <code>approved_cost_part_of_project_only</code> <code>approved_cost_source_url</code> <code>revised_cost_crore</code> <code>revised_cost_note</code> <code>revised_cost_part_of_project_only</code> <code>revised_cost_source_url</code> <code>original_target</code> <code>original_target_year</code> <code>latest_target</code> <code>latest_target_year</code> <code>last_verified</code> <code>confidence</code> <code>page_url</code> <code>source_urls</code></p>
+      <p><a class="od-dl" href="/open-data/projects.csv" download>Download projects.csv</a></p>
+    </article><article class="od-file" id="project-sources">
+      <h3>Project sources <code>project-sources.csv</code></h3>
+      <p>One row per source behind a project: what it is, who published it, when, its link, and whether it is an official (government, agency or lender) publication.</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>73</dd></div>
+        <div><dt>Last checked</dt><dd>25 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>The publishers named in each row.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>project_id</code> <code>source_label</code> <code>publisher</code> <code>published</code> <code>url</code> <code>official</code></p>
+      <p><a class="od-dl" href="/open-data/project-sources.csv" download>Download project-sources.csv</a></p>
+    </article><article class="od-file" id="timeline">
+      <h3>Timeline <code>timeline.csv</code></h3>
+      <p>One row per dated milestone: things that happened (approvals, openings) and stated targets, kept apart by the kind column. A target is not a promise.</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>66</dd></div>
+        <div><dt>Last checked</dt><dd>25 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>The publisher named in each row.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>date</code> <code>kind</code> <code>project_id</code> <code>project_name</code> <code>milestone</code> <code>source_publisher</code> <code>source_url</code></p>
+      <p><a class="od-dl" href="/open-data/timeline.csv" download>Download timeline.csv</a></p>
+    </article><article class="od-file" id="delays">
+      <h3>Delays <code>delays.csv</code></h3>
+      <p>One row per project whose latest stated target is later than its first stated target, both sourced. years_later is the latest target year minus the original one.</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>5</dd></div>
+        <div><dt>Last checked</dt><dd>25 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>The sources linked in each row.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>project_id</code> <code>project_name</code> <code>original_target</code> <code>original_year</code> <code>original_source_url</code> <code>latest_target</code> <code>latest_year</code> <code>latest_source_url</code> <code>years_later</code> <code>stated_reason</code> <code>reason_source_url</code></p>
+      <p><a class="od-dl" href="/open-data/delays.csv" download>Download delays.csv</a></p>
+    </article><article class="od-file" id="cost-changes">
+      <h3>Cost changes <code>cost-changes.csv</code></h3>
+      <p>One row per project with both a sourced approved cost and a sourced revised cost. The change columns are simple arithmetic on those two figures.</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>3</dd></div>
+        <div><dt>Last checked</dt><dd>25 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>The sources linked in each row.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>project_id</code> <code>project_name</code> <code>approved_crore</code> <code>approved_note</code> <code>approved_source_url</code> <code>revised_crore</code> <code>revised_note</code> <code>revised_source_url</code> <code>change_crore</code> <code>change_pct</code></p>
+      <p><a class="od-dl" href="/open-data/cost-changes.csv" download>Download cost-changes.csv</a></p>
+    </article><article class="od-file" id="opening-dates">
+      <h3>Official opening dates <code>opening-dates.csv</code></h3>
+      <p>One row per opening date stated by an official source, as used by the countdown page. last_day_allowed is the last day the stated date allows (&quot;by 2027&quot; is 2027-12-31).</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>4</dd></div>
+        <div><dt>Last checked</dt><dd>25 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>The official source linked in each row.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>project_id</code> <code>project_name</code> <code>what</code> <code>stated</code> <code>last_day_allowed</code> <code>precision</code> <code>source_publisher</code> <code>source_published</code> <code>source_url</code> <code>page_url</code></p>
+      <p><a class="od-dl" href="/open-data/opening-dates.csv" download>Download opening-dates.csv</a></p>
+    </article><article class="od-file" id="metro-length">
+      <h3>Metro length running, city by city <code>metro-length.csv</code></h3>
+      <p>One row per city or region as the Union Government groups it: operational metro length in km, as printed. Delhi and its NCR cities come as one figure in the source.</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>18</dd></div>
+        <div><dt>Last checked</dt><dd>28 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>Ministry of Housing and Urban Affairs (PIB), “Metro rail network across the country (Release ID 2355883)”.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>id</code> <code>city_or_region</code> <code>states</code> <code>operational_km</code> <code>kind</code> <code>as_on</code> <code>source_url</code></p>
+      <p><a class="od-dl" href="/open-data/metro-length.csv" download>Download metro-length.csv</a></p>
+    </article><article class="od-file" id="metro-systems">
+      <h3>Metro systems running today <code>metro-systems.csv</code></h3>
+      <p>One row per metro system (and Namo Bharat): city, operator, the operator’s own website and timings page, what its website terms say about reuse, and how many lines Bharat Build lists for it.</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>25</dd></div>
+        <div><dt>Last checked</dt><dd>31 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>Operators’ own websites, linked in each row. Line and station details are not in this file, because most operators’ terms do not allow them to be copied.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>id</code> <code>city</code> <code>state</code> <code>system</code> <code>kind</code> <code>operator</code> <code>website</code> <code>timings_page</code> <code>operator_reuse_terms</code> <code>terms_url</code> <code>lines_listed</code> <code>page_url</code></p>
+      <p><a class="od-dl" href="/open-data/metro-systems.csv" download>Download metro-systems.csv</a></p>
+    </article><article class="od-file" id="vande-bharat-launches">
+      <h3>Vande Bharat launches <code>vande-bharat-launches.csv</code></h3>
+      <p>One row per route in each Vande Bharat launch read in an official release, routes named exactly as the release names them.</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>32</dd></div>
+        <div><dt>Last checked</dt><dd>20 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>The official release linked in each row (PIB and Lok Sabha).</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>date</code> <code>event</code> <code>route</code> <code>source_publisher</code> <code>source_title</code> <code>source_date</code> <code>source_url</code></p>
+      <p><a class="od-dl" href="/open-data/vande-bharat-launches.csv" download>Download vande-bharat-launches.csv</a></p>
+    </article><article class="od-file" id="kya-badla">
+      <h3>Kya badla: weekly changes <code>kya-badla.csv</code></h3>
+      <p>One row per change in each weekly edition: what changed, in Bharat Build’s own words with the figures as the release states them, the event date when the release gives one, and the official release.</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>8</dd></div>
+        <div><dt>Last checked</dt><dd>31 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>The official release linked in each row.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>edition_from</code> <code>edition_to</code> <code>checked_on</code> <code>kind</code> <code>title</code> <code>summary</code> <code>event_date</code> <code>where</code> <code>project_id</code> <code>release_publisher</code> <code>release_title</code> <code>release_published</code> <code>release_url</code> <code>page_url</code></p>
+      <p><a class="od-dl" href="/open-data/kya-badla.csv" download>Download kya-badla.csv</a></p>
+    </article><article class="od-file" id="budget">
+      <h3>Union Budget figures for infrastructure <code>budget.csv</code></h3>
+      <p>One row per figure: a whole-government total, a ministry (total or capital) or a named line, for one Budget column (actual, Budget Estimate or Revised Estimate), in ₹ crore as printed, with the document it is printed in. The Budget 2027-28 column is added on Budget day.</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>152</dd></div>
+        <div><dt>Last checked</dt><dd>31 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>Union Budget documents, Ministry of Finance, Government of India (indiabudget.gov.in), cited figure by figure.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>group</code> <code>sector</code> <code>row_id</code> <code>name</code> <code>demand_no</code> <code>budget_column</code> <code>crore</code> <code>document</code> <code>document_url</code></p>
+      <p><a class="od-dl" href="/open-data/budget.csv" download>Download budget.csv</a></p>
+    </article><article class="od-file" id="kochi-metro-stops">
+      <h3>Kochi Metro stations <code>kochi-metro-stops.csv</code></h3>
+      <p>One row per stop in Kochi Metro Rail Limited’s open data file: id, name in English, Malayalam and Hindi where given, location, and wheelchair boarding as coded in the file (1 = possible).</p>
+      <dl class="od-meta">
+        <div><dt>Rows</dt><dd>25</dd></div>
+        <div><dt>Last checked</dt><dd>31 Dec 2026</dd></div>
+        <div><dt>Credit</dt><dd>Contains data provided by Kochi Metro Rail Limited. Source: https://kochimetro.org/open-data, terms: https://kochimetro.org/opendata/TermsOfUse.pdf.</dd></div>
+      </dl>
+      <p class="od-cols"><b>Columns:</b> <code>stop_id</code> <code>name</code> <code>name_ml</code> <code>name_hi</code> <code>lat</code> <code>lon</code> <code>wheelchair_boarding</code> <code>page_url</code></p>
+      <p><a class="od-dl" href="/open-data/kochi-metro-stops.csv" download>Download kochi-metro-stops.csv</a></p>
+    </article>
+    </section>
+    <section class="credits" aria-labelledby="h-licence"><h2 id="h-licence">Licence and credit</h2>
+      <p>Bharat Build’s own compilation is free to reuse, change and share, also commercially, under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license" target="_blank">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. Please credit: <b>Bharat Build — A Shenick Jain Product (bharatbuild.darshancalendar.workers.dev)</b>.</p>
+      <ul class="plain"><li>Every row keeps its original source link. The original publishers’ terms still apply to their own material; the CC BY 4.0 licence covers only Bharat Build’s compilation, columns and own wording.</li><li>Budget figures cite the Union Budget documents on indiabudget.gov.in (Ministry of Finance), figure by figure. That site asks to be acknowledged and that its content is not reproduced without its permission; the documents themselves are not copied here.</li><li>Kochi Metro stations: Contains data provided by Kochi Metro Rail Limited, under its open data terms (https://kochimetro.org/opendata/TermsOfUse.pdf).</li><li>Metro systems: most operators’ website terms do not allow their content to be copied, so that file holds only names, links and Bharat Build’s notes.</li><li>Some project facts come from news or trade reports where no official figure was found. project-sources.csv marks each source official yes or no, and projects.csv gives each project a confidence level.</li><li>Empty cell = not published or not verified by an official source. Nothing is filled in or estimated. Targets are what a source stated, not promises.</li></ul>
+      <h3>Suggested citation</h3>
+      <p class="od-cite">Bharat Build — A Shenick Jain Product. Open data. https://bharatbuild.darshancalendar.workers.dev/open-data. Licensed under CC BY 4.0.</p>
+      <p class="muted">For one file, name it and its last-checked date, for example: Bharat Build — A Shenick Jain Product. Projects (projects.csv), last checked 25 Dec 2026. https://bharatbuild.darshancalendar.workers.dev/open-data. Licensed under CC BY 4.0.</p>
+      <p>Spotted a mistake? <a href="https://github.com/Shenick7/India-infra-map/issues/new?title=Open%20data%20correction" rel="noopener" target="_blank">Report a correction</a>. <a href="/data">How the data is checked</a>.</p>
+    </section></main>
+    <footer class="site-foot">
+      <p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
+      <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on 25 Dec 2026. Targets are not guarantees; map lines are indicative.</p>
+      <p><a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="https://github.com/Shenick7/India-infra-map/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
+    </footer>
+    
+    <script src="/static.js" defer></script>
+  </body>
+</html>

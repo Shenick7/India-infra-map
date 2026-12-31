@@ -1,0 +1,26 @@
+﻿stop_id,name,name_ml,name_hi,lat,lon,wheelchair_boarding,page_url
+TPHT,Tripunithura,തൃപ്പൂണിത്തുറ,त्रिपुनिथुरा,9.95078,76.35183,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/tripunithura-tpht
+SNJN,SN Junction,എസ്. എൻ. ജംഗ്ഷൻ,एस.एन. जंक्शन,9.9547532,76.3458505,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/sn-junction-snjn
+VAKK,Vadakkekotta,വടക്കേക്കോട്ട,वडक्केकोटा,9.952838,76.3394827,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/vadakkekotta-vakk
+PETT,Pettah,പേട്ട,पेट्टा,9.9524842,76.3302101,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/pettah-pett
+THYK,Thykoodam,തൈക്കൂടം,थाईकूडम,9.9600311,76.3236762,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/thykoodam-thyk
+VYTA,Vyttila,വൈറ്റില,व्यत्तिला,9.9675457,76.3203664,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/vyttila-vyta
+EMKM,Elamkulam,ഇളങ്കുളം,एलमकुलम,9.9671248,76.3084899,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/elamkulam-emkm
+KVTR,Kadavanthra,കടവന്ത്ര,कडवान्त्र,9.9665809,76.2981877,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/kadavanthra-kvtr
+ERSH,Ernakulam South,എറണാകുളം സൗത്ത്,एर्नाकुलम साउथ,9.9686042,76.2895744,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/ernakulam-south-ersh
+MACE,Maharajas College,മഹാരാജാസ് കോളേജ്,महाराजास् कॉलज,9.9732,76.2851,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/maharajas-college-mace
+MGRD,MG Road,എം.ജി റോഡ്,एम जी रोड,9.9834,76.2823,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/mg-road-mgrd
+TNHL,Town Hall,ടൗൺ ഹാൾ,टाउन हॉल,9.9913775,76.2883601,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/town-hall-tnhl
+KALR,Kaloor,കലൂർ,कलूर,9.9943,76.2914,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/kaloor-kalr
+JLSD,JLN Stadium,ജെ എൽ എൻ സ്റ്റേഡിയം,जे.एल.एन स्टेडियम,10.0002,76.2989,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/jln-stadium-jlsd
+PARV,Palarivattom,പാലാരിവട്ടം,पालारिवट्टम,10.0064,76.3048,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/palarivattom-parv
+CGPP,Changampuzha Park,ചങ്ങമ്പുഴ പാർക്ക്,चंगमपुष़ा पार्क,10.0152,76.3023,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/changampuzha-park-cgpp
+EDAP,Edapally,ഇടപ്പള്ളി,इडप्पल्ली,10.0251,76.3083,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/edapally-edap
+PDPM,Pathadipalam,പത്തടിപ്പോലം,पत्तडिप्पालम,10.0361,76.3144,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/pathadipalam-pdpm
+CCUV,Cochin University,കൊച്ചിൻ യൂണിവേഴ്സിറ്റി,कोच्चिन यूनिवर्सिटी,10.0467,76.3182,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/cochin-university-ccuv
+KLMT,Kalamassery,കളമശ്ശേരി,कलमशेरी,10.0586,76.322,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/kalamassery-klmt
+MUTT,Muttom,മുട്ടം,मुट्टम,10.0727,76.3336,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/muttom-mutt
+ALVA,Aluva,ആലുവ,आलुवा,10.1099,76.3495,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/aluva-alva
+PNCU,Pulinchodu,പുളിഞ്ചോട്,पुलिनचोडु,10.0951,76.3466,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/pulinchodu-pncu
+CPPY,Companypady,കമ്പനിപ്പടി,कंपनीपडी,10.0873,76.3428,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/companypady-cppy
+ATTK,Ambattukavu,അമ്പാട്ടുകാവ്,अम्बाटुकाव्,10.0793,76.3389,1,https://bharatbuild.darshancalendar.workers.dev/transit/kochi-metro/stop/ambattukavu-attk

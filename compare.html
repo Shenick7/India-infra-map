@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/static.css" />
+    <title>Shehar vs shehar: compare two Indian cities’ metro and infrastructure | Bharat Build</title>
+    <meta name="description" content="Compare two Indian cities side by side: metro running today, metro being built, tracked projects, completion targets and sourced costs." />
+    <link rel="canonical" href="https://bharatbuild.darshancalendar.workers.dev/compare" />
+    <meta property="og:site_name" content="Bharat Build" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bharatbuild.darshancalendar.workers.dev/compare" />
+    <meta property="og:title" content="Shehar vs shehar: compare two Indian cities’ metro and infrastructure | Bharat Build" />
+    <meta property="og:description" content="Compare two Indian cities side by side: metro running today, metro being built, tracked projects, completion targets and sourced costs." />
+    <meta property="og:image" content="https://bharatbuild.darshancalendar.workers.dev/og/home.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shehar vs shehar on Bharat Build" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shehar vs shehar: compare two Indian cities’ metro and infrastructure | Bharat Build" />
+    <meta name="twitter:description" content="Compare two Indian cities side by side: metro running today, metro being built, tracked projects, completion targets and sourced costs." />
+    <meta name="twitter:image" content="https://bharatbuild.darshancalendar.workers.dev/og/home.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span><b>Bharat Build</b><small>A Shenick Jain Product</small></span></a>
+      <nav aria-label="Main"><a href="/">Map</a><a href="/projects">Projects</a><a href="/transit">Transit</a><a href="/compare" aria-current="page">Compare</a><a href="/kya-badla">Kya badla</a><a href="/vande-bharat">Trains</a><a href="/budget">Budget</a><a href="/states">States</a><a href="/leaderboard">Leaderboard</a><a href="/timeline">Timeline</a><a href="/countdown">Countdown</a><a href="/accountability">Delays &amp; costs</a><a href="/data">Data &amp; sources</a></nav>
+    </header>
+    <main id="main"><style>
+.vs-pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:16px 0}
+.vs-pick label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px}
+.vs-block{margin-top:28px}.vs-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.vs-title .vs{font-size:14px;border:1px dashed var(--warn);color:var(--warn);border-radius:999px;padding:2px 10px}
+.vs-table th[scope=row]{width:30%}.vs-table th[scope=row] small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}
+.vs-table td{width:35%}.vs-table .big{font-size:20px;display:block}.vs-table .small{font-size:13px;margin:4px 0 0}
+.vs-cities{columns:3 200px;padding-left:18px}
+</style>
+    <nav class="side-tabs" aria-label="Today and tomorrow"><a href="/transit">Aaj · running today</a><a href="/projects" aria-current="page">Kal · being built</a></nav>
+    <section class="intro transit-hero"><p class="stamp">Shehar vs shehar</p><h1>Compare two cities, aaj aur kal</h1>
+      <p>Pick two cities and see side by side what already runs there today and what is being built: metro systems, lines, tracked projects, the soonest completion target and the costs that have a source. No scores and no winner, just the facts with their sources.</p></section>
+    <form class="vs-pick" id="vs-pick" action="/compare" aria-label="Choose two cities">
+    <label>First city <select name="a" required><option value="agra">Agra</option><option value="ahmedabad">Ahmedabad and Gandhinagar</option><option value="ambur">Ambur / Vellore</option><option value="bengaluru">Bengaluru</option><option value="bhopal">Bhopal</option><option value="chennai">Chennai</option><option value="delhi">Delhi</option><option value="gurugram">Gurugram</option><option value="hyderabad">Hyderabad</option><option value="indore">Indore</option><option value="jaipur">Jaipur</option><option value="kanpur">Kanpur</option><option value="kochi">Kochi</option><option value="kolkata">Kolkata</option><option value="lucknow">Lucknow</option><option value="meerut">Meerut</option><option value="mumbai" selected>Mumbai</option><option value="nagpur">Nagpur</option><option value="navi-mumbai">Navi Mumbai</option><option value="noida">Noida and Greater Noida</option><option value="patna">Patna</option><option value="pune">Pune</option><option value="surat">Surat</option><option value="thane">Thane</option></select></label>
+    <label>Second city <select name="b" required><option value="agra">Agra</option><option value="ahmedabad">Ahmedabad and Gandhinagar</option><option value="ambur">Ambur / Vellore</option><option value="bengaluru">Bengaluru</option><option value="bhopal">Bhopal</option><option value="chennai">Chennai</option><option value="delhi" selected>Delhi</option><option value="gurugram">Gurugram</option><option value="hyderabad">Hyderabad</option><option value="indore">Indore</option><option value="jaipur">Jaipur</option><option value="kanpur">Kanpur</option><option value="kochi">Kochi</option><option value="kolkata">Kolkata</option><option value="lucknow">Lucknow</option><option value="meerut">Meerut</option><option value="mumbai">Mumbai</option><option value="nagpur">Nagpur</option><option value="navi-mumbai">Navi Mumbai</option><option value="noida">Noida and Greater Noida</option><option value="patna">Patna</option><option value="pune">Pune</option><option value="surat">Surat</option><option value="thane">Thane</option></select></label>
+    <button class="btn" type="submit">Compare</button>
+    <p class="hint">Same city twice? Pick another one. Every pair has its own page you can share.</p>
+  </form>
+  <script>(function(){var f=document.getElementById('vs-pick');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var a=f.a.value,b=f.b.value;if(a===b){f.b.focus();return}var p=[a,b].sort();location.href='/compare/'+p[0]+'-vs-'+p[1]})})()</script>
+    <h2>Popular pairs</h2>
+    <ul class="vs-cities"><li><a href="/compare/delhi-vs-mumbai">Mumbai vs Delhi</a></li><li><a href="/compare/bengaluru-vs-chennai">Bengaluru vs Chennai</a></li><li><a href="/compare/bengaluru-vs-hyderabad">Bengaluru vs Hyderabad</a></li><li><a href="/compare/mumbai-vs-pune">Pune vs Mumbai</a></li><li><a href="/compare/chennai-vs-kolkata">Kolkata vs Chennai</a></li><li><a href="/compare/ahmedabad-vs-surat">Ahmedabad and Gandhinagar vs Surat</a></li><li><a href="/compare/kanpur-vs-lucknow">Lucknow vs Kanpur</a></li><li><a href="/compare/indore-vs-jaipur">Jaipur vs Indore</a></li></ul>
+    <h2>All 24 cities</h2>
+    <ul class="vs-cities"><li>Agra <span class="muted">· Uttar Pradesh</span></li><li>Ahmedabad and Gandhinagar <span class="muted">· Gujarat</span></li><li>Ambur / Vellore</li><li>Bengaluru <span class="muted">· Karnataka</span></li><li>Bhopal <span class="muted">· Madhya Pradesh</span></li><li>Chennai <span class="muted">· Tamil Nadu</span></li><li>Delhi <span class="muted">· Delhi</span></li><li>Gurugram <span class="muted">· Haryana</span></li><li>Hyderabad <span class="muted">· Telangana</span></li><li>Indore <span class="muted">· Madhya Pradesh</span></li><li>Jaipur <span class="muted">· Rajasthan</span></li><li>Kanpur <span class="muted">· Uttar Pradesh</span></li><li>Kochi <span class="muted">· Kerala</span></li><li>Kolkata <span class="muted">· West Bengal</span></li><li>Lucknow <span class="muted">· Uttar Pradesh</span></li><li>Meerut <span class="muted">· Uttar Pradesh</span></li><li>Mumbai <span class="muted">· Maharashtra</span></li><li>Nagpur <span class="muted">· Maharashtra</span></li><li>Navi Mumbai <span class="muted">· Maharashtra</span></li><li>Noida and Greater Noida <span class="muted">· Uttar Pradesh</span></li><li>Patna <span class="muted">· Bihar</span></li><li>Pune <span class="muted">· Maharashtra</span></li><li>Surat <span class="muted">· Gujarat</span></li><li>Thane <span class="muted">· Maharashtra</span></li></ul>
+    <section class="credits"><h2>Where these numbers come from</h2><ul class="plain">
+    <li>Metro systems running: operators’ own websites, checked 31 Dec 2026. National total: About 1,159 km of metro rail, including RRTS, is operational in 26 cities. (<a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1943_vmUqd2.pdf" rel="noopener" target="_blank">Ministry of Housing and Urban Affairs, Lok Sabha unstarred question 1943, 30 Jul 2026</a>).</li>
+    <li>Metro being built: <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1943_vmUqd2.pdf" rel="noopener" target="_blank">Lok Sabha unstarred question 1943, Ministry of Housing and Urban Affairs, 30 Jul 2026, Annexure I</a>. Physical progress is as of June 2026. The list covers projects under the Ministry only; lines a state builds on its own, such as MMRDA’s in Mumbai, are not in it.</li>
+    <li>Projects coming, targets and costs: Bharat Build’s <a href="/projects">verified projects tracker</a>, where each figure links to its source.</li>
+    <li>Metro running (km): <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2355883" rel="noopener" target="_blank">Ministry of Housing and Urban Affairs (PIB), Metro rail network across the country (Release ID 2355883)</a>, 28 Dec 2026. Delhi and its NCR cities share one figure there, so Gurugram, Noida and Meerut are not given their own.</li>
+  </ul></section></main>
+    <footer class="site-foot">
+      <p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
+      <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on 25 Dec 2026. Targets are not guarantees; map lines are indicative.</p>
+      <p><a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="https://github.com/Shenick7/India-infra-map/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
+    </footer>
+    
+    <script src="/static.js" defer></script>
+  </body>
+</html>
