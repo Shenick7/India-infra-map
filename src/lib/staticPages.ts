@@ -76,7 +76,7 @@ export function statePath(state: string): string {
   return `/states/${slugify(state)}`
 }
 
-const NAV: Array<[string, string]> = [
+export const NAV: Array<[string, string]> = [
   ['/', 'Map'],
   ['/projects', 'Projects'],
   ['/transit', 'Transit'],
@@ -89,6 +89,7 @@ const NAV: Array<[string, string]> = [
   ['/countdown', 'Countdown'],
   ['/accountability', 'Delays & costs'],
   ['/data', 'Data & sources'],
+  ['/search', 'Search'],
 ]
 
 function statusClass(status: Status): string {
@@ -154,7 +155,12 @@ export function layout({ meta, active, body, data }: LayoutOptions): string {
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span><b>Bharat Build</b><small>A Shenick Jain Product</small></span></a>
-      <nav aria-label="Main">${nav}</nav>
+      <nav aria-label="Main">${nav}</nav>${
+        active === '/search'
+          ? ''
+          : `
+      <form class="head-search" role="search" action="/search" method="get"><label class="sr-only" for="head-q">Search Bharat Build</label><input type="search" id="head-q" name="q" placeholder="Search everything" autocomplete="off" /></form>`
+      }
     </header>
     <main id="main">${body}</main>
     <footer class="site-foot">
