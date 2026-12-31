@@ -7,39 +7,18 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 10
     steps:
       - name: Fetch
         run: |
           set -x
           mkdir -p out && cd out
           UA='BharatBuild-data-fetch/1.0 (+https://github.com/Shenick7/India-infra-map)'
-          # India Post "All India Pincode Directory till last month" (Department of Posts, data.gov.in, GODL-India) via the platform's public API
-          KEY=579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b
-          RES=5c2f62fe-5afa-4119-a499-fec9d604d5bd
-          mkdir -p pin
-          off=0; total=1
-          while [ $off -lt $total ]; do
-            f=pin/page-$(printf %06d $off).json
-            for try in 1 2 3 4; do
-              curl -s -A "$UA" -m 120 "https://api.data.gov.in/resource/$RES?api-key=$KEY&format=json&limit=1000&offset=$off" -o $f && jq -e '.records' $f >/dev/null && break
-              sleep $((try*10))
-            done
-            total=$(jq -r '.total' $f); n=$(jq '.records|length' $f)
-            echo "offset $off got $n of $total"
-            [ "$n" -gt 0 ] || break
-            off=$((off+n)); sleep 1
-          done
-          jq -s '{meta:(.[0]|del(.records)), records:[.[].records[]]}' pin/page-*.json > pincode-directory.json
-          jq '.records|length' pincode-directory.json
-          rm -rf pin
           # Lok Sabha unstarred question 1943 (30 Jul 2026), status of metro rail projects
           curl -s -A "$UA" -m 60 -L -o ls-au1943.pdf "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1943_vmUqd2.pdf" || true
           sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1 || true
           pdftotext -layout ls-au1943.pdf ls-au1943.txt || true
           head -c 600 ls-au1943.txt
-          # data.gov.in licence page
-          curl -s -A "$UA" -m 60 -L "https://www.data.gov.in/Godl" -o godl.html || true
           ls -la
       - name: Store on bb-data-raw-pin2
         run: |

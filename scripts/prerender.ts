@@ -17,6 +17,7 @@ import { STATIC_CSS, STATIC_JS } from '../src/lib/staticAssets'
 import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
 import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
+import { comparePages } from '../src/lib/comparePages'
 import {
   accountabilityPage,
   dataPage,
@@ -128,10 +129,21 @@ mkdirSync(join(dist, 'transit'), { recursive: true })
 writeFileSync(join(dist, 'transit', 'search.json'), JSON.stringify(transitSearchIndex(feeds)))
 writeFileSync(join(dist, 'transit', 'lines.json'), JSON.stringify(transitMapLines(feeds)))
 
-writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path)]))
+// Shehar vs shehar: one page per pair of cities.
+const cPages = comparePages(feeds)
+for (const page of cPages) {
+  const file = join(dist, `${page.path.slice(1)}.html`)
+  mkdirSync(join(file, '..'), { recursive: true })
+  writeFileSync(file, page.html)
+}
+
+writeFileSync(
+  join(dist, 'sitemap.xml'),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...cPages.map((p) => p.path)]),
+)
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, ${tPages.length} transit pages from ${feeds.length} official feeds, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, ${tPages.length} transit pages from ${feeds.length} official feeds, ${cPages.length} city comparison pages, sitemap and robots.txt`,
 )
