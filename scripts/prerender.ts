@@ -24,6 +24,7 @@ import { BUDGET_CSS, budgetPage, budgetPath } from '../src/lib/budget'
 import { QUIZ_CSS, QUIZ_JS, quizPage, quizPath } from '../src/lib/quiz'
 import { SEARCH_CSS, SEARCH_JS, buildSearchIndex, countByKind, searchIndexPath, searchPage, searchPath } from '../src/lib/searchIndex'
 import { PORTS_CSS, portsPage, portsPath } from '../src/lib/ports'
+import { POWER_CSS, powerPage, powerPath } from '../src/lib/power'
 import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
 import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
@@ -143,7 +144,7 @@ for (const city of CITIES) {
 // Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
 mkdirSync(join(dist, 'projects'), { recursive: true })
 mkdirSync(join(dist, 'states'), { recursive: true })
-writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS + SEARCH_CSS + QUIZ_CSS + PORTS_CSS)
+writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS + SEARCH_CSS + QUIZ_CSS + PORTS_CSS + POWER_CSS)
 writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS + INSTALL_JS + SEARCH_JS + QUIZ_JS)
 writeFileSync(join(dist, 'sw.js'), serviceWorkerJs())
 writeFileSync(join(dist, `${appPath.slice(1)}.html`), appPage())
@@ -204,6 +205,8 @@ writeFileSync(join(dist, 'budget.html'), budgetPage(today))
 
 // Ports and waterways: major ports today and port projects coming (src/data/ports.ts).
 writeFileSync(join(dist, `${portsPath.slice(1)}.html`), portsPage())
+// Bijli aur paani: power and water, aaj aur kal (src/data/power.ts).
+writeFileSync(join(dist, `${powerPath.slice(1)}.html`), powerPage())
 
 // Shehar vs shehar: one page per pair of cities.
 const cPages = comparePages(feeds)
@@ -225,12 +228,12 @@ const searchCounts = countByKind(searchIndex)
 
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, appPath, searchPath, quizPath, portsPath, ...cPages.map((p) => p.path)]),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, appPath, searchPath, quizPath, portsPath, powerPath, ...cPages.map((p) => p.path)]),
 )
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 writePagesRedirects(dist)
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, quiz, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), ${cPages.length} city comparison pages, ports page, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, quiz, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), ${cPages.length} city comparison pages, ports page, power and water page, sitemap and robots.txt`,
 )
