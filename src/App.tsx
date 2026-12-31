@@ -426,7 +426,10 @@ export default function App() {
           <span className="legend-line">
             <b className="dotted" /> Planned
           </span>
-          <span className="legend-note">Lines are indicative</span>
+          <span className="legend-line" title="Lines running today, drawn from the operator's official timetable file. Zoom in to a city to see them.">
+            <b className="today" /> Aaj: running today
+          </span>
+          <span className="legend-note">Project lines are indicative</span>
         </div>
 
         <div className="map-top-left">

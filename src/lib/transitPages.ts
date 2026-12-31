@@ -321,7 +321,7 @@ function hourBoard(times: number[], caption: string, vehicle = 'train'): string 
   const rows = byHour(times)
     .map(([h, mins]) => `<tr><th scope="row">${esc(h.replace('+', ''))}${h.endsWith('+') ? ' <small>after midnight</small>' : ''}</th><td class="mins">${mins.map(esc).join(' ')}</td></tr>`)
     .join('')
-  return `${firstLast(times, vehicle)}<div class="table-wrap"><table class="board"><caption>${esc(caption)}: ${times.length} departures, first ${esc(
+  return `${firstLast(times, vehicle)}<div class="table-wrap"><table class="board"><caption>${esc(caption)}: ${times.length} departure${times.length === 1 ? '' : 's'}, first ${esc(
     clock(Math.min(...times)),
   )}, last ${esc(clock(Math.max(...times)))}</caption><thead><tr><th>Hour</th><th>Minutes past the hour</th></tr></thead><tbody>${rows}</tbody></table></div>`
 }

@@ -300,7 +300,7 @@ function TransitLines() {
       live = false
     }
   }, [])
-  if (zoom < 9 || lines.length === 0) return null
+  if (zoom < 8 || lines.length === 0) return null
   return (
     <Pane name="transit-today" style={{ zIndex: 420 }}>
       {lines.map((l) => (
@@ -323,7 +323,7 @@ function TransitLines() {
           </Tooltip>
         </Polyline>
       ))}
-      {zoom >= 11 &&
+      {zoom >= 10 &&
         lines.flatMap((l) =>
           l.stations.map((st) => (
             <CircleMarker
