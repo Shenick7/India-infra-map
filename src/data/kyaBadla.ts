@@ -108,6 +108,7 @@ export const EDITIONS: Edition[] = [
         title: 'Bullet train: track trials expected by June 2027',
         summary:
           'The Mumbai–Ahmedabad high-speed rail line was about 64% done overall as of November 2026, with all 1,389.5 hectares of land acquired. The Surat–Bilimora stretch (50 km) is energised. Track trials are expected by June 2027 and the first trainset by the end of 2027.',
+        eventDate: '2026-11',
         where: 'Mumbai – Ahmedabad',
         projectId: 'mahsr',
         source: RAIL_YER,
@@ -138,7 +139,7 @@ export const EDITIONS: Edition[] = [
         kind: 'opened',
         title: 'Full Delhi–Meerut Namo Bharat corridor',
         summary:
-          'The same review dates the last two Namo Bharat stretches to 22 February 2026: Meerut South to Modipuram (21 km) and Ashok Nagar to Nizamuddin (6.15 km), completing the Delhi–Meerut corridor.',
+          'The Urban Affairs review, published this week, dates the last two Namo Bharat stretches to 22 February 2026: Meerut South to Modipuram (21 km) and Ashok Nagar to Nizamuddin (6.15 km), completing the Delhi–Meerut corridor.',
         eventDate: '2026-02-22',
         where: 'Delhi – Meerut',
         projectId: 'delhi-meerut-rrts',
