@@ -24,8 +24,10 @@ import type {
   CompiledTrip,
   RawRow,
 } from '../data/transitTypes'
+import { METRO_CHECKED, METRO_COUNT_SOURCE, METRO_SYSTEMS, REUSE_LABEL, type MetroSystem } from '../data/metroSystems'
 import { PROJECTS } from '../data/projects'
 import { CATEGORY_META, type Project } from '../data/types'
+import { CITIES } from '../data/cities'
 import { projectsNearCity } from './filters'
 import { distanceToCorridorKm } from './geo'
 import { formatDate, slugify } from './insights'
@@ -88,6 +90,7 @@ export interface TransitCity {
   live: LoadedFeed[]
   waiting: TransitFeedSource[]
   gaps: TransitGap[]
+  metros: MetroSystem[]
 }
 
 export function transitCities(feeds: LoadedFeed[]): TransitCity[] {
@@ -95,7 +98,7 @@ export function transitCities(feeds: LoadedFeed[]): TransitCity[] {
   const city = (id: string, name: string, state: string) => {
     let c = byId.get(id)
     if (!c) {
-      c = { id, name, state, live: [], waiting: [], gaps: [] }
+      c = { id, name, state, live: [], waiting: [], gaps: [], metros: [] }
       byId.set(id, c)
     }
     return c
@@ -106,9 +109,18 @@ export function transitCities(feeds: LoadedFeed[]): TransitCity[] {
     if (loaded) c.live.push(loaded)
     else c.waiting.push(source)
   }
+  for (const m of METRO_SYSTEMS) {
+    const c = city(m.city, m.cityName, m.state)
+    if (!c.state) c.state = m.state
+    c.metros.push(m)
+  }
   for (const gap of TRANSIT_GAPS) city(gap.city, gap.cityName, '').gaps.push(gap)
   return [...byId.values()].sort(
-    (a, b) => b.live.length - a.live.length || b.waiting.length - a.waiting.length || a.name.localeCompare(b.name),
+    (a, b) =>
+      b.live.length - a.live.length ||
+      b.waiting.length - a.waiting.length ||
+      b.metros.reduce((n, m) => n + m.lines.length, 0) - a.metros.reduce((n, m) => n + m.lines.length, 0) ||
+      a.name.localeCompare(b.name),
   )
 }
 
@@ -449,18 +461,24 @@ export function transitIndexPage(feeds: LoadedFeed[], today: string): string {
   const cityCards = cities
     .filter((c) => c.id !== 'india')
     .map((c) => {
-      const future = projectsNearCity(PROJECTS, c.id).filter((p) => p.status !== 'Operational').length
+      const future = futureForCity(c).filter((p) => p.status !== 'Operational').length
       const lines = c.live.reduce((n, f) => n + f.data.routes.length, 0)
       const stops = c.live.reduce((n, f) => n + new Set(f.data.stops.filter((s) => !s.parent).map((s) => s.id)).size, 0)
       const modes = (list: { mode: TransitMode }[]) => [...new Set(list.map((x) => MODE_LABEL[x.mode]))].join(', ')
       return `<li class="card"><h2><a href="${transitCityPath(c.id)}">${esc(c.name)}</a></h2>
         <p class="badges">${c.live.length ? `<span class="st st-operational"><i aria-hidden="true"></i>${esc(modes(c.live.map((f) => f.source)))}</span>` : ''}${
+          !c.live.length && c.metros.length ? `<span class="st st-operational"><i aria-hidden="true"></i>${c.metros.length === 1 ? 'Metro running' : `${c.metros.length} systems running`}</span>` : ''
+        }${
           c.waiting.length ? `<span class="st st-planned"><i aria-hidden="true"></i>Waiting: ${esc(modes(c.waiting))}</span>` : ''
         }</p>
         ${
           c.live.length
             ? `<p><b>Aaj:</b> ${lines} line${lines === 1 ? '' : 's'} and ${stops} stations or stops from official data.</p>`
-            : c.waiting.length
+            : c.metros.length
+              ? `<p><b>Aaj:</b> ${esc(c.metros.map((m) => m.system).join(', '))}. ${
+                  c.metros.some((m) => m.lines.length) ? `${c.metros.reduce((n, m) => n + m.lines.length, 0)} lines named from the operator’s own pages; ` : ''
+                }timings on the operator’s site.</p>`
+              : c.waiting.length
               ? '<p class="muted"><b>Aaj:</b> the official file needs a request or sign-up first.</p>'
               : '<p class="muted"><b>Aaj:</b> no official open timetable published.</p>'
         }
@@ -481,6 +499,12 @@ export function transitIndexPage(feeds: LoadedFeed[], today: string): string {
         lf ? `Official GTFS file, fetched ${formatDate(lf.data.source.fetchedAt.slice(0, 10))}` : s.fetch.kind === 'request' ? s.fetch.how : '',
       )}</td></tr>`
     }),
+    ...METRO_SYSTEMS.filter((m) => !m.feedId).map(
+      (m) =>
+        `<tr><td>${esc(m.cityName)}</td><td>${esc(m.kind === 'rapid-rail' ? MODE_LABEL['rapid-rail'] : MODE_LABEL.metro)}</td><td>${esc(m.operator)}</td><td><span class="st ${REUSE_TONE[m.reuse]}"><i aria-hidden="true"></i>${esc(
+          REUSE_LABEL[m.reuse],
+        )}</span></td><td>${esc(m.lines.length ? `${m.lines.length} line${m.lines.length === 1 ? '' : 's'} named, with end stations, from the operator’s own pages. No times copied.` : 'Running; link to the operator only.')}</td></tr>`,
+    ),
     ...TRANSIT_GAPS.map(
       (g) =>
         `<tr><td>${esc(g.cityName)}</td><td>${esc(g.modes.map((m) => MODE_LABEL[m]).join(', '))}</td><td>${esc(g.operators)}</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>${esc(
@@ -495,6 +519,7 @@ export function transitIndexPage(feeds: LoadedFeed[], today: string): string {
       <p><b>Aaj</b> is what runs today, <span lang="hi">seedha operator ki timetable se</span> (straight from the operator’s own timetable). <b>Kal</b> is what is being built, from the <a href="/projects">projects tracker</a>. Each city page shows both.</p>
       <p>Lines, stations, stops, timetables and fares that operators publish themselves as open data (GTFS). Every time and fare here is copied from the operator’s file; nothing is estimated or filled in. Where a city or mode has no official open data, this page says so.</p>
     </section>
+    <p class="muted">${esc(METRO_COUNT_SOURCE.text)} (${ext(METRO_COUNT_SOURCE.url, METRO_COUNT_SOURCE.label)}). All ${new Set(METRO_SYSTEMS.filter((m) => m.kind === 'metro').map((m) => m.city)).size} cities with a metro running have a page here, plus Namo Bharat.</p>
     ${searchBox()}
     <h2>Cities</h2>
     <ul class="cards">${cityCards}</ul>
@@ -514,6 +539,86 @@ export function transitIndexPage(feeds: LoadedFeed[], today: string): string {
 }
 
 // ---------------------------------------------------------------- city
+
+
+// ---------------------------------------------------------------- every metro city
+
+/** Tracked projects for a city's Kal section: the tracker's own city match, else rail projects near the metro. */
+export function futureForCity(city: TransitCity): Project[] {
+  if (CITIES.some((c) => c.id === city.id)) return projectsNearCity(PROJECTS, city.id)
+  const points = city.metros.map((m) => m.near)
+  return points.length ? projectsNearPoints(points, 20).map((n) => n.project) : []
+}
+
+const REUSE_TONE: Record<MetroSystem['reuse'], string> = {
+  open: 'st-operational',
+  'open-file': 'st-operational',
+  'ask-by-email': 'st-partially-open',
+  'written-permission': 'st-under-construction',
+  'all-rights-reserved': 'st-under-construction',
+  'not-checked': 'st-planned',
+}
+
+function ext(url: string, label: string): string {
+  return `<a href="${esc(url)}" rel="noopener" target="_blank">${esc(label)}</a>`
+}
+
+/** One metro system as the house style: an LED board of its lines, Pehli / Aakhri pointer, and honest notes. */
+export function metroSystemCard(m: MetroSystem, hasFeed: boolean): string {
+  const kind = m.kind === 'rapid-rail' ? MODE_LABEL['rapid-rail'] : MODE_LABEL.metro
+  const rows = m.lines
+    .map(
+      (l) =>
+        `<tr><th scope="row">${esc(l.name)}</th><td>${esc(l.ends[0])} ⇄ ${esc(l.ends[1])}</td><td>${esc((l.facts ?? []).join(' · '))}</td><td>${ext(
+          l.source,
+          'Source',
+        )}</td></tr>`,
+    )
+    .join('')
+  const board = m.lines.length
+    ? `<div class="table-wrap"><table class="board metro-board"><caption>Lines running today, as ${esc(operatorName(m))} names them (checked ${esc(
+        formatDate(METRO_CHECKED),
+      )})</caption><thead><tr><th scope="col">Line</th><th scope="col">End to end</th><th scope="col">Facts</th><th scope="col">Read on</th></tr></thead><tbody>${rows}</tbody></table></div>`
+    : hasFeed
+      ? ''
+      : `<p class="muted">Line names are not listed here yet: ${esc(
+          m.reuse === 'not-checked' ? 'the operator’s website could not be read on the check date' : 'they were not confirmed on the operator’s own pages on the check date',
+        )}.</p>`
+  const timings = hasFeed
+    ? '<p class="fl"><span class="chip"><small>Pehli · Aakhri</small><b>Below ↓</b></span><span class="chip"><small>Source</small><b>Open file</b></span></p>'
+    : m.timingsPage
+      ? `<p class="fl"><a class="chip chip-link" href="${esc(m.timingsPage)}" rel="noopener" target="_blank"><small>Pehli · Aakhri · first and last trains</small><b>On ${esc(
+          operatorName(m),
+        )}’s site ↗</b></a></p><p class="muted">Times are not copied here because ${esc(operatorName(m))}’s terms ${
+          m.reuse === 'open' ? 'are open but it publishes no station timetable' : 'do not allow it'
+        }. ${ext(m.timingsPage, m.timingsLabel ?? 'Operator’s timings page')}.</p>`
+      : `<p class="muted">No first and last train times are shown: no official page with them could be linked on the check date.</p>`
+  const facts = (m.systemFacts ?? []).map((f) => `<li>${esc(f.text)} <span class="muted">(${ext(f.source, f.sourceLabel)})</span></li>`).join('')
+  return `<li class="card metro-card"><h3>${esc(m.system)}</h3>
+    <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>${esc(kind)} · running</span><span class="st ${REUSE_TONE[m.reuse]}"><i aria-hidden="true"></i>${esc(
+      REUSE_LABEL[m.reuse],
+    )}</span></p>
+    <p><b>Operator:</b> ${m.website ? ext(m.website, m.operator) : esc(m.operator)}</p>
+    ${board}
+    ${timings}
+    ${facts ? `<ul class="plain">${facts}</ul>` : ''}
+    <p class="muted">${esc(m.termsNote)}${m.termsUrl ? ` ${ext(m.termsUrl, 'Read the terms')}.` : ''}</p>
+    ${m.note ? `<p class="muted">${esc(m.note)}</p>` : ''}
+  </li>`
+}
+
+function operatorName(m: MetroSystem): string {
+  const k = m.operator.match(/\(([^)]+)\)/)
+  return k ? k[1] : m.operator.split(',')[0]
+}
+
+function metroSection(city: TransitCity): string {
+  if (!city.metros.length) return ''
+  const feedIds = new Set(city.live.map((f) => f.source.id))
+  return `<section><h2>Metro and rapid rail running today</h2><ul class="cards">${city.metros
+    .map((m) => metroSystemCard(m, !!m.feedId && feedIds.has(m.feedId)))
+    .join('')}</ul></section>`
+}
 
 export function transitCityPage(city: TransitCity, today: string): string {
   const live = city.live
@@ -554,10 +659,11 @@ export function transitCityPage(city: TransitCity, today: string): string {
     <p class="stamp">${esc(MOTTO)} · ${esc(MOTTO_EN)}</p>
     <h1>${esc(city.name)}: what runs today, and what’s coming</h1>
     <p class="stamp">Aaj · running today</p>
-    ${live || '<p class="muted">No official timetable data is shown for this city yet.</p>'}
+    ${metroSection(city)}
+    ${live || (city.metros.length ? '' : '<p class="muted">No official timetable data is shown for this city yet.</p>')}
     ${waiting ? `<h2>Waiting for the official file</h2><ul class="plain">${waiting}</ul>` : ''}
     ${gaps ? `<h2>Not available as official open data</h2><ul class="plain">${gaps}</ul>` : ''}
-    ${futureSection(`Coming next in and around ${city.name}`, projectsNearCity(PROJECTS, city.id), `No tracked project near ${city.name} yet.`)}
+    ${futureSection(`Coming next in and around ${city.name}`, futureForCity(city), `No tracked project near ${city.name} yet.`)}
     ${searchBox()}
     ${attributionBlock(city.live)}`
   return layout({
@@ -902,6 +1008,16 @@ export function transitSourcesPage(feeds: LoadedFeed[], today: string): string {
     <section class="intro"><p>Bharat Build uses only timetables that operators or governments publish themselves, under terms that allow reuse with credit. A free weekly job downloads each file untouched and keeps a copy with its fetch date and fingerprint (SHA-256). The pages are then built from that file: values are copied and grouped, never estimated.</p>
     <p>Where an operator publishes nothing, or the file is old, the pages say so. Bus stop pages show first and last departures from the start of each route and the median time to the stop, labelled as such, rather than a minute-by-minute board.</p></section>
     <div class="cards">${liveBlocks}</div>
+    <h2>Every running metro: whose words, and what we may reuse</h2>
+    <p>For each system, we read the operator’s own website terms on ${esc(formatDate(METRO_CHECKED))}. Where the terms forbid copying, the city page names the lines and end stations only, as plain facts read on the operator’s site, and sends people to the operator for times. Station lists and timetables are copied only where the terms allow it.</p>
+    <div class="table-wrap"><table><thead><tr><th>System</th><th>Operator</th><th>Reuse terms</th><th>Lines read on</th></tr></thead><tbody>${METRO_SYSTEMS.map(
+      (m) =>
+        `<tr><td><a href="${transitCityPath(m.city)}">${esc(m.system)}</a></td><td>${m.website ? ext(m.website, m.operator) : esc(m.operator)}</td><td><span class="st ${REUSE_TONE[m.reuse]}"><i aria-hidden="true"></i>${esc(
+          REUSE_LABEL[m.reuse],
+        )}</span>${m.termsUrl ? ` ${ext(m.termsUrl, 'terms')}` : ''}</td><td>${
+          [...new Set(m.lines.map((l) => l.source))].map((u, i) => ext(u, `page ${i + 1}`)).join(', ') || (m.feedId ? 'open GTFS file, above' : '—')
+        }</td></tr>`,
+    ).join('')}</tbody></table></div>
     <h2>Not available as official open data</h2>
     <ul class="plain">${gaps}</ul>
     <p class="muted">Know of an official open feed we missed? <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Tell us</a>.</p>`
@@ -955,6 +1071,10 @@ export function transitSearchIndex(feeds: LoadedFeed[]): SearchEntry[] {
   const out: SearchEntry[] = []
   for (const city of transitCities(feeds)) {
     if (city.id !== 'india') out.push({ n: city.name, t: 'City', c: city.state || 'India', u: transitCityPath(city.id) })
+    for (const m of city.metros) {
+      out.push({ n: m.system, t: m.kind === 'rapid-rail' ? 'Rapid rail' : 'Metro system', c: city.name, u: transitCityPath(city.id) })
+      for (const l of m.lines) out.push({ n: `${l.name} · ${l.ends.join(' – ')}`, t: `${m.system} line`, c: city.name, u: transitCityPath(city.id) })
+    }
     for (const lf of city.live) {
       for (const r of lf.data.routes) out.push({ n: routeName(r), t: `${MODE_LABEL[lf.source.mode]} line`, c: city.name, u: linePath(lf.source.id, r) })
       for (const s of usedStations(lf.data))
