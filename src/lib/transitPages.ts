@@ -648,8 +648,8 @@ export function transitCityPage(city: TransitCity, today: string): string {
   const waiting = city.waiting
     .map(
       (s) =>
-        `<li><b>${esc(MODE_LABEL[s.mode])}, ${esc(s.operator)}:</b> official data exists, but ${esc(
-          s.fetch.kind === 'request' ? s.fetch.how.charAt(0).toLowerCase() + s.fetch.how.slice(1) : 'it is not fetched yet.',
+        `<li><b>${esc(MODE_LABEL[s.mode])}, ${esc(s.operator)}:</b> official data exists, but it is not open to download yet. ${esc(
+          s.fetch.kind === 'request' ? s.fetch.how : '',
         )} <a href="${esc(s.officialPage)}" rel="noopener" target="_blank">Operator’s open data page</a></li>`,
     )
     .join('')
