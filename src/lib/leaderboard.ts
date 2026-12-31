@@ -105,7 +105,7 @@ export function leaderboardPage(projects: Project[]): string {
 
     <section aria-labelledby="lb-metro">
       <h2 id="lb-metro">1. Metro running today, by state</h2>
-      <p>Operational length as the Union Government reported it on ${esc(formatDate(src.published))}: about ${src.totalKm.toLocaleString('en-IN')} km in ${src.cities} cities. Source: ${cite}. ${esc(src.basis)}</p>
+      <p>Operational length as the Housing Ministry gave it to the Rajya Sabha on ${esc(formatDate(src.published))}: about ${src.totalKm.toLocaleString('en-IN')} km in ${src.cities} cities. Source: ${cite}. ${esc(src.basis)}</p>
       <div class="table-wrap"><table class="lb">
         <caption>States ranked by operational metro length (states whose figures belong to them alone)</caption>
         <thead><tr><th scope="col">Rank</th><th scope="col">State</th><th scope="col">Operational length</th><th scope="col">Cities in the figure</th></tr></thead>
@@ -118,7 +118,7 @@ export function leaderboardPage(projects: Project[]): string {
           )
           .join('')}</tbody></table></div>
       <h3>Shared figures, not given to one state</h3>
-      <p>The reply gives one figure for Delhi and its NCR cities together, and one for the Namo Bharat line, without splitting them by state. So ${esc(
+      <p>The annexure gives one figure for Delhi and its NCR cities together, and one for the Namo Bharat line, without splitting them by state. So ${esc(
         unsplit.join(', ').replace(/, ([^,]*)$/, ' and $1'),
       )} are not ranked above: any state total for them would be a guess.</p>
       <ul class="plain lb-shared">${shared
@@ -135,7 +135,7 @@ export function leaderboardPage(projects: Project[]): string {
         .map((r) => `${esc(r.name)} ${esc(formatKm(r.km))}`)
         .join(', ')}), shown here but not ranked, because its NCR share is unknown. The figures listed add up to ${esc(
         formatKm(listedTotal),
-      )}, against the ${src.totalKm.toLocaleString('en-IN')} km total the report gives.</p>
+      )}, against the ${src.totalKm.toLocaleString('en-IN')} km total the release gives.</p>
     </section>
 
     <section aria-labelledby="lb-done">
@@ -157,7 +157,7 @@ export function leaderboardPage(projects: Project[]): string {
     meta: {
       path: leaderboardPath,
       title: 'State leaderboard: metro length, projects finished and delayed | Bharat Build',
-      description: `Indian states ranked by operational metro length (Union Government figures, ${formatDate(src.published)}), with tracked projects finished and delayed, each linked to its source.`,
+      description: `Indian states ranked by operational metro length (Housing Ministry figures, ${formatDate(src.published)}), with tracked projects finished and delayed, each linked to its source.`,
       image: `${SITE_URL}/og/home.png`,
       imageAlt: 'Bharat Build state leaderboard',
     },

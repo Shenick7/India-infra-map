@@ -1,11 +1,11 @@
 /**
  * Metro rail running today, city by city, as the Union Government reported it.
  *
- * Source: the written reply of the Minister of State for Housing and Urban Affairs in the
- * Rajya Sabha, as published by DD News (Prasar Bharati, the public broadcaster) on
- * 29 Dec 2026. Figures are copied as printed there; nothing is rounded, estimated or added.
- * The reply gives one figure for Delhi and the NCR cities together, so it cannot be split
- * between Delhi, Haryana and Uttar Pradesh.
+ * Source: Ministry of Housing and Urban Affairs press release "Metro rail network across the
+ * country" on PIB (Release ID 2355883, 28 Dec 2026), giving the written reply of the Minister
+ * of State in the Rajya Sabha, Annexure-I. Figures are copied as printed there; nothing is
+ * rounded, estimated or added. The annexure gives one figure for Delhi and its NCR cities
+ * together, so it cannot be split between Delhi, Haryana and Uttar Pradesh.
  */
 
 export interface MetroLengthRow {
@@ -22,19 +22,18 @@ export interface MetroLengthRow {
 }
 
 export const METRO_LENGTH_SOURCE = {
-  publisher: 'DD News (Prasar Bharati)',
-  title:
-    'Metro systems are operating in 26 cities with the operational network expanding to 1,216 km: Central Government',
-  url: 'https://ddnews.gov.in/metro-systems-are-operating-in-26-cities-across-the-country-with-the-operational-network-expanding-to-1216-kilometers-central-government/',
-  published: '2026-12-29',
+  publisher: 'Ministry of Housing and Urban Affairs (PIB)',
+  title: 'Metro rail network across the country (Release ID 2355883)',
+  url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2355883',
+  published: '2026-12-28',
   basis:
-    'Written reply by the Minister of State for Housing and Urban Affairs in the Rajya Sabha, as reported by DD News. The report does not give the question number.',
+    'Written reply by the Minister of State for Housing and Urban Affairs in the Rajya Sabha on 28 Dec 2026, Annexure-I (operational length as on that date). The release does not give the question number.',
   totalKm: 1216,
   cities: 26,
 } as const
 
 export const METRO_LENGTH: MetroLengthRow[] = [
-  { id: 'delhi-ncr', name: 'Delhi and NCR cities', states: ['Delhi', 'Haryana', 'Uttar Pradesh'], km: 418.017, kind: 'metro', transitCity: 'delhi' },
+  { id: 'delhi-ncr', name: 'Delhi and NCR (Delhi, Noida, Ghaziabad, Faridabad, Ballabgarh, Bahadurgarh, Greater Noida, Gurugram)', states: ['Delhi', 'Haryana', 'Uttar Pradesh'], km: 418.017, kind: 'metro', transitCity: 'delhi' },
   { id: 'rrts', name: 'Delhi–Ghaziabad–Meerut Namo Bharat (RRTS)', states: ['Delhi', 'Uttar Pradesh'], km: 82.15, kind: 'rapid-rail', transitCity: 'delhi' },
   { id: 'mumbai', name: 'Mumbai', states: ['Maharashtra'], km: 120.7, kind: 'metro', transitCity: 'mumbai' },
   { id: 'bengaluru', name: 'Bengaluru', states: ['Karnataka'], km: 103.6, kind: 'metro', transitCity: 'bengaluru' },
