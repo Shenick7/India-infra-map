@@ -46,17 +46,24 @@ export function metroByState(rows: MetroLengthRow[] = METRO_LENGTH): { ranked: S
   return { ranked, shared, unsplit }
 }
 
+/** Fully open, and the latest documented opening comes from an official source. */
+export function officiallyOpen(project: Project): boolean {
+  if (project.status !== 'Operational') return false
+  const record = recordFor(project)
+  const last = [...record.milestones].filter((m) => m.kind === 'actual').sort((a, b) => a.date.localeCompare(b.date)).at(-1)
+  return !!last && !!sourceById(record, last.source)?.official
+}
+
+/** A documented delay where both the original and the latest target come from official sources. */
+export function officiallyDelayed(project: Project): boolean {
+  const record = recordFor(project)
+  if (!delayInfo(record)) return false
+  return !!sourceById(record, record.originalTarget?.source)?.official && !!sourceById(record, record.latestTarget?.source)?.official
+}
+
 /** Standard competition ranking: equal values share a rank (1, 2, 2, 4). */
 export function ranks(values: number[]): number[] {
   return values.map((v) => values.filter((x) => x > v).length + 1)
-}
-
-function delaySource(project: Project): string {
-  const record = recordFor(project)
-  const d = delayInfo(record)
-  if (!d) return ''
-  const s = sourceById(record, record.latestTarget?.source)
-  return s ? ` <small>(<a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.publisher)}</a>)</small>` : ''
 }
 
 function countTable(
@@ -64,7 +71,6 @@ function countTable(
   pick: (s: StateStats) => Project[],
   caption: string,
   label: string,
-  withSource = false,
 ): string {
   const rows = stats
     .map((s) => ({ s, list: pick(s) }))
@@ -78,7 +84,7 @@ function countTable(
       .map(
         (x, i) =>
           `<tr><td class="rank">${r[i]}</td><th scope="row"><a href="${statePath(x.s.state)}">${esc(x.s.state)}</a></th><td class="num">${x.list.length}</td><td>${x.list
-            .map((p) => `<a href="${directoryPath(p)}">${esc(p.shortName || p.name)}</a>${withSource ? delaySource(p) : ''}`)
+            .map((p) => `<a href="${directoryPath(p)}">${esc(p.shortName || p.name)}</a>`)
             .join(', ')}</td></tr>`,
       )
       .join('')}</tbody></table></div>`
@@ -93,14 +99,17 @@ export function leaderboardPage(projects: Project[]): string {
   const bar = (km: number) => `<span class="bar" aria-hidden="true"><i style="width:${Math.round((km / max) * 100)}%"></i></span>`
   const cite = `<a href="${esc(src.url)}" rel="noopener" target="_blank">${esc(src.publisher)}, ${esc(formatDate(src.published))}</a> <span class="tag">Official</span>`
   const stats = allStateStats(projects)
-  const finished = (s: StateStats) => s.projects.filter((p) => p.status === 'Operational')
-  const delayed = (s: StateStats) => s.projects.filter((p) => delayInfo(recordFor(p)) !== null)
+  const finished = (s: StateStats) => s.projects.filter(officiallyOpen)
+  const delayed = (s: StateStats) => s.projects.filter(officiallyDelayed)
+  const openNews = projects.filter((p) => p.status === 'Operational' && !officiallyOpen(p))
+  const anyDelayed = projects.some(officiallyDelayed)
+  const newsDelays = projects.filter((p) => delayInfo(recordFor(p)) && !officiallyDelayed(p)).length
 
   const body = `
     <section class="intro">
       <p class="stamp">Aaj aur kal · state leaderboard</p>
       <h1>State leaderboard</h1>
-      <p>Which states run the most metro today, and which have finished or delayed the most of the projects Bharat Build tracks. Every figure links to the source it comes from.</p>
+      <p>Which states run the most metro today, and which have finished the most of the projects Bharat Build tracks. Only official sources are used: government releases, ministries and implementing agencies.</p>
     </section>
 
     <section aria-labelledby="lb-metro">
@@ -141,14 +150,17 @@ export function leaderboardPage(projects: Project[]): string {
     <section aria-labelledby="lb-done">
       <h2 id="lb-done">2. Projects finished, among the ones tracked here</h2>
       <p class="warn">These counts cover only the ${projects.length} projects Bharat Build tracks, not every project in a state. A state with fewer here may simply have fewer tracked projects. A project that crosses states counts in each.</p>
-      ${countTable(stats, finished, 'States by tracked projects that are fully open (status Operational)', 'Finished')}
+      <p>A project counts only when it is fully open and its opening is documented by an official source (PIB, a ministry or the implementing agency). The opening source is on each project page.</p>
+      ${countTable(stats, finished, 'States by tracked projects that are fully open, with an official opening record', 'Finished')}
+      ${openNews.length ? `<p class="muted">Left out because their opening is documented only in news reports so far: ${openNews
+        .map((p) => `<a href="${directoryPath(p)}">${esc(p.shortName || p.name)}</a>`)
+        .join(', ')}.</p>` : ''}
     </section>
 
     <section aria-labelledby="lb-late">
       <h2 id="lb-late">3. Projects delayed, among the ones tracked here</h2>
-      <p>“Delayed” counts a project only when two dated targets are documented and the later one is later. The source of the latest target is shown beside each project; both targets are on its page. A project with no such evidence is not counted, so a low count does not mean on time.</p>
-      ${countTable(stats, delayed, 'States by tracked projects with a documented delay', 'Delayed', true)}
-      <p class="muted">A moved date does not by itself show that anyone did wrong. See <a href="/accountability">Delays &amp; costs</a> for the reasons that were documented.</p>
+      <p>“Delayed” would count a project only when both its original and its latest completion target come from official sources and the later one is later.</p>
+      ${anyDelayed ? countTable(stats, delayed, 'States by tracked projects with an officially documented delay', 'Delayed') : `<p class="warn">No ranking yet. None of the tracked projects has both targets from an official source, so no state can be ranked on delays without leaning on news reports. ${newsDelays} delay${newsDelays === 1 ? ' is' : 's are'} documented from news reports on <a href="/accountability">Delays &amp; costs</a>, clearly labelled there.</p>`}
     </section>
 
     <section class="today-link"><p class="stamp">Aaj aur kal, ek jagah</p><p>Every state has its own page: <a href="/states">all state dashboards</a>. What runs today is on <a href="/transit">Transit</a>; what is being built is on <a href="/projects">Projects</a>.</p></section>`
@@ -157,7 +169,7 @@ export function leaderboardPage(projects: Project[]): string {
     meta: {
       path: leaderboardPath,
       title: 'State leaderboard: metro length, projects finished and delayed | Bharat Build',
-      description: `Indian states ranked by operational metro length (Housing Ministry figures, ${formatDate(src.published)}), with tracked projects finished and delayed, each linked to its source.`,
+      description: `Indian states ranked by operational metro length (Housing Ministry figures, ${formatDate(src.published)}), with tracked projects finished, from official sources only.`,
       image: `${SITE_URL}/og/home.png`,
       imageAlt: 'Bharat Build state leaderboard',
     },

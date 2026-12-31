@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { METRO_LENGTH, METRO_LENGTH_SOURCE } from '../data/metroLength'
 import { PROJECTS } from '../data/projects'
-import { delayInfo, recordFor } from './insights'
-import { leaderboardPage, metroByState, ranks, sumKm } from './leaderboard'
+import { leaderboardPage, metroByState, officiallyDelayed, officiallyOpen, ranks, sumKm } from './leaderboard'
 
 function text(html: string): string {
   return html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
@@ -28,14 +27,15 @@ describe('state leaderboard', () => {
     expect(ranks([5, 3, 3, 1])).toEqual([1, 2, 2, 4])
   })
 
-  it('cites the official source and counts only sourced delays', () => {
+  it('uses official sources only', () => {
     const html = leaderboardPage(PROJECTS)
+    expect(METRO_LENGTH_SOURCE.url).toMatch(/^https:\/\/pib\.gov\.in\//)
     expect(html).toContain(METRO_LENGTH_SOURCE.url)
     expect(text(html)).toContain('A Shenick Jain Product')
-    const delayed = PROJECTS.filter((p) => delayInfo(recordFor(p)))
-    const section = html.split('id="lb-late"')[1]
-    for (const p of delayed) expect(section).toContain(`href="/projects/${p.id}"`)
-    const notDelayed = PROJECTS.filter((p) => !delayInfo(recordFor(p)))
-    for (const p of notDelayed) expect(section).not.toContain(`href="/projects/${p.id}"`)
+    const done = html.split('id="lb-done"')[1].split('id="lb-late"')[0]
+    const table = done.split('<tbody>')[1].split('</tbody>')[0]
+    for (const p of PROJECTS) expect(table.includes(`href="/projects/${p.id}"`)).toBe(officiallyOpen(p))
+    const late = html.split('id="lb-late"')[1]
+    for (const p of PROJECTS.filter((x) => !officiallyDelayed(x))) expect(late.split('</section>')[0]).not.toContain(`href="/projects/${p.id}"`)
   })
 })
