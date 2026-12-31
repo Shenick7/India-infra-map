@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bharat Build//Opening reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mumbai-line-4-20270131@bharatbuild-in.vercel.app
+DTSTAMP:20261231T094436Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Mumbai Metro Line 4: First stretch (Thane) (Jan–Feb 2027 target)
+DESCRIPTION:Jan–Feb 2027 target for Mumbai Metro Line 4 (Green Line) – 
+ First stretch (Thane). This is an announced target\, not a confirmed openi
+ ng date\; it can move. Check the latest status: https://bharatbuild.darsha
+ ncalendar.workers.dev/p/mumbai-line-4
+URL:https://bharatbuild.darshancalendar.workers.dev/p/mumbai-line-4
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mumbai Metro Line 4: First stretch (Thane) (Jan–Feb 2027 targ
+ et)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
