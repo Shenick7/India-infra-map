@@ -1,0 +1,30 @@
+name: Probe data hosts (temporary)
+on:
+  push:
+    branches: ['probe/data-hosts']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Probe
+        run: |
+          UA='BharatBuild-data-fetch/1.0 (+https://github.com/Shenick7/India-infra-map)'
+          for u in \
+            "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3" \
+            "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3" \
+            "https://pib.gov.in/allRel.aspx" \
+            "https://www.aai.aero/en/business-opportunities/aai-traffic-news" \
+            "https://www.data.gov.in/" \
+            "https://api.data.gov.in/" \
+            "https://overpass-api.de/api/status" \
+            "https://indianrailways.gov.in/" \
+            "https://ncrtc.in/" \
+            "https://sjtravel.in/" \
+            "https://darshanslot.pages.dev/" ; do
+            code=$(curl -s -A "$UA" -o /tmp/out -w "%{http_code} %{size_download} %{content_type}" -m 40 -L "$u" || echo fail)
+            echo "== $u -> $code"; head -c 600 /tmp/out | tr -d '\r' ; echo
+          done
+          curl -s -A "$UA" -m 60 --data-urlencode 'data=[out:json][timeout:50];node["railway"="station"]["station"="subway"](12.9,77.5,13.0,77.65);out 5;' https://overpass-api.de/api/interpreter | head -c 1500
