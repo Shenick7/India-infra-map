@@ -98,7 +98,7 @@ table.board th[scope=row]{color:#fff;width:4.5em}
 .results li{padding:6px 0;border-top:1px solid var(--line)}.results small{color:var(--muted)}
 .fare table{font-size:12px}.fare td,.fare th{padding:4px 6px;text-align:center;white-space:nowrap}
 .vert{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;max-height:140px}
-.metro-card h3{margin-bottom:4px}.metro-board td:nth-child(2){color:#fff;font-weight:600}.chip-link{text-decoration:none;border-color:#f0b429}.chip-link b{font-size:16px}.chip-link:hover{background:#f0b42922}
+.cards.one-col{grid-template-columns:1fr}.metro-card h3{margin-bottom:4px}.metro-board td:nth-child(2){color:#fff;font-weight:600}.chip-link{text-decoration:none;border-color:#f0b429}.chip-link b{font-size:16px}.chip-link:hover{background:#f0b42922}
 .future-wrap{margin-top:28px;border-top:2px dashed var(--line);padding-top:6px}
 .card.future{border-style:dashed}
 .motto{color:var(--text)}

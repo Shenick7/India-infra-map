@@ -566,10 +566,11 @@ function ext(url: string, label: string): string {
 /** One metro system as the house style: an LED board of its lines, Pehli / Aakhri pointer, and honest notes. */
 export function metroSystemCard(m: MetroSystem, hasFeed: boolean): string {
   const kind = m.kind === 'rapid-rail' ? MODE_LABEL['rapid-rail'] : MODE_LABEL.metro
+  const hasFacts = m.lines.some((l) => l.facts?.length)
   const rows = m.lines
     .map(
       (l) =>
-        `<tr><th scope="row">${esc(l.name)}</th><td>${esc(l.ends[0])} ⇄ ${esc(l.ends[1])}</td><td>${esc((l.facts ?? []).join(' · '))}</td><td>${ext(
+        `<tr><th scope="row">${esc(l.name)}</th><td>${esc(l.ends[0])} ⇄ ${esc(l.ends[1])}</td>${hasFacts ? `<td>${esc((l.facts ?? []).join(' · '))}</td>` : ''}<td>${ext(
           l.source,
           'Source',
         )}</td></tr>`,
@@ -578,7 +579,7 @@ export function metroSystemCard(m: MetroSystem, hasFeed: boolean): string {
   const board = m.lines.length
     ? `<div class="table-wrap"><table class="board metro-board"><caption>Lines running today, as ${esc(operatorName(m))} names them (checked ${esc(
         formatDate(METRO_CHECKED),
-      )})</caption><thead><tr><th scope="col">Line</th><th scope="col">End to end</th><th scope="col">Facts</th><th scope="col">Read on</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      )})</caption><thead><tr><th scope="col">Line</th><th scope="col">End to end</th>${hasFacts ? '<th scope="col">Facts</th>' : ''}<th scope="col">Read on</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : hasFeed
       ? ''
       : `<p class="muted">Line names are not listed here yet: ${esc(
@@ -615,7 +616,7 @@ function operatorName(m: MetroSystem): string {
 function metroSection(city: TransitCity): string {
   if (!city.metros.length) return ''
   const feedIds = new Set(city.live.map((f) => f.source.id))
-  return `<section><h2>Metro and rapid rail running today</h2><ul class="cards">${city.metros
+  return `<section><h2>Metro and rapid rail running today</h2><ul class="cards one-col">${city.metros
     .map((m) => metroSystemCard(m, !!m.feedId && feedIds.has(m.feedId)))
     .join('')}</ul></section>`
 }
