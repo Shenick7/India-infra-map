@@ -11,6 +11,7 @@
  */
 import { CITIES } from '../data/cities'
 import { METRO_BUILDING, METRO_BUILDING_ONLY_CITIES, METRO_BUILDING_SOURCE, type MetroBuildingRow } from '../data/metroBuilding'
+import { METRO_LENGTH, METRO_LENGTH_SOURCE } from '../data/metroLength'
 import { METRO_CHECKED, METRO_COUNT_SOURCE, type MetroSystem } from '../data/metroSystems'
 import { PROJECTS } from '../data/projects'
 import { CATEGORY_META, type Project } from '../data/types'
@@ -112,7 +113,7 @@ export function buildingKm(rows: MetroBuildingRow[]): number {
   return Math.round(rows.reduce((n, r) => n + r.km, 0) * 1000) / 1000
 }
 
-/** Soonest stated opening among projects still coming, by the tracker's opening year. */
+/** Soonest full-completion target among projects still coming, by the tracker's opening year. */
 export function nextOpening(coming: Project[]): Project | null {
   const dated = coming.filter((p) => p.openingYear !== null).sort((a, b) => (a.openingYear ?? 0) - (b.openingYear ?? 0) || a.name.localeCompare(b.name))
   return dated[0] ?? null
@@ -132,6 +133,20 @@ export function sourcedCost(coming: Project[]): CostSum {
 
 const nv = (text = 'Not published') => `<span class="nv">${esc(text)}</span>`
 
+/** NCR cities the Ministry counts inside its one Delhi and NCR figure. */
+const IN_NCR_FIGURE = new Set(['gurugram', 'noida', 'meerut'])
+
+export function runningKmCell(c: CompareCity): string {
+  const rows = METRO_LENGTH.filter((r) => r.transitCity === c.id)
+  if (rows.length) {
+    return rows
+      .map((r) => `<b class="big">${r.km.toLocaleString('en-IN', { maximumFractionDigits: 3 })} km</b> ${esc(r.kind === 'rapid-rail' ? r.name : r.states.length > 1 ? `${r.name}, one shared figure` : r.name)}`)
+      .join('')
+  }
+  if (IN_NCR_FIGURE.has(c.id)) return 'Counted in the Ministry’s one Delhi and NCR figure'
+  return c.metros.length ? nv('Not listed separately') : nv('None running')
+}
+
 interface Row {
   label: string
   hint?: string
@@ -139,6 +154,11 @@ interface Row {
 }
 
 const TODAY_ROWS: Row[] = [
+  {
+    label: 'Metro running today (km)',
+    hint: `Operational length as printed in ${METRO_LENGTH_SOURCE.title}, ${formatDate(METRO_LENGTH_SOURCE.published)}.`,
+    cell: (c) => runningKmCell(c),
+  },
   {
     label: 'Metro and rapid rail running',
     hint: `Systems read on each operator’s own website, checked ${formatDate(METRO_CHECKED)}.`,
@@ -172,7 +192,7 @@ const FUTURE_ROWS: Row[] = [
         ? `<b class="big">${round(buildingKm(c.building))} km</b> in ${c.building.length} project${c.building.length > 1 ? 's' : ''}<ul class="plain small">${c.building
             .map((r) => `<li>${esc(r.project)}: ${round(r.km)} km, ${esc(r.progress)}</li>`)
             .join('')}</ul>`
-        : nv('None in that list'),
+        : nv('Not in the Ministry’s list'),
   },
   {
     label: 'Tracked projects coming',
@@ -185,8 +205,8 @@ const FUTURE_ROWS: Row[] = [
     },
   },
   {
-    label: 'Next stated opening',
-    hint: 'The soonest target year among those projects. Targets are not guarantees.',
+    label: 'Soonest completion target',
+    hint: 'Among those projects, by the year the tracker gives for full completion. Targets are not guarantees.',
     cell: (c) => {
       const p = nextOpening(c.coming)
       return p ? `<a href="${directoryPath(p)}">${esc(p.shortName || p.name)}</a>: ${esc(p.expectedOpening)}` : nv('No dated target')
@@ -222,7 +242,7 @@ function table(title: string, stamp: string, rows: Row[], a: CompareCity, b: Com
 const VS_STYLE = `<style>
 .vs-pick{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:16px 0}
 .vs-pick label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px}
-.vs-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.vs-title .vs{font-size:14px;border:1px dashed var(--warn);color:var(--warn);border-radius:999px;padding:2px 10px}
+.vs-block{margin-top:28px}.vs-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.vs-title .vs{font-size:14px;border:1px dashed var(--warn);color:var(--warn);border-radius:999px;padding:2px 10px}
 .vs-table th[scope=row]{width:30%}.vs-table th[scope=row] small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:2px}
 .vs-table td{width:35%}.vs-table .big{font-size:20px;display:block}.vs-table .small{font-size:13px;margin:4px 0 0}
 .vs-cities{columns:3 200px;padding-left:18px}
@@ -246,7 +266,9 @@ function sourcesNote(): string {
     )}" rel="noopener" target="_blank">${esc(METRO_COUNT_SOURCE.label)}</a>).</li>
     <li>Metro being built: <a href="${esc(METRO_BUILDING_SOURCE.url)}" rel="noopener" target="_blank">${esc(METRO_BUILDING_SOURCE.label)}</a>. ${esc(METRO_BUILDING_SOURCE.note)}</li>
     <li>Projects coming, targets and costs: Bharat Build’s <a href="/projects">verified projects tracker</a>, where each figure links to its source.</li>
-    <li>Running metro length is not shown city by city: no single official list of operational kilometres per city was found.</li>
+    <li>Metro running (km): <a href="${esc(METRO_LENGTH_SOURCE.url)}" rel="noopener" target="_blank">${esc(METRO_LENGTH_SOURCE.publisher)}, ${esc(METRO_LENGTH_SOURCE.title)}</a>, ${esc(
+      formatDate(METRO_LENGTH_SOURCE.published),
+    )}. Delhi and its NCR cities share one figure there, so Gurugram, Noida and Meerut are not given their own.</li>
   </ul></section>`
 }
 
@@ -265,7 +287,7 @@ export function compareIndexPage(cities: CompareCity[]): string {
   const body = `${VS_STYLE}
     ${sideTabs('projects')}
     <section class="intro transit-hero"><p class="stamp">Shehar vs shehar</p><h1>Compare two cities, aaj aur kal</h1>
-      <p>Pick two cities and see side by side what already runs there today and what is being built: metro systems, lines, tracked projects, the next stated opening and the costs that have a source. No scores and no winner, just the facts with their sources.</p></section>
+      <p>Pick two cities and see side by side what already runs there today and what is being built: metro systems, lines, tracked projects, the soonest completion target and the costs that have a source. No scores and no winner, just the facts with their sources.</p></section>
     ${picker(cities)}
     <h2>Popular pairs</h2>
     <ul class="vs-cities">${popular.map(([a, b]) => `<li><a href="${pairPath(a, b)}">${esc(name(a))} vs ${esc(name(b))}</a></li>`).join('')}</ul>
@@ -276,7 +298,7 @@ export function compareIndexPage(cities: CompareCity[]): string {
     meta: {
       path: comparePath,
       title: 'Shehar vs shehar: compare two Indian cities’ metro and infrastructure | Bharat Build',
-      description: 'Compare two Indian cities side by side: metro running today, metro being built, tracked projects, next openings and sourced costs.',
+      description: 'Compare two Indian cities side by side: metro running today, metro being built, tracked projects, completion targets and sourced costs.',
       image: `${SITE_URL}/og/home.png`,
       imageAlt: 'Shehar vs shehar on Bharat Build',
     },
@@ -315,7 +337,7 @@ export function comparePairPage(a: CompareCity, b: CompareCity, cities: CompareC
     meta: {
       path: pairPath(a.id, b.id),
       title: `${title}: metro and infrastructure, aaj aur kal | Bharat Build`,
-      description: `${title} side by side: metro running today, metro being built, tracked projects, next openings and sourced costs, with sources.`,
+      description: `${title} side by side: metro running today, metro being built, tracked projects, completion targets and sourced costs, with sources.`,
       image: `${SITE_URL}/og/home.png`,
       imageAlt: `${title} on Bharat Build`,
     },

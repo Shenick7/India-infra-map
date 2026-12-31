@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { METRO_BUILDING } from '../data/metroBuilding'
-import { buildingKm, compareCities, comparePages, nextOpening, pairPath, sourcedCost } from './comparePages'
+import { buildingKm, compareCities, comparePages, nextOpening, pairPath, runningKmCell, sourcedCost } from './comparePages'
 
 describe('Shehar vs shehar', () => {
   const cities = compareCities([])
@@ -27,6 +27,12 @@ describe('Shehar vs shehar', () => {
     expect(buildingKm(METRO_BUILDING)).toBeCloseTo(886.014, 3)
     const pune = cities.find((c) => c.id === 'pune')!
     expect(buildingKm(pune.building)).toBeCloseTo(23.2 + 4.4 + 5.464 + 12.75 + 31.63, 3)
+  })
+
+  it('shows running km exactly as the Ministry printed it', () => {
+    const blr = cities.find((c) => c.id === 'bengaluru')!
+    expect(runningKmCell(blr)).toContain('103.6 km')
+    expect(runningKmCell(cities.find((c) => c.id === 'gurugram')!)).toContain('Delhi and NCR figure')
   })
 
   it('only adds sourced costs and says how many projects have one', () => {
