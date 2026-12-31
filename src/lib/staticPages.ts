@@ -81,6 +81,7 @@ const NAV: Array<[string, string]> = [
   ['/transit', 'Transit'],
   ['/kya-badla', 'Kya badla'],
   ['/states', 'States'],
+  ['/leaderboard', 'Leaderboard'],
   ['/timeline', 'Timeline'],
   ['/accountability', 'Delays & costs'],
   ['/data', 'Data & sources'],
@@ -427,7 +428,8 @@ export function statesIndexPage(projects: Project[]): string {
   const body = `
     <section class="intro"><h1>State infrastructure dashboards</h1>
       <p>Compare states on the same measures, all counted from the project list. A project that crosses several states is counted in each.</p>
-      <p class="warn">${esc(COVERAGE_NOTE)}</p></section>
+      <p class="warn">${esc(COVERAGE_NOTE)}</p>
+      <p>For states ranked by metro running today (official figures) and by projects finished or delayed, see the <a href="/leaderboard">state leaderboard</a>.</p></section>
     <div class="table-wrap"><table>
       <caption>Tracked projects by state (sorted by number tracked, then name)</caption>
       <thead><tr><th scope="col">State or UT</th><th scope="col">Tracked</th><th scope="col">Operational</th><th scope="col">Partly open</th><th scope="col">Under construction</th><th scope="col">Planned</th><th scope="col">Delayed (sourced)</th><th scope="col">High-confidence records</th></tr></thead>
