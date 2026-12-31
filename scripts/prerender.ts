@@ -14,6 +14,7 @@ import { slugify } from '../src/lib/insights'
 import { buildIcs, icsPath, milestoneFor } from '../src/lib/ics'
 import { applyHead, cityMeta, HOME_META, projectMeta, robotsTxt, sitemapXml } from '../src/lib/pages'
 import { STATIC_CSS, STATIC_JS } from '../src/lib/staticAssets'
+import { LEADERBOARD_CSS, leaderboardPage, leaderboardPath } from '../src/lib/leaderboard'
 import { KYA_BADLA_CSS, kyaBadlaPages, latestEdition, whatsappText, whatsappTextPath } from '../src/lib/kyaBadla'
 import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
@@ -92,7 +93,7 @@ for (const city of CITIES) {
 // Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
 mkdirSync(join(dist, 'projects'), { recursive: true })
 mkdirSync(join(dist, 'states'), { recursive: true })
-writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS)
+writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS)
 writeFileSync(join(dist, 'static.js'), STATIC_JS)
 writeFileSync(join(dist, 'projects.html'), directoryPage(PROJECTS))
 for (const project of PROJECTS) {
@@ -106,6 +107,7 @@ for (const state of states) {
 writeFileSync(join(dist, 'timeline.html'), timelinePage(PROJECTS))
 writeFileSync(join(dist, 'accountability.html'), accountabilityPage(PROJECTS))
 writeFileSync(join(dist, 'data.html'), dataPage(PROJECTS))
+writeFileSync(join(dist, `${leaderboardPath.slice(1)}.html`), leaderboardPage(PROJECTS))
 
 // Transit side: official timetables compiled into src/data/transit by scripts/transit/compile.ts.
 const transitDir = join(root, 'src', 'data', 'transit')
@@ -138,10 +140,10 @@ for (const page of kbPages) {
 }
 writeFileSync(join(dist, whatsappTextPath.slice(1)), whatsappText(latestEdition()))
 
-writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path)]))
+writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath]))
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, sitemap and robots.txt`,
 )
