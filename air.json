@@ -1,0 +1,3782 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.5.0",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-31T09:26:18Z",
+    "timestamp_areas_base": "2026-12-31T09:26:18Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 245642465,
+  "lat": 17.9140552,
+  "lon": 79.6036086,
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Mamnoor Airport",
+    "ele": "285",
+    "iata": "WGC",
+    "icao": "VOWA",
+    "name": "Warangal Airport",
+    "name:ja": "ワランガル",
+    "name:ta": "வாரங்கல் விமான நிலையம்",
+    "name:te": "వరంగల్ విమానాశ్రయం",
+    "ref": "WGC",
+    "wikidata": "Q7968794",
+    "wikipedia": "en:Warangal Airport"
+  }
+},
+{
+  "type": "node",
+  "id": 245652501,
+  "lat": 18.8812875,
+  "lon": 82.5527680,
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "595",
+    "iata": "PYB",
+    "icao": "VEJP",
+    "name": "Jeypore",
+    "name:ta": "ஜெய்பூர்",
+    "wikidata": "Q12693189",
+    "wikipedia": "en:Jeypore Airport"
+  }
+},
+{
+  "type": "node",
+  "id": 245759577,
+  "lat": 27.4854679,
+  "lon": 95.0170764,
+  "tags": {
+    "aerodrome:type": "military/public",
+    "aeroway": "aerodrome",
+    "closest_town": "Dibrugarh",
+    "ele": "110",
+    "iata": "DIB",
+    "icao": "VEMN",
+    "is_in:country": "India",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Dibrugarh Mohanbari Airport",
+    "name:en": "Dibrugarh Mohanbari Airport",
+    "name:ta": "திப்ருகர் விமான நிலையம்",
+    "name:zh": "迪布鲁加尔机场",
+    "name:zh-Hans": "迪布鲁加尔机场",
+    "name:zh-Hant": "迪布魯加爾機場",
+    "name_2": "Mohanbari Airport",
+    "source": "wikipedia",
+    "wikidata": "Q1657723",
+    "wikipedia": "en:Dibrugarh Airport"
+  }
+},
+{
+  "type": "node",
+  "id": 410592085,
+  "lat": 9.1562250,
+  "lon": 92.8215167,
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Car Nicobar",
+    "ele": "2",
+    "iata": "CBD",
+    "icao": "VOCX",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Car Nicobar Air Force Station",
+    "name:ta": "கார் நிக்கோபார் வான்படைத் தளம்",
+    "operator": "Indian Air Force",
+    "source": "ourairports.com;wikipedia",
+    "wikidata": "Q2172548",
+    "wikipedia": "en:Car Nicobar Air Force Base"
+  }
+},
+{
+  "type": "node",
+  "id": 678810688,
+  "lat": 15.1751365,
+  "lon": 76.6332705,
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Vidyanagar Airport",
+    "iata": "VDY",
+    "icao": "VOJV",
+    "name": "Jindal Vijaynagar Airport",
+    "name:kn": "ಜಿಂದಾಲ್ ವಿಜಯನಗರ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "name:ta": "ஜிந்தால் விஜயநகர விமான நிலையம்",
+    "ref": "VDY"
+  }
+},
+{
+  "type": "node",
+  "id": 1128590620,
+  "lat": 18.7011300,
+  "lon": 79.3931607,
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "RMD",
+    "icao": "VORG",
+    "name": "Basant Nagar Airstrip",
+    "name:en": "Ramagundam Airport",
+    "wikidata": "Q7288755"
+  }
+},
+{
+  "type": "way",
+  "id": 16280213,
+  "center": {
+    "lat": 30.8541233,
+    "lon": 75.9517801
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Ludhiana Airport",
+    "iata": "LUH",
+    "icao": "VILD",
+    "is_in:country": "India",
+    "name": "Sahnewal Airport - Ludhiana",
+    "wikidata": "Q7399709",
+    "wikipedia": "en:Ludhiana Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 22826670,
+  "center": {
+    "lat": 8.4819569,
+    "lon": 76.9196331
+  },
+  "tags": {
+    "aerodrome:type": "international",
+    "aeroway": "aerodrome",
+    "ele": "4",
+    "iata": "TRV",
+    "icao": "VOTV",
+    "int_name": "Trivandrum Airport",
+    "name": "Thiruvananthapuram International Airport",
+    "name:ar": "مطار ثيروفانانثابورام الدولي",
+    "name:en": "Thiruvananthapuram International Airport",
+    "name:he": "שדה תעופה בינלאומי תירואוונתאנטפורם",
+    "name:hi": "तिरुवनंतपुरम अंतर्राष्ट्रीय विमानक्षेत्र",
+    "name:kn": "ತಿರುವನಂತಪುರಂ ಅಂತರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "name:ml": "തിരുവനന്തപുരം അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:ru": "Международный аэропорт Тривандрам",
+    "name:ta": "திருவனந்தபுரம் பன்னாட்டு வானூர்தி நிலையம்",
+    "name:zh": "特里凡得琅国际机场",
+    "ref": "TRV",
+    "website": "https://www.adani.com/thiruvananthapuram-airport",
+    "wikidata": "Q1466205",
+    "wikipedia": "en:Trivandrum International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 22826676,
+  "center": {
+    "lat": 19.0901549,
+    "lon": 72.8629148
+  },
+  "tags": {
+    "addr:city": "Mumbai",
+    "aerodrome": "international",
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "alt_name": "Mumbai Airport;Mumbai International Airport",
+    "alt_name:mr": "मुंबई विमानतळ;मुंबई आंतरराष्ट्रीय विमानतळ",
+    "ele": "11",
+    "fixme": "airport boundaries are incorrect, and do no include space outside terminals, and many key airside areas",
+    "iata": "BOM",
+    "icao": "VABB",
+    "name": "Chhatrapati Shivaji Maharaj International Airport",
+    "name:ar": "مطار تشاتراباتي شيفاجي الدولي",
+    "name:etymology:wikidata": "Q239505",
+    "name:fa": "فرودگاه بین‌المللی چاتراپاتی شیواجی",
+    "name:hi": "छत्रपति शिवाजी महाराज अंतर्राष्ट्रीय विमानक्षेत्र",
+    "name:ja": "チャトラパティ・シヴァージー・マハラジ国際空港",
+    "name:kn": "ಛತ್ರಪತಿ ಶಿವಾಜಿ ಇಂಟರ್‌ನ್ಯಾಶನಲ್ ಏರ್‌ಪೋರ್ಟ್",
+    "name:ml": "ഛത്രപതി ശിവാജി മഹാരാജ് അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:mr": "छत्रपती शिवाजी महाराज आंतरराष्ट्रीय विमानतळ",
+    "name:ru": "Международный аэропорт имени Чатрапати Шиваджи",
+    "name:ta": "சத்திரபதி சிவாஜி பன்னாட்டு வானூர்தி நிலையம்",
+    "name:zh": "贾特拉帕蒂·希瓦吉国际机场",
+    "operator": "Mumbai International Airport Limited",
+    "operator:type": "government",
+    "rank_aci:2016": "29",
+    "source": "Gagravarr_Airports",
+    "website": "https://csmia.adaniairports.com/",
+    "wikidata": "Q504368",
+    "wikipedia": "en:Chhatrapati Shivaji Maharaj International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 23633604,
+  "center": {
+    "lat": 12.9933657,
+    "lon": 80.1672985
+  },
+  "tags": {
+    "addr:postcode": "600027",
+    "addr:street": "Grand Southern Trunk Road",
+    "aerodrome:type": "international",
+    "aeroway": "aerodrome",
+    "iata": "MAA",
+    "icao": "VOMM",
+    "name": "Chennai International Airport",
+    "name:de": "Chennai Flughafen",
+    "name:en": "Chennai International Airport",
+    "name:hi": "चन्नई अंतर्राष्ट्रीय हवाई अड्डा",
+    "name:kn": "ಚೆನ್ನೈ ಇಂಟರ್‌ನ್ಯಾಶನಲ್ ಏರ್‌ಪೋರ್ಟ್",
+    "name:ml": "ചെന്നൈ അന്തരാഷ്ട്ര വിമാനത്താവളം",
+    "name:ta": "சென்னை பன்னாட்டு வானூர்தி நிலையம்",
+    "name:zh": "金奈国际机场",
+    "website": "https://www.chennaiairport.com/",
+    "wheelchair": "limited",
+    "wikidata": "Q502670",
+    "wikipedia": "en:Chennai International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 26346595,
+  "center": {
+    "lat": 12.9548535,
+    "lon": 74.8838396
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "alt_name": "Kenjar Airport",
+    "ele": "103",
+    "iata": "IXE",
+    "icao": "VOML",
+    "int_name": "Mangalore Airport",
+    "name": "Mangalore International Airport",
+    "name:ar": "مطار منغلور الدولي",
+    "name:kn": "ಮಂಗಳೂರು ಅಂತಾರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "name:ml": "മംഗലാപുരം അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "old_name": "Bajpe Airport",
+    "operator": "Airports Authority Of India / Adani Groups",
+    "ref": "IXE",
+    "source": "local knowledge",
+    "start_date": "25 December 1951",
+    "wikidata": "Q290527",
+    "wikimedia_commons": "File:Mangalore_Airport_New_Terminal.jpg",
+    "wikipedia": "en:Mangalore International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 26648704,
+  "center": {
+    "lat": 25.4510739,
+    "lon": 82.8626882
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Varanasi Airport",
+    "ele": "81",
+    "iata": "VNS",
+    "icao": "VEBN",
+    "is_in:country": "India",
+    "name": "Lal Bahadur Shastri International Airport",
+    "name:en": "Lal Bahadur Shastri International Airport",
+    "name:etymology:wikidata": "Q244689",
+    "name:fa": "فرودگاه بنارس",
+    "name:hi": "लाल बहादुर शास्त्री अंतर्राष्ट्रीय हवाई अड्डा",
+    "operator": "Airports Authority of India",
+    "wikidata": "Q3276974",
+    "wikipedia": "en:Lal Bahadur Shastri Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 26775725,
+  "center": {
+    "lat": 11.6407486,
+    "lon": 92.7293121
+  },
+  "tags": {
+    "addr:street": "Lambaline",
+    "aeroway": "aerodrome",
+    "iata": "IXZ",
+    "icao": "VOPB",
+    "is_in:country": "India",
+    "name": "Veer Savarkar International Airport",
+    "name:bn": "বীর সাভারকর আন্তর্জাতিক বিমানবন্দর",
+    "name:ceb": "Veer Savarkar International Airport",
+    "name:da": "Vir Savarkar lufthavn",
+    "name:de": "Flughafen Port Blair",
+    "name:en": "Veer Savarkar International Airport",
+    "name:etymology:wikidata": "Q471040",
+    "name:fa": "فرودگاه بین‌المللی ویر سوارکار",
+    "name:fr": "Aéroport de Port Blair",
+    "name:hi": "वीर सावरकर अन्तर्राष्ट्रीय विमानक्षेत्र",
+    "name:id": "Bandar Udara Internasional Veer Savarkar",
+    "name:ja": "ヴィール・サーヴァルカル国際空港",
+    "name:mr": "वीर सावरकर आंतरराष्ट्रीय विमानतळ",
+    "name:ms": "Lapangan Terbang Port Blair",
+    "name:nl": "Vir Savarkar Airport",
+    "name:no": "Vir Savarkar lufthavn",
+    "name:or": "ବୀର ସାଭରକର ଅନ୍ତର୍ଜାତିକ ବିମାନ ବନ୍ଦର",
+    "name:pl": "Port lotniczy Port Blair",
+    "name:ru": "Международный аэропорт имени Саваркар Винаяк Дамодар",
+    "name:sv": "Veer Savarkar International Airport",
+    "name:ta": "வீர் சாவர்க்கர் பன்னாட்டு வானூர்தி நிலையம்",
+    "name:tg": "Фурудгоҳи Байн‌алмиллалии Веер Саваркар",
+    "name:ur": "ویر ساورکر بین الاقوامی ہوائی اڈا",
+    "name:vi": "Sân bay Vir Savarkar",
+    "name:zh": "韋埃爾·薩瓦卡國際機場",
+    "operator": "Airport Authority of India",
+    "wikidata": "Q937462"
+  }
+},
+{
+  "type": "way",
+  "id": 28719635,
+  "center": {
+    "lat": 26.8280936,
+    "lon": 75.8191080
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "JAI",
+    "icao": "VIJP",
+    "is_in:country": "India",
+    "name": "Jaipur International Airport",
+    "name:hi": "जयपुुर संगानेर अंतर्राष्ट्रीय हवाई अड्डा",
+    "name:kn": "ಜೈಪುರ್ ಇಂಟರ್‌ನ್ಯಾಶನಲ್ ಏರ್‌ಪೋರ್ಟ್",
+    "operator": "Airport Authority off India",
+    "wikidata": "Q572387",
+    "wikipedia": "en:Jaipur International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 28787396,
+  "center": {
+    "lat": 25.4368975,
+    "lon": 81.7391851
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "IXD",
+    "icao": "VEAB",
+    "military": "airfield",
+    "name": "Allahabad Bamrauli Airport",
+    "official_name": "Prayagraj Airport",
+    "wikidata": "Q1931319",
+    "wikipedia": "en:Allahabad Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 28851359,
+  "center": {
+    "lat": 22.3364674,
+    "lon": 73.2267206
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "closest_town": "Vadodara",
+    "ele": "39",
+    "iata": "BDQ",
+    "icao": "VABO",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Vadodara Green Airport Harni",
+    "name:en": "Vadodara Green Airport Harni",
+    "name:zh": "瓦达达拉格林机场",
+    "name_1": "Vadodara Airport",
+    "name_2": "Vadodara",
+    "operator": "Airports Authority of India",
+    "ref": "Gujrat goverment oct -16",
+    "source": "wikipedia",
+    "wikidata": "Q3274467",
+    "wikipedia": "en:Vadodara Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 28927870,
+  "center": {
+    "lat": 11.0328859,
+    "lon": 77.0458672
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "alt_name": "Coimbatore Airport",
+    "ele": "396",
+    "iata": "CJB",
+    "icao": "VOCB",
+    "int_name": "Coimbatore International Airport",
+    "name": "Coimbatore International Airport",
+    "name:hi": "कोयम्बटूर अंतर्राष्ट्रीय विमानक्षेत्र",
+    "name:ml": "കോയമ്പത്തൂർ അന്താരാഷ്ട്രവിമാനത്താവളം",
+    "name:ta": "கோயம்புத்தூர் பன்னாட்டு வானூர்தி நிலையம்",
+    "old_name": "Coimbatore Civil Aerodrome",
+    "operator": "Airports Authority of India",
+    "owner": "Airports Authority of India",
+    "phone": "+91422 259 2155",
+    "ref": "CJB, ICAO",
+    "source": "IATA",
+    "wheelchair": "yes",
+    "wikidata": "Q505572",
+    "wikipedia": "ta:கோயம்புத்தூர் பன்னாட்டு வானூர்தி நிலையம்",
+    "wikipedia:en": "Coimbatore Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 31959983,
+  "center": {
+    "lat": 11.7823050,
+    "lon": 78.0645289
+  },
+  "tags": {
+    "addr:housenumber": "Kamalapuram",
+    "aeroway": "aerodrome",
+    "iata": "SXV",
+    "icao": "VOSM",
+    "name": "Salem Airport",
+    "name:de": "Flughafen Salem",
+    "name:es": "Aeropuerto de Salem",
+    "name:fa": "فرودگاه سالم",
+    "name:ta": "சேலம் வானூர்தி நிலையம்",
+    "name:ur": "سلیم ایئرپورٹ",
+    "operator": "Airports Authority of India",
+    "source": "https://www.aai.aero/en/airports/salem",
+    "wheelchair": "yes",
+    "wikidata": "Q3334016",
+    "wikipedia": "en:Salem Airport (India);en:Salem Airport (India)#:~:text=Salem Airport (IATA: SXV,,Salem in Tamil Nadu, India."
+  }
+},
+{
+  "type": "way",
+  "id": 32431627,
+  "center": {
+    "lat": 17.4540907,
+    "lon": 78.4683198
+  },
+  "tags": {
+    "aerodrome:type": "military/public",
+    "aeroway": "aerodrome",
+    "alt_name": "Hyderabad Old Airport",
+    "ele": "531",
+    "iata": "BPM",
+    "icao": "VOHY",
+    "name": "Begumpet Airport",
+    "name:ar": "مطار بيجمبيت",
+    "name:fa": "فرودگاه بیگم پیت",
+    "name:hi": "बेगमपेट विमानक्षेत्र",
+    "name:ml": "ബേഗംപേട്ട് വിമാനത്താവളം",
+    "name:te": "బేగంపేట విమానాశ్రయం",
+    "note": "please see: http://wiki.openstreetmap.org/index.php/Mapping/Features/Airport",
+    "old_name": "Hyderabad Aero Club",
+    "operator": "Airports Authority of India",
+    "url:broken": "http://aai.aero/allAirports/hyderabad_generalinfo.jsp",
+    "wikidata": "Q1657769",
+    "wikipedia": "en:Begumpet Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 34863658,
+  "center": {
+    "lat": 26.4054265,
+    "lon": 80.4154662
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "124",
+    "iata": "KNU",
+    "icao": "VECX",
+    "is_in:country": "India",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Kanpur Chakeri Airport",
+    "wikidata": "Q6364347"
+  }
+},
+{
+  "type": "way",
+  "id": 35382008,
+  "center": {
+    "lat": 10.8232714,
+    "lon": 72.1754801
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "city_served": "Agatti",
+    "ele": "4",
+    "iata": "AGX",
+    "icao": "VOAT",
+    "name": "Agatti Airport",
+    "name:ar": "مطار أغاتي",
+    "name:ml": "അഗത്തി വിമാനത്താവളം",
+    "operator": "Airports Authority of India",
+    "source": "wikipedia",
+    "wikidata": "Q892248",
+    "wikipedia": "en:Agatti Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 37231777,
+  "center": {
+    "lat": 23.0758832,
+    "lon": 72.6312087
+  },
+  "tags": {
+    "addr:city": "Ahmedabad",
+    "addr:housename": "Hansol",
+    "addr:postcode": "380003",
+    "addr:street": "एरपोर्ट रोड",
+    "aeroway": "aerodrome",
+    "iata": "AMD",
+    "icao": "VAAH",
+    "int_name": "Sardar Vallabhbhai International Airport",
+    "name": "Sardar Vallabhbhai Patel International Airport",
+    "name:en": "Sardar Vallabhbhai Patel International Airport",
+    "name:etymology:wikidata": "Q9455",
+    "name:fa": "فرودگاه بین‌المللی سردار ولابهبهی پتل",
+    "name:gu": "સરદાર વલ્લભભાઈ પટેલ આંતરરાષ્ટ્રીય હવાઈ મથક",
+    "name:hi": "सरदार वल्लभभाई पटेल अंतर्राष्ट्रीय विमानक्षेत्र",
+    "name:ja": "サルダール・ヴァッラブバーイー・パテール国際空港",
+    "name:ml": "സർദാർ വല്ലഭായി പട്ടേൽ അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:ru": "Международный аэропорт имени Сардара Валлабхай Пателя",
+    "name:ta": "சர்தார் வல்லபாய் படேல் பன்னாட்டு வானூர்தி நிலையம்",
+    "name:zh": "萨达尔·瓦拉巴伊·帕特尔国际机场",
+    "operator": "Airport Authority of India",
+    "wikidata": "Q401700",
+    "wikipedia": "en:Ahmedabad Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 42219716,
+  "center": {
+    "lat": 25.1602993,
+    "lon": 75.8455091
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "KTU",
+    "icao": "VIKO",
+    "name": "Kota Airport",
+    "name:ar": "مطار كوتا",
+    "name:de": "Flughafen Kota",
+    "name:es": "Aeropuerto de Kota",
+    "name:fa": "فرودگاه کوتا",
+    "name:hi": "कोटा विमानक्षेत्र",
+    "name:pa": "ਕੋਟਾ",
+    "name:ta": "கோட்டா",
+    "name:tg": "Фурудгоҳи куто",
+    "name:ur": "کوٹہ ہوائی اڈا",
+    "wikidata": "Q6433783"
+  }
+},
+{
+  "type": "way",
+  "id": 44280184,
+  "center": {
+    "lat": 22.7202018,
+    "lon": 75.7967546
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "IDR",
+    "icao": "VAID",
+    "name": "Devi Ahilyabai Holkar Airport",
+    "name:etymology:wikidata": "Q2722727",
+    "name:hi": "देवी अहिल्या बाई होलकर विमानतल, इंदौर",
+    "name:ml": "ദേവി അഹില്യബായി ഹോൽക്കർ വിമാനത്താവളം",
+    "name:mr": "देवी अहिल्याबाई होळकर विमानतळ",
+    "name:ta": "தேவி அகில்யாபாய் ஓல்கர் வானூர்தி நிலையம்",
+    "name:zh": "印多尔机场",
+    "wikidata": "Q1658243",
+    "wikipedia": "en:Devi Ahilya Bai Holkar Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 49607535,
+  "center": {
+    "lat": 22.3092225,
+    "lon": 70.7795291
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "area": "yes",
+    "barrier": "wall",
+    "closest_town": "Rajkot",
+    "ele": "134",
+    "iata": "RAJ",
+    "icao": "VARK",
+    "is_in:country": "India",
+    "name": "Rajkot Airport",
+    "name:en": "Rajkot Airport",
+    "name:zh": "拉杰果德机场",
+    "name_1": "Rajkot",
+    "operator": "Airports Authority of India",
+    "ref": "RAJ",
+    "source": "wikipedia",
+    "type": "public",
+    "wikidata": "Q7286282",
+    "wikipedia": "en:Rajkot Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 60264697,
+  "center": {
+    "lat": 22.8136345,
+    "lon": 86.1692957
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Sonari Airport",
+    "ele": "146",
+    "iata": "IXW",
+    "icao": "VEJS",
+    "is_in:country": "India",
+    "name": "Jamshedpur Airport",
+    "wikidata": "Q7560814",
+    "wikipedia": "en:Sonari Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 62066008,
+  "center": {
+    "lat": 31.8760773,
+    "lon": 77.1538857
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "1089",
+    "iata": "KUU",
+    "icao": "VIBR",
+    "name": "Bhuntar Airport",
+    "name:hi": "भुंतर हवाई अड्डे",
+    "name_1": "Kullu Manali Airport",
+    "name_2": "Kullu Airport",
+    "operator": "Airports Authority of India",
+    "ref": "KUU",
+    "website": "http://www.aai.aero/allAirports/kullu_generalinfo.jsp",
+    "wikidata": "Q619720",
+    "wikipedia": "en:Bhuntar Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 64689452,
+  "center": {
+    "lat": 22.6563647,
+    "lon": 88.4448077
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "CCU",
+    "icao": "VECC",
+    "name": "Netaji Subhash Chandra Bose International Airport",
+    "name:ar": "مطار كلكتا الدولي",
+    "name:bn": "নেতাজি সুভাষচন্দ্র বসু আন্তর্জাতিক বিমানবন্দর",
+    "name:etymology:wikidata": "Q2153",
+    "name:fa": "فرودگاه بین‌المللی کلکته",
+    "name:hi": "नेताजी सुभाष चंद्र बोस अंतर्राष्ट्रीय विमानक्षेत्र",
+    "name:kn": "ನೇತಾಜಿ ಶುಬಾಷ್ಚಂದ್ರ ಬೋಸ್ ಇಂಟರ್‌ನ್ಯಾಶನಲ್ ಏರ್‌ಪೋರ್ಟ್",
+    "name:pl": "Port lotniczy Kolkata",
+    "operator": "Airport Authority of India",
+    "operator:type": "public",
+    "ref": "CCU",
+    "start_date": "1924",
+    "website": "https://www.kolkatainternationalairport.com/index.php/",
+    "wikidata": "Q388535",
+    "wikipedia": "en:Netaji Subhas Chandra Bose International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 79497228,
+  "center": {
+    "lat": 28.4207457,
+    "lon": 79.4500474
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "barrier": "wall",
+    "ele": "176",
+    "iata": "BEK",
+    "icao": "VIBY",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Bareilly Air Force Station",
+    "name:ur": "بریلی ہوائی اڈا",
+    "wikidata": "Q2788745"
+  }
+},
+{
+  "type": "way",
+  "id": 82611242,
+  "center": {
+    "lat": 13.6326216,
+    "lon": 79.5415119
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "ele": "107",
+    "iata": "TIR",
+    "icao": "VOTP",
+    "name": "Tirupati Airport",
+    "name:de": "Flughafen Tirupati",
+    "name:es": "Aeropuerto de Tirupati",
+    "name:fa": "فرودگاه تیروپاتی",
+    "name:te": "తిరుపతి విమానాశ్రయము",
+    "name:ur": "تروپتی ہوائی اڈا",
+    "operator": "Airports Authority of India",
+    "ref": "TIR",
+    "source": "wikipedia",
+    "wikidata": "Q1321723",
+    "wikipedia": "en:Tirupati Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 82611333,
+  "center": {
+    "lat": 10.7226513,
+    "lon": 79.1106836
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "TJV",
+    "icao": "VOTJ",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Thanjavur Air Force Station",
+    "name:ta": "தஞ்சாவூர் வான்படைத் தளம்",
+    "operator": "Indian Air Force",
+    "wikidata": "Q3017567",
+    "wikipedia": "en:Thanjavur Air Force Station"
+  }
+},
+{
+  "type": "way",
+  "id": 84141233,
+  "center": {
+    "lat": 8.7264255,
+    "lon": 78.0276271
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "39",
+    "iata": "TCR",
+    "icao": "VOTK",
+    "name": "Tuticorin Airport",
+    "name:de": "Tuticorin Flughafen",
+    "name:ml": "തൂത്തുക്കുടി വിമാനത്താവളം",
+    "name:ta": "தூத்துக்குடி வானூர்தி நிலையம்",
+    "wikidata": "Q3522770",
+    "wikipedia": "en:Tuticorin Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 85000933,
+  "center": {
+    "lat": 11.1363712,
+    "lon": 75.9553327
+  },
+  "tags": {
+    "addr:city": "Kozhikode",
+    "aerodrome:type": "international",
+    "aeroway": "aerodrome",
+    "alt_name": "Karipur International Airport",
+    "iata": "CCJ",
+    "icao": "VOCL",
+    "internet_access": "yes",
+    "internet_access:fee": "yes",
+    "name": "Calicut International Airport",
+    "name:ar": "مطار كاليكوت الدولي",
+    "name:bn": "কালিকট আন্তর্জাতিক বিমানবন্দর",
+    "name:en": "Calicut International Airport",
+    "name:es": "Aeropuerto Internacional de Kozhikode",
+    "name:he": "שדה התעופה הבינלאומי קוז'יקודה",
+    "name:hi": "कालीकट अन्तर्राष्ट्रीय विमानक्षेत्र",
+    "name:kn": "ಕೋಝಿಕ್ಕೋಡ್ ಅಂತರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "name:ml": "കോഴിക്കോട് അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:ru": "Международный аэропорт Кожикоде",
+    "name:ta": "கோழிக்கோடு சர்வதேச விமான நிலையம்",
+    "name:te": "కోజికోడ్ అంతర్జాతీయ విమానాశ్రయం",
+    "name:zh": "科泽科德国际机场",
+    "operator": "Airport Authority of India",
+    "wheelchair": "yes",
+    "wikidata": "Q573547",
+    "wikipedia": "en:Calicut International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 90617075,
+  "center": {
+    "lat": 20.2524341,
+    "lon": 85.8130024
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "alt_name:en": "Bhubaneswar Airport",
+    "ele": "42",
+    "iata": "BBI",
+    "icao": "VEBS",
+    "name": "Biju Patnaik International Airport",
+    "name:etymology:wikidata": "Q3526595",
+    "name:hi": "बीजू पटनायक हवाई अड्डा",
+    "name:ml": "ബിജൂ പട്ടനായക് അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:or": "ବିଜୁ ପଟନାୟକ ବିମାନ ବନ୍ଦର",
+    "ref": "BBI",
+    "website": "http://www.aai.aero/allAirports/bhubaneshwar_generalinfo.jsp",
+    "wikidata": "Q598850",
+    "wikipedia": "hi:बीजू पटनायक हवाई अड्डा"
+  }
+},
+{
+  "type": "way",
+  "id": 91549529,
+  "center": {
+    "lat": 15.3805865,
+    "lon": 73.8326572
+  },
+  "tags": {
+    "addr:city": "Dabolim",
+    "addr:street": "Airport Road",
+    "aeroway": "aerodrome",
+    "alt_name": "Dabolim Airport",
+    "alt_name:cs": "Letiště Dabolim",
+    "ele": "57",
+    "iata": "GOI",
+    "icao": "VOGO",
+    "int_name": "Goa International Airport",
+    "name": "Goa International Airport",
+    "name:cs": "Mezinárodní letiště Goa",
+    "name:pt": "Aeroporto de Dabolim",
+    "name:ru": "Международный Аэропорт Даболим-Гоа (GOI)",
+    "wikidata": "Q1431173",
+    "wikipedia": "en:Goa International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 91561459,
+  "center": {
+    "lat": 23.1125777,
+    "lon": 70.1007273
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "description": "Kandla Airport",
+    "ele": "29",
+    "iata": "IXY",
+    "icao": "VAKE",
+    "internet_access": "no",
+    "name": "Kandla Airport",
+    "name:en": "Kandla Airport",
+    "name_1": "Gandhidham Airport",
+    "name_2": "Kandla",
+    "operator": "Airports Authority of India",
+    "source": "wikipedia",
+    "wikidata": "Q1595074",
+    "wikipedia": "en:Kandla Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 91570432,
+  "center": {
+    "lat": 21.6503233,
+    "lon": 69.6566462
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "7",
+    "iata": "PBD",
+    "icao": "VAPR",
+    "is_in:country": "India",
+    "name": "Porbandar",
+    "name:ja": "ポールバンダル",
+    "wikidata": "Q1931349"
+  }
+},
+{
+  "type": "way",
+  "id": 91609645,
+  "center": {
+    "lat": 23.3150092,
+    "lon": 85.3211608
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "654",
+    "iata": "IXR",
+    "icao": "VERC",
+    "name": "Ranchi Birsa Munda Airport",
+    "name:etymology:wikidata": "Q2721975",
+    "name:sat": "ᱨᱟᱺᱪᱤ ᱵᱤᱨᱥᱟᱹ ᱢᱩᱱᱰᱟᱹ ᱮᱭᱟᱨᱯᱚᱴ",
+    "wikidata": "Q598231",
+    "wikipedia": "en:Birsa Munda Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 91677201,
+  "center": {
+    "lat": 21.1154103,
+    "lon": 72.7455255
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "STV",
+    "icao": "VASU",
+    "name": "Surat Airport",
+    "name:de": "Flughafen Surat",
+    "name:en": "Surat Airport",
+    "name:es": "Aeropuerto de Surat",
+    "name:fr": "Aéroport de Surate",
+    "name:ja": "スーラト空港",
+    "name:pa": "ਸੂਰਤ ਹਵਾਈ ਅੱਡਾ",
+    "name:ur": "سورت ہوائی اڈا",
+    "name:zh": "苏拉特机场",
+    "wikidata": "Q2775871"
+  }
+},
+{
+  "type": "way",
+  "id": 93048613,
+  "center": {
+    "lat": 32.6886321,
+    "lon": 74.8391423
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Satwari Airport",
+    "alt_name:en": "Jammu Civil Enclave",
+    "iata": "IXJ",
+    "icao": "VIJU",
+    "is_in:country": "India",
+    "name": "Jammu Airport",
+    "name:hi": "जम्मू विमानक्षेत्र",
+    "name:zh": "查谟国际机场",
+    "operator": "Airports Authority Of India",
+    "wikidata": "Q2247582",
+    "wikipedia": "en:Jammu Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 96566387,
+  "center": {
+    "lat": 24.7581677,
+    "lon": 93.8964682
+  },
+  "tags": {
+    "aerodrome:type": "public/military",
+    "aeroway": "aerodrome",
+    "alt_name": "Imphal Airport",
+    "barrier": "wall",
+    "ele": "774",
+    "iata": "IMF",
+    "icao": "VEIM",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Bir Tikendrajit International Airport",
+    "name:etymology:wikidata": "Q7801899",
+    "old_name": "Imphal Tulihal Airport",
+    "wikidata": "Q2247550",
+    "wikipedia": "en:Imphal Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 96583772,
+  "center": {
+    "lat": 27.9420551,
+    "lon": 96.1348375
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "183",
+    "iata": "TEI",
+    "icao": "VETJ",
+    "is_in:country": "India",
+    "military": "airfield",
+    "name": "Tezu",
+    "wikidata": "Q6588390"
+  }
+},
+{
+  "type": "way",
+  "id": 97227491,
+  "center": {
+    "lat": 9.8363070,
+    "lon": 78.0896730
+  },
+  "tags": {
+    "addr:street": "Airport Rd, Madurai, Tamil Nadu 625022",
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "closest_town": "Madurai",
+    "ele": "136",
+    "iata": "IXM",
+    "icao": "VOMD",
+    "name": "Madurai International Airport",
+    "name:ar": "مطار مدورئي الدولي",
+    "name:de": "Madurai Flughafen",
+    "name:hi": "मदुरई अंतरराष्ट्रीय हवाई अड्डा",
+    "name:ml": "മധുര അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:ta": "மதுரை பன்னாட்டு வானூர்தி நிலையம்",
+    "operator": "Airports Authority of India",
+    "phone": "0452 269 0717",
+    "ref": "IXM",
+    "source": "wikipedia",
+    "website": "https://www.aai.aero/en/airports/madurai",
+    "wikidata": "Q3465662",
+    "wikipedia": "en:Madurai Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 97945321,
+  "center": {
+    "lat": 27.4794035,
+    "lon": 95.0129716
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "DIB",
+    "icao": "VEMN",
+    "landuse": "military",
+    "military": "airfield"
+  }
+},
+{
+  "type": "way",
+  "id": 97955336,
+  "center": {
+    "lat": 25.5918977,
+    "lon": 85.0876134
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "PAT",
+    "icao": "VEPT",
+    "name": "Jayprakash Narayan International Airport",
+    "name:etymology:wikidata": "Q734509",
+    "name:hi": "जयप्रकाश नारायण विमानक्षेत्र",
+    "name:kn": "ಜಯಪ್ರಕಾಶ್ ನಾರಾಯಣ್ ಇಂಟರ್‌ನ್ಯಾಶನಲ್ ಏರ್‌ಪೋರ್ಟ್",
+    "operator": "Airports Authority of India",
+    "website": "http://www.patnaairport.com",
+    "wikidata": "Q2673010",
+    "wikipedia": "en:Jay Prakash Narayan Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 99203958,
+  "center": {
+    "lat": 26.7337947,
+    "lon": 83.4530305
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "79",
+    "iata": "GOP",
+    "icao": "VEGK",
+    "is_in:country": "India",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Gorakhpur Air Force Station",
+    "name:en": "Gorakhpur Airport",
+    "wikidata": "Q970413"
+  }
+},
+{
+  "type": "way",
+  "id": 99514515,
+  "center": {
+    "lat": 27.8615301,
+    "lon": 78.1451682
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "185",
+    "iata": "HRH",
+    "icao": "VIAH",
+    "int_name": "Aligarh Airport",
+    "wikidata": "Q4726560"
+  }
+},
+{
+  "type": "way",
+  "id": 99621790,
+  "center": {
+    "lat": 26.2979165,
+    "lon": 78.2272478
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Gwalior Maharajpur Airport",
+    "iata": "GWL",
+    "icao": "VIGR",
+    "is_in:country": "India",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Gwalior Airport",
+    "name:de": "Flughafen Gwalior",
+    "name:es": "Aeropuerto de Gwalior",
+    "name:fa": "فرودگاه گوالیور",
+    "name:ur": "گوالیار ہوائی اڈا",
+    "official_name": "Rajmata Vijaya Raje Scindia Air Terminal",
+    "official_name:etymology:wikidata": "Q1452301",
+    "wikidata": "Q2247561",
+    "wikipedia": "en:Gwalior Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 101261296,
+  "center": {
+    "lat": 20.8154025,
+    "lon": 77.7223398
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Amaravati Airport",
+    "barrier": "wall",
+    "ele": "343",
+    "iata": "AVR",
+    "icao": "VAAM",
+    "name": "Dr. Panjabrao Deshmukh Airport",
+    "name:etymology:wikidata": "Q7131233",
+    "wikidata": "Q4748633",
+    "wikipedia": "en:Amravati Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 101848522,
+  "center": {
+    "lat": 24.5625466,
+    "lon": 80.8529645
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "TNI",
+    "is_in:country": "India",
+    "name": "Satna Airport",
+    "name:hi": "सतना विमानक्षेत्र",
+    "name:ja": "サトナー",
+    "name:pa": "सतना ਹਵਾਈ ਅੱਡਾ"
+  }
+},
+{
+  "type": "way",
+  "id": 102188537,
+  "center": {
+    "lat": 33.3775250,
+    "lon": 74.3154174
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "RJI",
+    "is_in:country": "India",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Rajouri Airport",
+    "name:ar": "مطار راجوري",
+    "name:ur": "راجوری ہوائی اڈا",
+    "source": "ourairports.com",
+    "wikidata": "Q12694642"
+  }
+},
+{
+  "type": "way",
+  "id": 104640434,
+  "center": {
+    "lat": 20.4311283,
+    "lon": 72.8410071
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "closest_town": "Daman, India",
+    "ele": "10",
+    "iata": "NMB",
+    "icao": "VADN",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Daman Airport",
+    "name:en": "Daman Airport",
+    "operator": "Indian Coast Guard",
+    "source": "wikipedia",
+    "wikidata": "Q1709224",
+    "wikipedia": "en:Daman Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 104798732,
+  "center": {
+    "lat": 34.1352705,
+    "lon": 77.5462267
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Leh Airport",
+    "ele": "3256",
+    "iata": "IXL",
+    "icao": "VILH",
+    "is_in:country": "India",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Leh Kushok Bakula Rimpochee Airport",
+    "name:en": "Leh Kushok Bakula Rimpochee Airport",
+    "name:etymology:wikidata": "Q1861686",
+    "name:hi": "कुशोक बकुला रिंपोचे विमानपत्तन",
+    "name:ml": "ലേ കുശോക് ബകുല റിംപോചെ വിമാനത്താവളം",
+    "name:ru": "Аэропорт Лех Кушок Бакула Римпочи",
+    "name:zh": "列城巴库拉仁波切机场",
+    "operator": "Airports Authority of India",
+    "phone": "01982251783",
+    "wall": "concrete",
+    "wikidata": "Q1431870",
+    "wikipedia": "en:Kushok Bakula Rimpochee Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 110356237,
+  "center": {
+    "lat": 19.1818138,
+    "lon": 77.3261108
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Nanded Airport",
+    "ele": "374",
+    "iata": "NDC",
+    "icao": "VOND",
+    "name": "Shri Guru Gobind Singh Ji Airport",
+    "name:etymology:wikidata": "Q312967",
+    "wikidata": "Q282238",
+    "wikipedia": "en:Nanded Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 110558960,
+  "center": {
+    "lat": 26.1182658,
+    "lon": 85.3136332
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Muzzafarpur",
+    "ele": "53",
+    "iata": "MZU",
+    "icao": "VEMZ",
+    "is_in:country": "India",
+    "name": "Muzzafarpur Airport",
+    "name:en": "Muzzafarpur Airport",
+    "name_1": "Muzaffarpur",
+    "operator": "Airports Authority of India",
+    "source": "wikipedia",
+    "type": "public",
+    "wikidata": "Q1528543",
+    "wikipedia": "en:Muzaffarpur Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 111707899,
+  "center": {
+    "lat": 15.1622001,
+    "lon": 76.8819855
+  },
+  "tags": {
+    "aerodrome:type": "military/public",
+    "aeroway": "aerodrome",
+    "ele": "465",
+    "iata": "BEP",
+    "icao": "VOBI",
+    "name": "Bellary Airport",
+    "name:fa": "فرودگاه بلاری",
+    "name:kn": "ಬಳ್ಳಾರಿ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "name:ur": "بللاری ہوائی اڈہ",
+    "operator": "Jindal Vijayanagar Steel Ltd",
+    "wikidata": "Q1657751",
+    "wikipedia": "en:Bellary Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 112488654,
+  "center": {
+    "lat": 25.7648197,
+    "lon": 87.4095497
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Purnia",
+    "ele": "39",
+    "iata": "PXN",
+    "icao": "VEPU",
+    "is_in:country": "India",
+    "military": "airfield",
+    "name": "Purnea Airport",
+    "name:ar": "مطار بورنيا",
+    "name:fa": "فرودگاه پورنیا",
+    "name:ur": "پورنیہ ہوائی اڈے",
+    "operator": "Military of India",
+    "source": "wikipedia",
+    "type": "military",
+    "wikidata": "Q7261339",
+    "wikipedia": "en:Purnia Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 112503009,
+  "center": {
+    "lat": 24.7433215,
+    "lon": 84.9497184
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Bodhgaya International Airport",
+    "barrier": "wall",
+    "ele": "116",
+    "iata": "GAY",
+    "icao": "VEGY",
+    "name": "Gaya International Airport",
+    "name:hi": "गया अंतर्राष्ट्रीय हवाई-अड्डा",
+    "operator": "Airports Authority of India",
+    "wikidata": "Q531481",
+    "wikipedia": "en:Gaya Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 113661409,
+  "center": {
+    "lat": 17.0139480,
+    "lon": 73.3292244
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "93",
+    "iata": "RTC",
+    "icao": "VARG",
+    "name": "Ratnagiri Airport",
+    "name:en": "Ratnagiri Airport",
+    "name:hi": "रत्नागिरि विमानक्षेत्र",
+    "name:ja": "ラトナーギリー",
+    "name:mr": "रत्‍नागिरी विमानतळ",
+    "wikidata": "Q7295849",
+    "wikipedia": "en:Ratnagiri Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 115711014,
+  "center": {
+    "lat": 21.3140039,
+    "lon": 70.2691786
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "51",
+    "iata": "IXK",
+    "icao": "VAKS",
+    "is_in:country": "India",
+    "name": "Keshod",
+    "wikidata": "Q2722850"
+  }
+},
+{
+  "type": "way",
+  "id": 116650292,
+  "center": {
+    "lat": 26.6818125,
+    "lon": 88.3318927
+  },
+  "tags": {
+    "aerodrome": "international",
+    "aeroway": "aerodrome",
+    "alt_name": "Civil Aerodrome Bagdogra",
+    "barrier": "fence",
+    "ele": "126",
+    "fixme": "The whole airport is marked as military landuse when that is not true. Only the east of the airport is actually military use, and the airport boundaries are much larger to the west than the actual airport.",
+    "iata": "IXB",
+    "icao": "VEBD",
+    "landuse": "military",
+    "name": "Bagdogra Airport",
+    "name:en": "Bagdogra Airport",
+    "name:hi": "बागडोगरा विमानक्षेत्र",
+    "source": "wikipedia",
+    "wikidata": "Q2900847",
+    "wikipedia": "en:Bagdogra Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 116804127,
+  "center": {
+    "lat": 21.7532206,
+    "lon": 72.1859168
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "6",
+    "iata": "BHU",
+    "icao": "VABV",
+    "name": "Bhavnagar Airport",
+    "name:fa": "فرودگاه باونگر",
+    "name:ur": "بھاونگر ہوائی اڈا",
+    "operator": "Airports Authority of India",
+    "operator:ur": "ائیرپورٹس اتھارٹی آف انڈیا",
+    "source": "wikipedia",
+    "type": "public",
+    "wikidata": "Q511349"
+  }
+},
+{
+  "type": "way",
+  "id": 117563036,
+  "center": {
+    "lat": 17.2505204,
+    "lon": 78.4194223
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "HYD",
+    "icao": "VOHS",
+    "name": "RGIA Phase II"
+  }
+},
+{
+  "type": "way",
+  "id": 117695945,
+  "center": {
+    "lat": 23.8341080,
+    "lon": 86.4251221
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "barrier": "wall",
+    "ele": "258",
+    "iata": "DBD",
+    "icao": "VEDB",
+    "name": "Dhanbad Airport",
+    "name:ar": "مطار دنباد",
+    "name:en": "Dhanbad Airport",
+    "name:hi": "धनबाद हवाई अड्डा",
+    "name:nl": "Luchthaven Dhanbad",
+    "name:sat": "ᱫᱷᱟᱱᱵᱟᱫᱽ ᱮᱭᱟᱹᱨᱯᱚᱴ",
+    "name:ur": "دھنباد ہوائی اڈے",
+    "operator": "Jharkhand Government",
+    "wikidata": "Q17007535",
+    "wikipedia": "en:Dhanbad Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 119045621,
+  "center": {
+    "lat": 21.9890979,
+    "lon": 82.1131609
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Bilaspur Airport",
+    "iata": "PAB",
+    "icao": "VEBU",
+    "name": "Bilasa Devi Kevat Airport",
+    "wikidata": "Q598024",
+    "wikipedia": "en:Bilasa Devi Kevat Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 119160262,
+  "center": {
+    "lat": 24.5036002,
+    "lon": 81.2206910
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "305",
+    "iata": "REW",
+    "icao": "VA1G",
+    "is_in:city": "Rewa",
+    "is_in:country": "India",
+    "name": "Chorhata Airport",
+    "wikidata": "Q20448122"
+  }
+},
+{
+  "type": "way",
+  "id": 119388136,
+  "center": {
+    "lat": 19.0737882,
+    "lon": 82.0353941
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "closest_town": "Jagdalpur",
+    "ele": "555",
+    "iata": "JGB",
+    "icao": "VEJR",
+    "name": "Jagdalpur Airport",
+    "name:ar": "مطار جغدلبور",
+    "name:en": "Jagdalpur Airport",
+    "name:ur": "جگدلپور ہوائی اڈہ",
+    "name_1": "Jagdalpur",
+    "operator": "Airports Authority of India",
+    "source": "wikipedia",
+    "wikidata": "Q2900954",
+    "wikipedia": "en:Jagdalpur Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 119483501,
+  "center": {
+    "lat": 21.1853772,
+    "lon": 81.7481379
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Raipur",
+    "ele": "317",
+    "iata": "RPR",
+    "icao": "VERP",
+    "name": "Swami Vivekananda Airport",
+    "name:etymology:wikidata": "Q47478",
+    "name:hi": "स्वामी विवेकानंद हवाई अड्डा",
+    "name:kn": "ಸ್ವಾಮಿ ವಿವೇಕಾನಂದಾ ಇಂಟರ್‌ನ್ಯಾಶನಲ್ ಏರ್‌ಪೋರ್ಟ್",
+    "name_1": "Raipur Mana Airport",
+    "name_3": "Raipur Aerodrome",
+    "operator": "Airports Authority of India",
+    "ref": "RPR",
+    "source": "wikipedia",
+    "type": "public",
+    "wikidata": "Q1595087",
+    "wikipedia": "en:Swami Vivekananda International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 119997674,
+  "center": {
+    "lat": 31.0831081,
+    "lon": 77.0672785
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "1546",
+    "iata": "SLV",
+    "icao": "VISM",
+    "name": "Shimla Airport",
+    "name:mr": "शिमला विमानतळ",
+    "operator": "Airports Authority of India",
+    "ref": "SLV",
+    "wikidata": "Q7496892",
+    "wikipedia": "en:Dhanbad Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 120132718,
+  "center": {
+    "lat": 19.8643556,
+    "lon": 75.3938960
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Chikkalthana Airport",
+    "alt_name:en": "Chikkalthana Airport",
+    "alt_name:es": "Aeropuerto de Chikkalthana",
+    "alt_name:hi": "चिकलथाना विमानक्षेत्र",
+    "alt_name:mr": "चिकलथाना विमानतळ",
+    "alt_name:ur": "چکلتھانہ ہوائی اڈا",
+    "ele": "582",
+    "iata": "IXU",
+    "icao": "VAAU",
+    "name": "Chhatrapati Sambhajinagar Airport",
+    "name:en": "Chhatrapati Sambhajinagar Airport",
+    "name:es": "Aeropuerto de Chhatrapati Sambhajinagar",
+    "name:hi": "छत्रपती संभाजीनगर विमानक्षेत्र",
+    "name:mr": "छत्रपती संभाजीनगर विमानतळ",
+    "name:ur": "چھترپتی سمبھاجی نگر ہوائی اڈا",
+    "old_name": "Aurangabad Airport",
+    "old_name:en": "Aurangabad Airport",
+    "old_name:es": "Aeropuerto de Aurangabad",
+    "old_name:hi": "औरंगाबाद विमानक्षेत्र",
+    "old_name:mr": "औरंगाबाद विमानतळ",
+    "old_name:ur": "اورنگ آباد ہوائی اڈا",
+    "operator": "Airports Authority of India",
+    "operator:wikidata": "Q3630199",
+    "wikidata": "Q2903059"
+  }
+},
+{
+  "type": "way",
+  "id": 121089056,
+  "center": {
+    "lat": 23.1803807,
+    "lon": 80.0567746
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "JLR",
+    "icao": "VAJB",
+    "name": "Jabalpur Airport",
+    "name:ar": "مطار جبلبور",
+    "name:de": "Flughafen Dschabalpur",
+    "name:hi": "जबलपुर",
+    "name:ja": "ジャバルプル",
+    "name:pa": "ਜਬਲਪੁਰ",
+    "name:ur": "جبل پور ہوائی اڈا",
+    "wikidata": "Q1595048",
+    "wikipedia": "en:Jabalpur Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 128552031,
+  "center": {
+    "lat": 21.0894997,
+    "lon": 79.0438937
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Nagpur Airport",
+    "area": "yes",
+    "ele": "315",
+    "fence_type": "concrete",
+    "iata": "NAG",
+    "icao": "VANP",
+    "name": "Dr. Babasaheb Ambedkar International Airport",
+    "name:etymology:wikidata": "Q231690",
+    "name:hi": "डॉ॰ बाबासाहेब आंबेडकर अंतर्राष्ट्रीय विमानक्षेत्र",
+    "ref": "NAG",
+    "wikidata": "Q1657780",
+    "wikipedia": "en:Dr. Babasaheb Ambedkar International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 129119304,
+  "center": {
+    "lat": 26.3325204,
+    "lon": 89.4693618
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Koch Bihar Airfield",
+    "ele": "42",
+    "iata": "COH",
+    "icao": "VECO",
+    "name": "Cooch Behar Airport",
+    "wikidata": "Q1658236",
+    "wikipedia": "en:Cooch Behar Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 129560589,
+  "center": {
+    "lat": 28.8172315,
+    "lon": 78.9282241
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "194",
+    "iata": "MZS",
+    "icao": "VIMB",
+    "name": "Rampur Airfield",
+    "wikidata": "Q3612729",
+    "wikipedia": "en:Moradabad Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 129637500,
+  "center": {
+    "lat": 25.0103312,
+    "lon": 88.1266976
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "disused": "yes",
+    "iata": "LDA",
+    "icao": "VEMH",
+    "is_in:country": "India",
+    "name": "Malda Airport",
+    "name:ar": "مطار مالدا",
+    "name:fa": "فرودگاه مالدا",
+    "name:ur": "مالدا ہوائی اڈے",
+    "source": "ourairports.com",
+    "wikidata": "Q6742771",
+    "wikipedia": "en:Malda Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 129773755,
+  "center": {
+    "lat": 23.8880752,
+    "lon": 91.2387550
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Agartala Airport",
+    "iata": "IXA",
+    "icao": "VEAT",
+    "name": "Maharaja Bir Bikram Airport",
+    "name:ar": "مطار ماهاراجا بير بيكرام",
+    "name:etymology:wikidata": "Q4915530",
+    "name:fa": "فرودگاه مهاراجه بیر بیکرام",
+    "name:hi": "महाराजा बीर बिक्रम हवाई अड्डा",
+    "old_name": "Singerbhil Airport",
+    "operator": "NAAI",
+    "wikidata": "Q3498094",
+    "wikimedia_commons": "Category:Agartala Airport",
+    "wikipedia": "en:Maharaja Bir Bikram Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 130513487,
+  "center": {
+    "lat": 26.1113343,
+    "lon": 91.5853185
+  },
+  "tags": {
+    "aerodrome": "international",
+    "aeroway": "aerodrome",
+    "alt_name": "Guwahati International Airport",
+    "iata": "GAU",
+    "icao": "VEGT",
+    "is_in": "Guwahati, Assam, India",
+    "name": "Lokpriya Gopinath Bordoloi International Airport",
+    "name:ar": "مطار غواهاتي الدولي",
+    "name:en": "Lokpriya Gopinath Bordoloi International Airport",
+    "name:etymology:wikidata": "Q737324",
+    "name:fa": "فرودگاه بین‌المللی گوآهاتی",
+    "name:hi": "लोकप्रिय गोपीनाथ बारदोलोई अन्तरराष्ट्रीय हवाई अड्डा",
+    "wikidata": "Q2673008",
+    "wikipedia": "en:Lokpriya Gopinath Bordoloi International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 135670403,
+  "center": {
+    "lat": 17.1051407,
+    "lon": 81.8110245
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Rajahmundry",
+    "iata": "RJA",
+    "icao": "VORY",
+    "name": "Rajahmundry Airport",
+    "name:te": "రాజమండ్రి విమానాశ్రయం",
+    "wikidata": "Q1931291",
+    "wikipedia": "en:Rajahmundry Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 138303288,
+  "center": {
+    "lat": 24.0610921,
+    "lon": 91.6040456
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "29",
+    "iata": "IXN",
+    "icao": "VEKW",
+    "is_in:country": "India",
+    "name": "Khowai Airstrip",
+    "wikidata": "Q6402680"
+  }
+},
+{
+  "type": "way",
+  "id": 138303290,
+  "center": {
+    "lat": 24.1359452,
+    "lon": 91.8108936
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "40",
+    "iata": "IXQ",
+    "icao": "VEKM",
+    "is_in:country": "India",
+    "name": "Kamalpur Airfield",
+    "wikidata": "Q6355765"
+  }
+},
+{
+  "type": "way",
+  "id": 139744541,
+  "center": {
+    "lat": 22.4665132,
+    "lon": 70.0081474
+  },
+  "tags": {
+    "aerodrome:type": "military/public",
+    "aeroway": "aerodrome",
+    "ele": "21",
+    "iata": "JGA",
+    "icao": "VAJM",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Jamnagar Airport",
+    "name:fa": "فرودگاه جام‌نگر",
+    "name:gu": "જામનગર ઐરપોર્ટ",
+    "name:hi": "जामनगर ऐरपोर्ट",
+    "name:ur": "جامنگر ہوائی اڈا",
+    "wikidata": "Q1595059",
+    "wikipedia": "en:Jamnagar Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 140036316,
+  "center": {
+    "lat": 20.7145672,
+    "lon": 70.9220415
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "ele": "9",
+    "iata": "DIU",
+    "icao": "VADU",
+    "name": "Diu Airport",
+    "name:zh": "第乌机场",
+    "ref": "05/23",
+    "source": "Yahoo",
+    "wikidata": "Q1657788",
+    "wikipedia": "en:Diu Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 142216652,
+  "center": {
+    "lat": 30.1921426,
+    "lon": 78.1815117
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Dehradun",
+    "ele": "558",
+    "iata": "DED",
+    "icao": "VIDN",
+    "is_in:country": "India",
+    "name": "Dehradun Jolly Grant Airport",
+    "name:en": "Dehradun Airport",
+    "name:hi": "जॉलीग्राण्ट विमानक्षेत्र",
+    "name:ml": "ഡറാഡൂൺ വിമാനത്താവളം",
+    "operator": "Airports Authority of India",
+    "source": "wikipedia",
+    "type": "public",
+    "wikidata": "Q1936151",
+    "wikipedia": "en:Dehradun Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 146363835,
+  "center": {
+    "lat": 20.6975780,
+    "lon": 77.0565040
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "304",
+    "iata": "AKD",
+    "icao": "VAAK",
+    "name": "Akola Airport",
+    "wikidata": "Q4701514",
+    "wikipedia": "en:Akola Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 149124318,
+  "center": {
+    "lat": 24.9125163,
+    "lon": 92.9803835
+  },
+  "tags": {
+    "aerodrome:type": "military/public",
+    "aeroway": "aerodrome",
+    "alt_name": "Kumbhirgram Air Force Base",
+    "barrier": "wall",
+    "closest_town": "Silchar",
+    "ele": "107",
+    "iata": "IXS",
+    "icao": "VEKU",
+    "is_in:country": "India",
+    "military": "airfield",
+    "name": "Silchar Airport",
+    "name:ar": "مطار سلشر",
+    "name:en": "Silchar Airport",
+    "name_2": "Kumbhirgram",
+    "operator": "Airports Authority of India",
+    "source": "wikipedia",
+    "wikidata": "Q3629949",
+    "wikipedia": "en:Silchar Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 150662530,
+  "center": {
+    "lat": 22.2551256,
+    "lon": 84.8154572
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "200",
+    "iata": "RRK",
+    "icao": "VERK",
+    "name": "Rourkela Airport",
+    "name:ja": "ラーウルケーラー",
+    "wikidata": "Q7371313",
+    "wikipedia": "en:Rourkela Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 154381698,
+  "center": {
+    "lat": 24.4462278,
+    "lon": 86.7010327
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Baba Baidyanath Airport",
+    "ele": "254",
+    "iata": "DGH",
+    "icao": "VEDO",
+    "name": "Deoghar International Airport",
+    "old_name": "Atal Bihari Vajpayee International Airport",
+    "start_date": "2022-07-12",
+    "wikidata": "Q29641454",
+    "wikipedia": "en:Deoghar Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 156047357,
+  "center": {
+    "lat": 23.8409482,
+    "lon": 92.6212317
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "405",
+    "iata": "AJL",
+    "icao": "VELP",
+    "name": "Aizawl Lengpui Airport",
+    "name:lus": "Lengpui Ṭumhmun",
+    "operator": "AAI",
+    "ref": "AJL",
+    "wikidata": "Q3504954"
+  }
+},
+{
+  "type": "way",
+  "id": 157598152,
+  "center": {
+    "lat": 27.2962004,
+    "lon": 94.0978812
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "IXI",
+    "icao": "VELR",
+    "is_in:country": "India",
+    "name": "Lilabari Airport",
+    "wikidata": "Q3631773",
+    "wikipedia": "en:Lilabari Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 157708626,
+  "center": {
+    "lat": 28.0654923,
+    "lon": 95.3365116
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "IXT",
+    "icao": "VEPG",
+    "name": "Pasighat Airport",
+    "name:en": "Pasighat Airport",
+    "name:zh": "巴昔卡机场",
+    "name:zh-Hans": "巴昔卡机场",
+    "name:zh-Hant": "巴昔卡機場",
+    "wikidata": "Q7142134",
+    "wikipedia": "en:Pasighat Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 158600215,
+  "center": {
+    "lat": 32.1646062,
+    "lon": 76.2631458
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "770",
+    "iata": "DHM",
+    "icao": "VIGG",
+    "name": "Kangra Airport, Gaggal",
+    "operator": "Airports Authority of India",
+    "ref": "DHM",
+    "website": "http://www.airportsindia.org.in/allAirports/gaggal.jsp",
+    "wikipedia": "en:Kangra Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 166869574,
+  "center": {
+    "lat": 12.2303146,
+    "lon": 76.6516126
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "MYQ",
+    "icao": "VOMY",
+    "name": "Mysore Mandakalli Airport",
+    "name:kn": "ಮಂಡಕಳ್ಳಿ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "ref": "MYQ",
+    "wheelchair": "yes",
+    "wikidata": "Q1529219"
+  }
+},
+{
+  "type": "way",
+  "id": 173773996,
+  "center": {
+    "lat": 24.6546234,
+    "lon": 77.3469414
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "495",
+    "iata": "GUX",
+    "is_in:country": "India",
+    "name": "Guna",
+    "name:ja": "グナー",
+    "wikidata": "Q26794343"
+  }
+},
+{
+  "type": "way",
+  "id": 175447712,
+  "center": {
+    "lat": 21.9159190,
+    "lon": 84.0504969
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Jharsuguda Airport",
+    "ele": "229",
+    "iata": "JRG",
+    "icao": "VEJH",
+    "name": "Veer Surendra Sai Airport",
+    "name:etymology:wikidata": "Q7918122",
+    "name:hi": "झारसुगुडा विमानक्षेत्र",
+    "wikidata": "Q2902684",
+    "wikipedia": "en:Jharsuguda Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 180080749,
+  "center": {
+    "lat": 11.6133371,
+    "lon": 79.5279553
+  },
+  "tags": {
+    "aerodrome": "private",
+    "aeroway": "aerodrome",
+    "iata": "NVY",
+    "icao": "VONY",
+    "name": "Neyveli Airport",
+    "name:ta": "நெய்வேலி வானூர்தி நிலையம்",
+    "operator": "NLC India Limited",
+    "wikidata": "Q26794330",
+    "wikipedia": "en:Neyveli Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 183237298,
+  "center": {
+    "lat": 29.1793345,
+    "lon": 75.7554383
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "213",
+    "iata": "HSS",
+    "icao": "VIHR",
+    "is_in:country": "India",
+    "name": "Hisar Airport",
+    "name:ja": "ヒサール",
+    "wikidata": "Q5772347"
+  }
+},
+{
+  "type": "way",
+  "id": 193330838,
+  "center": {
+    "lat": 29.0330328,
+    "lon": 79.4719300
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "233",
+    "iata": "PGH",
+    "icao": "VIPT",
+    "is_in:country": "India",
+    "name": "Pantnagar Airport",
+    "ref": "PGH",
+    "wikidata": "Q7131860",
+    "wikipedia": "en:Pantnagar Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 194473869,
+  "center": {
+    "lat": 30.2683955,
+    "lon": 74.7583432
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "barrier": "wall",
+    "iata": "BUP",
+    "icao": "VIBT",
+    "is_in:country": "India",
+    "landuse": "military",
+    "military": "airfield",
+    "military_service": "air_force",
+    "name": "Bhisiana Air Force Station",
+    "ref": "BUP"
+  }
+},
+{
+  "type": "way",
+  "id": 195439819,
+  "center": {
+    "lat": 24.8130050,
+    "lon": 79.9141931
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "HJR",
+    "icao": "VEKO",
+    "name": "Khajuraho Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 195795400,
+  "center": {
+    "lat": 14.1497362,
+    "lon": 77.7916266
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Puttaparthi",
+    "ele": "475",
+    "iata": "PUT",
+    "icao": "VOPN",
+    "name": "Sri Sathya Sai Airport",
+    "name:etymology:wikidata": "Q483931",
+    "name:te": "శ్రీ సత్య సాయి విమానాశ్రయం",
+    "operator": "Airports Authority of India",
+    "source": "wikipedia",
+    "type": "public",
+    "wikidata": "Q1939560",
+    "wikipedia": "en:Sri Sathya Sai Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 198347397,
+  "center": {
+    "lat": 25.8841406,
+    "lon": 93.7712600
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "DMU",
+    "icao": "VEMR",
+    "is_in:country": "India",
+    "name": "Dimapur Airport",
+    "operator": "Airports Authority of India",
+    "operator:type": "government",
+    "wikipedia": "en:Dimapur Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 202368156,
+  "center": {
+    "lat": 18.4118526,
+    "lon": 76.4646213
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "barrier": "wall",
+    "ele": "634",
+    "iata": "LTU",
+    "icao": "VALT",
+    "name": "Latur Airport",
+    "note": "VALT or VOLT ?",
+    "wikidata": "Q3529389"
+  }
+},
+{
+  "type": "way",
+  "id": 209277955,
+  "center": {
+    "lat": 26.7608731,
+    "lon": 80.8929674
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Lucknow Amausi Airport",
+    "iata": "LKO",
+    "icao": "VILK",
+    "is_in": "Lucknow",
+    "is_in:country": "India",
+    "name": "Chaudhary Charan Singh International Airport",
+    "name:ar": "مطار تشودري تشاران سينغ الدولي",
+    "name:etymology:wikidata": "Q319824",
+    "name:fa": "فرودگاه اماوسی",
+    "name:hi": "चौधरी चरण सिंह अंतर्राष्ट्रीय हवाई अड्डा",
+    "name:kn": "ಚೌದರಿಚರಣ್ ಸಿಂಗ್ ಇಂಟರ್‌ನ್ಯಾಶನಲ್ ಏರ್‌ಪೋರ್ಟ್",
+    "name:ml": "ചൗധരി ചരൺ സിംഗ് അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "wikidata": "Q2672666",
+    "wikipedia": "en:Chaudhary Charan Singh International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 232152410,
+  "center": {
+    "lat": 26.1564605,
+    "lon": 83.1164472
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "AZH",
+    "icao": "VEAH",
+    "name": "Azamgarh Airport",
+    "wikidata": "Q2902587",
+    "wikipedia": "en:Azamgarh Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 233887272,
+  "center": {
+    "lat": 23.2756502,
+    "lon": 69.6634753
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "barrier": "wall",
+    "ele": "82",
+    "iata": "BHJ",
+    "icao": "VABJ",
+    "name": "Bhuj Rudra Mata Air Force Base",
+    "name:fa": "پایگاه هوایی رودرا ماتا بوج",
+    "name:ks": "بھوج رودر ماتا ایئر فورس بیس",
+    "name:tg": "Пойгоҳи ҳавоии Бҳуй Рудра Мата",
+    "name:ur": "بھوج رودر ماتا ایئر فورس بیس",
+    "wikidata": "Q619716",
+    "wikipedia": "en:Bhuj Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 239937935,
+  "center": {
+    "lat": 26.2513428,
+    "lon": 73.0516916
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "barrier": "fence",
+    "closest_town": "Jodhpur",
+    "ele": "219",
+    "iata": "JDH",
+    "icao": "VIJO",
+    "is_in:country": "India",
+    "military": "airfield",
+    "name": "Jodhpur Airbase",
+    "operator": "Indian Airforce",
+    "wikipedia:en": "Jodhpur Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 239937938,
+  "center": {
+    "lat": 26.2633908,
+    "lon": 73.0524774
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "barrier": "fence",
+    "closest_town": "Jodhpur",
+    "ele": "219",
+    "iata": "JDH",
+    "icao": "VIJO",
+    "is_in:country": "India",
+    "name": "Jodhpur Airport",
+    "name:hi": "जोधपुर हवाई अड्डा",
+    "operator": "Airports Authority of India",
+    "wikidata": "Q2902692",
+    "wikipedia": "en:Jodhpur Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 239970391,
+  "center": {
+    "lat": 28.0704008,
+    "lon": 73.2053269
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "barrier": "fence",
+    "ele": "229",
+    "iata": "BKB",
+    "icao": "VIBK",
+    "landuse": "military",
+    "military": "airfield",
+    "military_service": "air_force",
+    "name": "Bikaner Nal Air Force Station",
+    "wikidata": "Q6960765",
+    "wikipedia": "en:Bikaner Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 252746837,
+  "center": {
+    "lat": 13.1975733,
+    "lon": 77.7062643
+  },
+  "tags": {
+    "addr:city": "Bengaluru",
+    "addr:postcode": "560300",
+    "aerodrome": "international",
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "alt_name": "Bangalore Airport",
+    "barrier": "wall",
+    "ele": "915",
+    "iata": "BLR",
+    "icao": "VOBL",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "internet_access:ssid": "BLR Airport Free Wi-Fi",
+    "is_in": "Devanahalli",
+    "landuse": "commercial",
+    "name": "Kempegowda International Airport",
+    "name:ar": "مطار كيمبيغودا الدولي",
+    "name:etymology:wikidata": "Q6387049",
+    "name:hi": "केम्पेगोडा अंतर्राष्ट्रीय विमानक्षेत्र",
+    "name:kn": "ಕೆಂಪೇಗೌಡ ಅಂತಾರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣ ಬೆಂಗಳೂರು",
+    "name:ml": "കെംപെഗൗഡ അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:ru": "Международный аэропорт Бангалор",
+    "name:te": "కెంపేగౌడ అంతర్జాతీయ విమానాశ్రయం",
+    "old_name": "Bengaluru International Airport",
+    "operator": "BIAL",
+    "owner": "Airports Authority of India",
+    "ref": "BLR",
+    "short_name": "KIA",
+    "website": "https://www.bengaluruairport.com/",
+    "wikidata": "Q503364",
+    "wikipedia": "en:Kempegowda International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 254099650,
+  "center": {
+    "lat": 10.1544602,
+    "lon": 76.4026587
+  },
+  "tags": {
+    "addr:city": "Cochin",
+    "addr:country": "IN",
+    "addr:district": "Ernakulam",
+    "addr:street": "Nedumbassery",
+    "aerodrome:type": "international",
+    "aeroway": "aerodrome",
+    "alt_name": "Cochin Airport",
+    "contact:phone": "+914842610115",
+    "contact:website": "https://cial.aero",
+    "ele": "9",
+    "iata": "COK",
+    "icao": "VOCI",
+    "internet_access": "wlan",
+    "loc_name": "Nedumbassery Airport",
+    "name": "Cochin International Airport",
+    "name:ar": "مطار كوتشين الدولي",
+    "name:bn": "কোচিন আন্তর্জাতিক বিমানবন্দর",
+    "name:en": "Cochin International Airport",
+    "name:es": "Aeropuerto Internacional de Cochín",
+    "name:fa": "فرودگاه بین‌المللی کوچین",
+    "name:he": "שדה התעופה הבינלאומי קוצ'י",
+    "name:hi": "कोच्चि अंतर्राष्ट्रीय हवाई अड्डा",
+    "name:kn": "ಕೊಚ್ಚಿ ಅಂತರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "name:ml": "കൊച്ചി നെടുമ്പാശ്ശേരി അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:pa": "ਕੋਚਿਨ ਅੰਤਰਰਾਸ਼ਟਰੀ ਹਵਾਈ ਅੱਡਾ",
+    "name:ru": "Международный аэропорт Коччи",
+    "name:ta": "கொச்சி பன்னாட்டு வானூர்தி நிலையம்",
+    "name:zh": "科钦国际机场",
+    "operator": "Cochin International Airport Ltd. - CIAL",
+    "ref": "COK",
+    "reg_name": "Kochi Airport",
+    "short_name": "CIAL",
+    "wikidata": "Q592172",
+    "wikipedia": "en:Cochin International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 265984430,
+  "center": {
+    "lat": 28.7043360,
+    "lon": 77.3616691
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "barrier": "wall",
+    "iata": "HDO",
+    "icao": "VIDX",
+    "landuse": "military",
+    "military": "airfield",
+    "military_service": "air_force",
+    "name": "Hindon Airport",
+    "name:fa": "فرودگاه هندن",
+    "name:hi": "हिण्डन हवाई अड्डा",
+    "operator": "Indian Air Force",
+    "operator:wikidata": "Q330658",
+    "wikidata": "Q12693010",
+    "wikipedia": "en:Hindon Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 271150514,
+  "center": {
+    "lat": 25.7035863,
+    "lon": 91.9777512
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Umroi Airport",
+    "barrier": "wall",
+    "ele": "887",
+    "iata": "SHL",
+    "icao": "VEBI",
+    "name": "Shillong Airport",
+    "old_name": "Barapani Airport",
+    "operator": "Airports Authority of India",
+    "ref": "SHL",
+    "wikidata": "Q1931305",
+    "wikipedia": "en:Shillong Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 283153008,
+  "center": {
+    "lat": 17.9019516,
+    "lon": 77.4733413
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "IXX",
+    "icao": "VOBR",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Bidar Air Force Station",
+    "name:kn": "ಬೀದರ ವಾಯುಪಡೆ ಕೇಂದ್ರ"
+  }
+},
+{
+  "type": "way",
+  "id": 297249110,
+  "center": {
+    "lat": 31.7086680,
+    "lon": 74.7974456
+  },
+  "tags": {
+    "addr:city": "Raja Sansi, Amritsar",
+    "aerodrome": "international",
+    "aeroway": "aerodrome",
+    "alt_name": "Raja Sansi Airport",
+    "barrier": "wall",
+    "iata": "ATQ",
+    "icao": "VIAR",
+    "is_in:country": "India",
+    "name": "Sri Guru Ram Dass Jee International Airport",
+    "name:ar": "مطار سري جورو رام داس جي الدولي",
+    "name:etymology:wikidata": "Q335353",
+    "name:fa": "فرودگاه بین‌المللی سری گرو رام داس جی",
+    "name:hi": "श्री गुरु रामदास जी अन्तर्राष्ट्रीय विमानक्षेत्र",
+    "name:ml": "ഗുരു രാംദാസ് ജീ അന്താരാഷ്ട്രവിമാനത്താവളം",
+    "name:pa": "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਅੰਤਰਰਾਸ਼ਟਰੀ ਹਵਾਈ ਅੱਡਾ, ਰਾਜਾ ਸਾਂਸੀ",
+    "name:ru": "Международный аэропорт Амритсар (Раджа Санси)",
+    "operator": "Airports Authority of India",
+    "wikidata": "Q385356",
+    "wikipedia": "en:Sri Guru Ram Dass Jee International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 297287260,
+  "center": {
+    "lat": 32.2380145,
+    "lon": 75.6273904
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "IXP",
+    "icao": "VIPK",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Pathankot Air Force Station",
+    "wikidata": "Q12694367",
+    "wikipedia": "en:Pathankot Air Force Station"
+  }
+},
+{
+  "type": "way",
+  "id": 297375523,
+  "center": {
+    "lat": 31.4371929,
+    "lon": 75.7595101
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "AIP",
+    "icao": "VIAX",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Adampur Air Force Station",
+    "wikidata": "Q20449639",
+    "wikipedia": "en:Adampur Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 300401585,
+  "center": {
+    "lat": 26.7488740,
+    "lon": 82.1599119
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Faizabad Airport",
+    "iata": "AYJ",
+    "icao": "VEAY",
+    "name": "Maharishi Valmiki International Airport",
+    "name:hi": "राम लला फैज़ाबाद एयरपोर्ट",
+    "official_name": "Maharishi Valmiki International Airport, Ayodhya Dham",
+    "official_name:etymology:wikidata": "Q715607",
+    "wikidata": "Q5431355",
+    "wikipedia": "en:Ayodhya Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 315155223,
+  "center": {
+    "lat": 27.5884223,
+    "lon": 93.8285737
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "ZER",
+    "icao": "VEZO",
+    "is_in:country": "India",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Ziro Airfield",
+    "name:en": "Ziro Airfield",
+    "name:zh": "济罗机场",
+    "wikidata": "Q8069497",
+    "wikipedia": "en:Zero Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 340435198,
+  "center": {
+    "lat": 26.7762057,
+    "lon": 83.8904881
+  },
+  "tags": {
+    "addr:city": "Kasia",
+    "addr:district": "Kushinagar",
+    "addr:postcode": "274403",
+    "addr:street": "Airport Road",
+    "aeroway": "aerodrome",
+    "iata": "KBK",
+    "icao": "VEKI",
+    "is_in": "Kushinagar",
+    "name": "Kushinagar International Airport",
+    "website": "https://aaii.aero",
+    "wikidata": "Q6447956",
+    "wikipedia": "en:Kushinagar International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 353329026,
+  "center": {
+    "lat": 15.3604736,
+    "lon": 75.0779799
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "closest_town": "Hubli-Dharwad",
+    "ele": "662",
+    "iata": "HBX",
+    "icao": "VOHB",
+    "name": "Hubballi Airport",
+    "name:kn": "ಹುಬ್ಬಳ್ಳಿ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "name:ml": "ഹുബ്ലി വിമാനത്താവളം",
+    "operator": "Airports Authority of India",
+    "ref": "HBX",
+    "source": "wikipedia",
+    "wikidata": "Q3207464",
+    "wikipedia": "en:Hubli Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 372421803,
+  "center": {
+    "lat": 17.6276400,
+    "lon": 75.9342384
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "SSE",
+    "icao": "VASL",
+    "name": "Solapur Airport",
+    "ref": "SSE",
+    "wikipedia": "en:Solapur Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 374410997,
+  "center": {
+    "lat": 26.7293821,
+    "lon": 94.1742036
+  },
+  "tags": {
+    "aerodrome:type": "military/public",
+    "aeroway": "aerodrome",
+    "closest_town": "Jorhat",
+    "ele": "95",
+    "iata": "JRH",
+    "icao": "VEJT",
+    "is_in:country": "India",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Jorhat Rowriah Airport",
+    "source": "wikipedia",
+    "wikidata": "Q1620238",
+    "wikipedia": "en:Jorhat Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 386346899,
+  "center": {
+    "lat": 29.9940229,
+    "lon": 77.4264310
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "barrier": "wall",
+    "iata": "SWN",
+    "icao": "VISP",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Sarsawa Air Force Station",
+    "name:mr": "सरसावा वायुसेना तळ",
+    "name:zh": "萨尔萨万机场",
+    "wikidata": "Q7424592",
+    "wikipedia": "en:Sarsawa Air Force Station"
+  }
+},
+{
+  "type": "way",
+  "id": 391216764,
+  "center": {
+    "lat": 25.2624303,
+    "lon": 88.7961942
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "disused": "yes",
+    "iata": "RGH",
+    "icao": "VEBG",
+    "is_in:country": "India",
+    "name": "Balurghat",
+    "name:en": "Balurghat",
+    "name:ja": "バールルガート",
+    "operator": "Airports Authority of India",
+    "operator:type": "government",
+    "wheelchair": "limited",
+    "wikidata": "Q2902738",
+    "wikipedia": "en:Balurghat Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 440768843,
+  "center": {
+    "lat": 23.6246022,
+    "lon": 87.2421474
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "RDP",
+    "icao": "VEDG",
+    "name": "Kazi Nazrul Islam Airport",
+    "name:bn": "কাজী নজরুল ইসলাম বিমানবন্দর",
+    "name:en": "Kazi Nazrul Islam Airport",
+    "name:etymology:wikidata": "Q334818",
+    "website": "https://kniairport.com/",
+    "wikidata": "Q14941562",
+    "wikipedia": "en:Kazi Nazrul Islam Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 455547086,
+  "center": {
+    "lat": 18.9913905,
+    "lon": 73.0646339
+  },
+  "tags": {
+    "addr:city": "Navi Mumbai",
+    "addr:street": "Amra Marg",
+    "aeroway": "aerodrome",
+    "full_name": "Dinkar Balu Patil Navi Mumbai International Airport",
+    "iata": "NMI",
+    "icao": "VANM",
+    "name": "Navi Mumbai International Airport",
+    "name:ar": "مطار نافي مومباي الدولي",
+    "name:en": "Navi Mumbai International Airport",
+    "name:fa": "فرودگاه بین‌المللی ممبئی نو",
+    "name:hi": "नवी मुंबई अंतर्राष्ट्रीय हवाई अड्डा",
+    "name:mr": "नवी मुंबई अंतरराष्ट्रीय विमानतळ",
+    "name:ru": "Международный аэропорт Новый Мумбаи",
+    "official_name": "D. B. Patil International Airport",
+    "opening_date": "2025-10-08",
+    "wikidata": "Q3015728",
+    "wikipedia": "en:Navi Mumbai International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 477866775,
+  "center": {
+    "lat": 19.6905784,
+    "lon": 74.3741174
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "587",
+    "iata": "SAG",
+    "icao": "VASD",
+    "name": "Shirdi Airport",
+    "wikipedia": "en:Shirdi Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 481312177,
+  "center": {
+    "lat": 18.5802024,
+    "lon": 73.9194909
+  },
+  "tags": {
+    "addr:city": "Pune",
+    "addr:country": "IN",
+    "addr:postcode": "411014",
+    "addr:state": "Maharashtra",
+    "addr:street": "Airport Road",
+    "aeroway": "aerodrome",
+    "alt_name": "Lohegaon Air Force Station",
+    "ele": "592",
+    "iata": "PNQ",
+    "icao": "VAPO",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Pune International Airport",
+    "name:zh": "浦那国际机场",
+    "old_name": "RAF Poona",
+    "operator": "IAF",
+    "ref": "PNQ",
+    "start_date": "1939",
+    "wikidata": "Q1432525"
+  }
+},
+{
+  "type": "way",
+  "id": 492360046,
+  "center": {
+    "lat": 27.1567012,
+    "lon": 77.9508620
+  },
+  "tags": {
+    "aerodrome:type": "military/public",
+    "aeroway": "aerodrome",
+    "ele": "168",
+    "iata": "AGR",
+    "icao": "VIAG",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Agra Airport",
+    "name:de": "Flughafen Agra",
+    "name:es": "Aeropuerto de Agra",
+    "name:fa": "فرودگاه آگره",
+    "name:kn": "ಅಗ್ರ ಏರ್‌ಪೋರ್ಟ್",
+    "name:pt": "Aeroporto de Agra",
+    "name:ur": "آگرہ ہوائی اڈہ",
+    "operator": "Airports Authority of India",
+    "operator:ur": "Urdu ایئرپورٹاتھارٹی آف انڈیا",
+    "source": "wikipedia",
+    "wikidata": "Q1849321",
+    "wikipedia": "en:Agra Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 496910386,
+  "center": {
+    "lat": 24.3088328,
+    "lon": 92.0073545
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Kailashahar",
+    "ele": "24",
+    "iata": "IXH",
+    "icao": "VEKR",
+    "is_in:country": "India",
+    "name": "Kailashahar Airport",
+    "operator": "Airports Authority of India",
+    "type": "public",
+    "wikipedia:en": "Kailashahar_Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 505526633,
+  "center": {
+    "lat": 33.9933772,
+    "lon": 74.7769535
+  },
+  "tags": {
+    "addr:city": "Budgam, Srinagar",
+    "aeroway": "aerodrome",
+    "alt_name": "Srinagar Airport;Budgam Airport;Budgam Airbase",
+    "barrier": "wall",
+    "iata": "SXR",
+    "icao": "VISR",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Sheikh ul-Alam International Airport",
+    "name:etymology:wikidata": "Q7492955",
+    "wikidata": "Q2247528",
+    "wikipedia": "en:Sheikh ul-Alam International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 509797209,
+  "center": {
+    "lat": 20.9265475,
+    "lon": 74.7383487
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Gondur Airport",
+    "barrier": "wall",
+    "ele": "280",
+    "iata": "DHL",
+    "icao": "VA53",
+    "name": "Dhule Airport",
+    "operator": "MADC",
+    "wikidata": "Q5269853",
+    "wikipedia": "en:Dhule Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 540412999,
+  "center": {
+    "lat": 28.1761541,
+    "lon": 94.8046423
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "274",
+    "iata": "IXV",
+    "icao": "VEAN",
+    "landuse": "military",
+    "military": "airfield",
+    "military_service": "air_force",
+    "name": "Along Airport",
+    "name:en": "Along Airport",
+    "name:zh": "班喀木机场",
+    "name:zh-Hans": "班喀木机场",
+    "name:zh-Hant": "班喀木機場",
+    "operator": "Indian Air Force",
+    "operator:wikidata": "Q330658",
+    "wikipedia": "en:Along Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 555353901,
+  "center": {
+    "lat": 15.8597065,
+    "lon": 74.6154967
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "alt_name": "Sambra Airport",
+    "closest_town": "Belgaum",
+    "ele": "758",
+    "iata": "IXG",
+    "icao": "VOBM",
+    "name": "Belgaum Airport",
+    "name:ar": "مطار بيلغام",
+    "name:fa": "فرودگاه بلگایوم",
+    "name:kn": "ಬೆಳಗಾವಿ ವಿಮಾನನಿಲ್ದಾಣ",
+    "name:ur": "بیلگام ہوائی اڈ .ہ",
+    "operator": "Airports Authority of India",
+    "ref": "IXG",
+    "source": "wikipedia",
+    "wikidata": "Q1657741",
+    "wikipedia": "en:Belgaum Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 560895892,
+  "center": {
+    "lat": 26.5870592,
+    "lon": 74.8082298
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "435",
+    "iata": "KQH",
+    "icao": "VIKG",
+    "name": "Kishangarh Airport",
+    "wikidata": "Q17065739"
+  }
+},
+{
+  "type": "way",
+  "id": 574968261,
+  "center": {
+    "lat": 17.3064647,
+    "lon": 76.9649383
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "GBI",
+    "icao": "VOGB",
+    "name": "Kalaburagi Airport",
+    "name:ar": "مطار كلبركة",
+    "name:kn": "ಕಲಬುರಗಿ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "wheelchair": "yes",
+    "wikidata": "Q5617269"
+  }
+},
+{
+  "type": "way",
+  "id": 790037803,
+  "center": {
+    "lat": 18.8795334,
+    "lon": 82.5522786
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "PYB",
+    "icao": "VEJP",
+    "name": "Jeypore Airport",
+    "wikidata": "Q12693189",
+    "wikipedia": "en:Jeypore Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 805245624,
+  "center": {
+    "lat": 11.9172472,
+    "lon": 75.5444176
+  },
+  "tags": {
+    "addr:postcode": "670708",
+    "aerodrome:type": "international",
+    "aeroway": "aerodrome",
+    "iata": "CNN",
+    "icao": "VOKN",
+    "internet_access": "yes",
+    "internet_access:description": "Free for first 15 minutes usage. Then pay to continue.",
+    "internet_access:fee": "yes",
+    "internet_access:ssid": "Kannur Airport",
+    "name": "Kannur International Airport",
+    "name:ar": "مطار كانور الدولي",
+    "name:bn": "কণ্ণুর আন্তর্জাতিক বিমানবন্দর",
+    "name:en": "Kannur International Airport",
+    "name:es": "Aeropuerto Internacional de Kannur",
+    "name:fr": "Aéroport international de Cannanore",
+    "name:he": "שדה תעופה בינלאומי בכנור",
+    "name:hi": "कण्णूर अंतर्राष्ट्रीय हवाई अड्डा",
+    "name:ja": "カンヌール国際空港",
+    "name:kn": "ಕಣ್ಣೂರು ಅಂತರಾಷ್ಟ್ರೀಯ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "name:ml": "കണ്ണൂർ അന്തരാഷ്ട്ര വിമാനത്താവളം",
+    "name:pa": "ਕਨੂਰ ਅੰਤਰਰਾਸ਼ਟਰੀ ਹਵਾਈ ਅੱਡਾ",
+    "name:ru": "Каннур международный аэропорт",
+    "name:ta": "கண்ணூர் பன்னாட்டு வானூர்தி நிலையம்",
+    "name:te": "కన్నూర్ అంతర్జాతీయ విమానాశ్రయం",
+    "name:zh": "坎努尔国际机场",
+    "operator": "KIAL",
+    "website": "https://www.kannurairport.aero/",
+    "wikidata": "Q3595649",
+    "wikipedia": "en:Kannur International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 824636558,
+  "center": {
+    "lat": 14.5156135,
+    "lon": 78.7686363
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "ele": "142",
+    "iata": "CDP",
+    "icao": "VOCP",
+    "name": "Kadapa Airport",
+    "name:ar": "مطار كدبا",
+    "name:de": "Flughafen Kadapa",
+    "name:es": "Aeropuerto de Kadapa",
+    "name:fa": "فرودگاه کوداپاه",
+    "name:ur": "کڈپہ ہوائی اڈہ",
+    "operator": "Airports Authority of India",
+    "wikidata": "Q1657734",
+    "wikipedia": "en:Kadapa Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 889538526,
+  "center": {
+    "lat": 26.1412834,
+    "lon": 89.9073351
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "RUP",
+    "icao": "VERU",
+    "name": "Rupsi Airport",
+    "wikidata": "Q2875906"
+  }
+},
+{
+  "type": "way",
+  "id": 890926946,
+  "center": {
+    "lat": 16.0010272,
+    "lon": 73.5291032
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "SDW",
+    "icao": "VOSR",
+    "name": "Sindhudurg Airport",
+    "operator": "IRB Sindhudurg Airport Pvt. Ltd.",
+    "operator:type": "private",
+    "wikidata": "Q16900194",
+    "wikipedia": "en:Sindhudurg Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 948883745,
+  "center": {
+    "lat": 26.1949393,
+    "lon": 85.9176437
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "52",
+    "iata": "DBR",
+    "icao": "VEDH",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Darbhanga Airport",
+    "wikidata": "Q12692390"
+  }
+},
+{
+  "type": "way",
+  "id": 952223958,
+  "center": {
+    "lat": 15.7367216,
+    "lon": 73.8624937
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "GOX",
+    "icao": "VOGA",
+    "name": "Manohar International Airport",
+    "name:en": "Manohar International Airport",
+    "name:etymology:wikidata": "Q1391309",
+    "name:hi": "मनोहर अंतर्राष्ट्रीय हवाईअड्डा",
+    "name:ml": "മനോഹർ അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:ru": "Гоа - аэропорт имени Манохара Паррикара",
+    "wikidata": "Q27981434",
+    "wikipedia": "en:Manohar International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 958045672,
+  "center": {
+    "lat": 20.1141281,
+    "lon": 73.9222509
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "ISK",
+    "icao": "VAOZ",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Ojhar Air Force Station"
+  }
+},
+{
+  "type": "way",
+  "id": 967196882,
+  "center": {
+    "lat": 26.7134824,
+    "lon": 92.7842616
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "73",
+    "iata": "TEZ",
+    "icao": "VETZ",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Tezpur Air Force Station",
+    "wikidata": "Q1946625"
+  }
+},
+{
+  "type": "way",
+  "id": 974689352,
+  "center": {
+    "lat": 16.6657259,
+    "lon": 74.2914730
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Chhatrapati Rajaram Maharaj Airport",
+    "ele": "606",
+    "iata": "KLH",
+    "icao": "VAKP",
+    "name:en": "Kolhapur Airport",
+    "owner": "AAI",
+    "wikidata": "Q1595024"
+  }
+},
+{
+  "type": "way",
+  "id": 1011950712,
+  "center": {
+    "lat": 20.9634839,
+    "lon": 75.6276291
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "barrier": "wall",
+    "ele": "256",
+    "iata": "JLG",
+    "icao": "VAJL",
+    "name": "Jalgaon Airport",
+    "name:ja": "ジャルガーオン",
+    "wikidata": "Q2902579",
+    "wikipedia": "en:Jalgaon Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 1022171164,
+  "center": {
+    "lat": 26.9698153,
+    "lon": 93.6419255
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "100",
+    "iata": "HGI",
+    "icao": "VEHO",
+    "name": "Itanagar Holongi Airport",
+    "name:en": "Itanagar Holongi Airport",
+    "wikidata": "Q18126101"
+  }
+},
+{
+  "type": "way",
+  "id": 1022328797,
+  "center": {
+    "lat": 13.8578252,
+    "lon": 75.6194040
+  },
+  "tags": {
+    "addr:city": "Shivamogga",
+    "aerodrome": "domestic",
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "alt_name": "Shimoga Airport",
+    "barrier": "wall",
+    "ele": "615",
+    "iata": "RQY",
+    "icao": "VOSH",
+    "name": "Shivamogga Airport",
+    "name:kn": "ಶಿವಮೊಗ್ಗ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "official_name": "Rashtrakavi Kuvempu Airport Shivamogga",
+    "official_name:etymology:wikidata": "Q3351108",
+    "owner": "Government of Karnataka",
+    "start_date": "27-02-2023",
+    "wikidata": "Q7496956",
+    "wikipedia": "en:Shivamogga Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 1054319981,
+  "center": {
+    "lat": 25.6563177,
+    "lon": 78.5081997
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "DPP",
+    "icao": "VIDT",
+    "name": "Datia Airstrip",
+    "wikidata": "Q97933170"
+  }
+},
+{
+  "type": "way",
+  "id": 1089989191,
+  "center": {
+    "lat": 28.1709829,
+    "lon": 77.6082038
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Jewar Airport",
+    "iata": "DXN",
+    "icao": "VIND",
+    "name": "Noida International Airport",
+    "name:ar": "مطار نويدا الدولي",
+    "name:fa": "فرودگاه بین‌المللی نویدا",
+    "name:hi": "नोएडा अंतर्राष्ट्रीय हवाई अड्डा",
+    "name:ru": "Международный аэропорт Нойда",
+    "wikidata": "Q3812243"
+  }
+},
+{
+  "type": "way",
+  "id": 1157260545,
+  "center": {
+    "lat": 15.1719164,
+    "lon": 76.6367264
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "508",
+    "iata": "VDY",
+    "icao": "VOJV",
+    "name": "Vidyanagar Jindal Airport",
+    "name:kn": "ಜಿಂದಾಲ್ ವಿಜಯನಗರ ವಿಮಾನ ನಿಲ್ದಾಣ",
+    "ref": "VDY",
+    "wikidata": "Q3529756"
+  }
+},
+{
+  "type": "way",
+  "id": 1177236426,
+  "center": {
+    "lat": 11.9687713,
+    "lon": 79.8121971
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "check_date": "2023-07-30",
+    "ele": "41",
+    "iata": "PNY",
+    "icao": "VOPC",
+    "name": "Pondicherry Airport",
+    "name:en": "Puducherry Airport",
+    "name:fr": "Aéroport de Pondichéry",
+    "name:ru": "Аэропорт Пудуччери",
+    "name:ta": "புதுச்சேரி விமான நிலையம்",
+    "operator": "Airports Authority of India",
+    "start_date": "1989",
+    "website": "https://www.aai.aero/en/airports/puducherry",
+    "wikidata": "Q3334432",
+    "wikipedia": "en:Pondicherry Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 1183562361,
+  "center": {
+    "lat": 20.1130154,
+    "lon": 73.8964316
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "iata": "ISK",
+    "icao": "VAOZ",
+    "name": "Nashik International Airport",
+    "wikidata": "Q7116463",
+    "wikipedia": "en:Nashik Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 1302318071,
+  "center": {
+    "lat": 22.3817054,
+    "lon": 71.0399580
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Hirasar Airport",
+    "ele": "199",
+    "iata": "HSR",
+    "icao": "VAHS",
+    "name": "Rajkot International Airport",
+    "website": "https://www.aai.aero/en/airports/rajkot",
+    "wikidata": "Q42377088",
+    "wikipedia": "en:Rajkot International Airport",
+    "year_of_construction": "2023"
+  }
+},
+{
+  "type": "way",
+  "id": 1333442739,
+  "center": {
+    "lat": 27.2327182,
+    "lon": 88.5884979
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Gangtok",
+    "ele": "1399",
+    "iata": "PYG",
+    "icao": "VEPY",
+    "name": "Pakyong Airport",
+    "name:hi": "पाक्योंग हवाई अड्डा",
+    "name:ml": "പക്യോങ്ങ് വിമാനത്താവളം",
+    "name:ne": "पाक्योङ विमानस्थल",
+    "operator": "Airports Authority of India",
+    "wikidata": "Q7126092",
+    "wikipedia": "en:Pakyong Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 1433987827,
+  "center": {
+    "lat": 17.9763046,
+    "lon": 83.5065517
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Visakhapatnam Airport",
+    "barrier": "wall",
+    "check_date": "2025-09-29",
+    "email": "feedback.gvial@gmrgroup.in",
+    "iata": "VTZ",
+    "icao": "VOVI",
+    "internet_access": "wlan",
+    "loc_name": "Bhogapuram Airport",
+    "name": "Alluri Sitarama Raju International Airport",
+    "name:etymology:wikidata": "Q3633008",
+    "name:te": "అల్లూరి సీతారామరాజు అంతర్జాతీయ విమానాశ్రయం",
+    "official_name": "Alluri Sitarama Raju International Airport",
+    "opening_date": "2026-08-01",
+    "operator": "GMR Visakhapatnam International Airport Limited",
+    "short_name": "ASR Airport",
+    "start_date": "2026-08-17",
+    "website": "https://www.asrivizagairport.com/",
+    "wikidata": "Q21974262",
+    "wikimedia_commons": "Category:Alluri Sitarama Raju International Airport",
+    "wikipedia": "en:Alluri Sitarama Raju International Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 1532360669,
+  "center": {
+    "lat": 29.9892123,
+    "lon": 77.4065430
+  },
+  "tags": {
+    "addr:district": "Saharanpur",
+    "aeroway": "aerodrome",
+    "alt_name": "Saharanpur Airport",
+    "iata": "SWN",
+    "icao": "VISP",
+    "name": "Sarsawa Airport",
+    "operator": "Airport Authority of India",
+    "wikidata": "Q108030341",
+    "wikipedia": "en:Sarsawa Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 10734455,
+  "center": {
+    "lat": 17.2313189,
+    "lon": 78.4321616
+  },
+  "tags": {
+    "aerodrome:type": "international;public",
+    "aeroway": "aerodrome",
+    "alt_name": "Hyderabad International Airport",
+    "alt_name:en": "Shamshabad Airport",
+    "ele": "617",
+    "iata": "HYD",
+    "icao": "VOHS",
+    "image": "https://en.wikipedia.org/wiki/Rajiv_Gandhi_International_Airport",
+    "int_name": "Rajiv Gandhi International Airport",
+    "name": "Rajiv Gandhi International Airport",
+    "name:ar": "مطار راجيف غاندي الدولي",
+    "name:etymology:wikidata": "Q4593",
+    "name:fa": "فرودگاه بین‌المللی راجیو گاندی",
+    "name:hi": "राजीव गांधी अंतर्राष्ट्रीय हवाई अड्डा",
+    "name:kn": "ರಾಜೀವ್ ಗಾಂಧಿ ಇಂಟರ್‌ನ್ಯಾಶನಲ್ ಏರ್‌ಪೋರ್ಟ್",
+    "name:ml": "രാജീവ് ഗാന്ധി അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:ta": "இராசிவ் காந்தி பன்னாட்டு வானூர்தி நிலையம்",
+    "name:te": "రాజీవ్ గాంధి అంతర్జాతీయ విమానాశ్రయం",
+    "operator": "GMR Hyderabad International Airport Ltd. (GHIAL)",
+    "operator:type": "private",
+    "owner": "Airport Authority of India",
+    "ref": "HYD",
+    "short_name": "RGIA",
+    "type": "multipolygon",
+    "website": "http://www.hyderabad.aero",
+    "wikidata": "Q278667",
+    "wikipedia": "en:Rajiv Gandhi International Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 12223608,
+  "center": {
+    "lat": 30.6742097,
+    "lon": 76.7895017
+  },
+  "tags": {
+    "aerodrome:type": "international",
+    "aeroway": "aerodrome",
+    "iata": "IXC",
+    "icao": "VICG",
+    "is_in:country": "India",
+    "name": "Chandigarh International Airport",
+    "name:hi": "चण्डीगढ अंतर्राष्ट्रीय हवाई अड्डा",
+    "name:ml": "l ചണ്ഡിഗഢ് അന്താരാഷ്ട്രവിമാനത്താവളം",
+    "operator": "Airports Authority of India",
+    "type": "multipolygon",
+    "wikidata": "Q1835533",
+    "wikipedia": "en:Chandigarh Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 12990105,
+  "center": {
+    "lat": 26.8703030,
+    "lon": 70.8565022
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "barrier": "fence",
+    "closest_town": "Jaisalmer",
+    "ele": "251",
+    "iata": "JSA",
+    "icao": "VIJR",
+    "is_in:country": "India",
+    "is_in:iso_3166_2": "IN-RJ",
+    "name": "Jaisalmer Civil Airport",
+    "operator": "Airports Authority of India",
+    "type": "multipolygon",
+    "wikidata": "Q2900727",
+    "wikipedia": "en:Jaisalmer Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 12990107,
+  "center": {
+    "lat": 26.8900327,
+    "lon": 70.8685493
+  },
+  "tags": {
+    "aerodrome:type": "military",
+    "aeroway": "aerodrome",
+    "barrier": "fence",
+    "closest_town": "Jaisalmer",
+    "ele": "251",
+    "iata": "JSA",
+    "icao": "VIJR",
+    "is_in:country": "India",
+    "is_in:iso_3166_2": "IN-RJ",
+    "landuse": "military",
+    "military": "airfield",
+    "military_service": "air_force",
+    "name": "Jaisalmer Air Force Station",
+    "operator": "Indian Air Force",
+    "operator:wikidata": "Q330658",
+    "source": "wikipedia",
+    "type": "multipolygon",
+    "wikidata": "Q2900727",
+    "wikipedia": "en:Jaisalmer Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 13738248,
+  "center": {
+    "lat": 24.6174999,
+    "lon": 73.8999867
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "closest_town": "Udaipur",
+    "ele": "513",
+    "iata": "UDR",
+    "icao": "VAUD",
+    "is_in:country": "India",
+    "name": "Maharana Pratap Airport",
+    "name:etymology:wikidata": "Q2722956",
+    "name_1": "Dabok",
+    "operator": "Government",
+    "type": "multipolygon",
+    "wikidata": "Q847412",
+    "wikipedia": "en:Maharana Pratap Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 17250056,
+  "center": {
+    "lat": 15.7155030,
+    "lon": 78.1685288
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "alt_name": "Orvakal Airport",
+    "iata": "KJB",
+    "icao": "VOKU",
+    "name": "Uyyalawada Narasimha Reddy Airport",
+    "official_name": "Uyyalawada Narasimha Reddy Airport",
+    "official_name:etymology:wikidata": "Q12991884",
+    "type": "multipolygon",
+    "wikidata": "Q29017871",
+    "wikipedia": "en:Kurnool Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 18628624,
+  "center": {
+    "lat": 10.7634454,
+    "lon": 78.7209095
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "ele": "88.39",
+    "iata": "TRZ",
+    "icao": "VOTR",
+    "internet_access": "wlan",
+    "name": "Tiruchirapalli International Airport",
+    "name:ar": "مطار تروشرابلي الدولي",
+    "name:ml": "തിരുച്ചിറപ്പള്ളി അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:ta": "திருச்சிராப்பள்ளி பன்னாட்டு வானூர்தி நிலையம்",
+    "name:zh": "蒂鲁吉拉伯利国际机场",
+    "operator": "AAI",
+    "type": "multipolygon",
+    "wikidata": "Q56935",
+    "wikipedia": "en:Tiruchirappalli International Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 19448273,
+  "center": {
+    "lat": 23.2901955,
+    "lon": 77.3287476
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Bhopal",
+    "ele": "524",
+    "iata": "BHO",
+    "icao": "VABP",
+    "name": "Raja Bhoj Airport",
+    "name:hi": "भोपाल राजा भोज विमानक्षेत्र",
+    "name:kn": "ಬುಪಾಲ್ ಏರ್‌ಪೋರ್ಟ್",
+    "old_name": "Bhopal Airport",
+    "operator": "Airports Authority of India",
+    "type": "multipolygon",
+    "wikidata": "Q7285421",
+    "wikipedia": "en:Raja Bhoj Airport"
+  }
+},
+{
+  "type": "relation",
+  "id": 19597141,
+  "center": {
+    "lat": 28.5554066,
+    "lon": 77.0971222
+  },
+  "tags": {
+    "aerodrome:type": "international",
+    "aeroway": "aerodrome",
+    "ele": "237",
+    "fixme": "The airport boundaries have significantly expanded (including but not limited to the new parralell taxiways that have been built. A lot more new aprons/buildings have been added that need to be added to the airport area.)\n\nMost of the issues are fixed",
+    "iata": "DEL",
+    "icao": "VIDP",
+    "name": "Indira Gandhi International Airport",
+    "name:ar": "مطار انديرا غاندي الدولي",
+    "name:cs": "Mezinárodní letiště Indiry Gándhíové",
+    "name:en": "Indira Gandhi International Airport",
+    "name:es": "Aeropuerto Internacional Indira Gandhi",
+    "name:etymology:wikidata": "Q1149",
+    "name:fa": "فرودگاه بین‌المللی ایندیرا گاندی",
+    "name:he": "נמל התעופה הבינלאומי אינדירה גנדי",
+    "name:hi": "इंदिरा गांधी अंतर्राष्ट्रीय हवाई अड्डा",
+    "name:ja": "インディラ ガンジー 国際空港",
+    "name:kn": "ಇಂದಿರಾಗಾಂಧಿ ಇಂಟರ್‌ನ್ಯಾಶನಲ್ ಏರ್‌ಪೋರ್ಟ್",
+    "name:ml": "ഇന്ദിരാ ഗാന്ധി അന്തരാഷ്ട്ര വിമാനത്താവളം",
+    "name:pa": "ਇੰਦਰਾ ਗਾਂਧੀ ਕੌਮਾਂਤਰੀ ਹਵਾਈ ਅੱਡਾ",
+    "name:ru": "Международный аэропорт имени Индиры Ганди",
+    "name:uk": "Міжнародний аеропорт імені Індіри Ґанді",
+    "name:ur": "اندرا گاندھی انٹرنیشنل ایرپورٹ",
+    "name:zh": "英迪拉甘地国际机场",
+    "old_name": "Palam Airport",
+    "old_name:etymology:wikidata": "Q15265131",
+    "old_name:ur": "پالم ہوائی اڈا",
+    "operator": "Delhi International Airport Limited",
+    "operator:ur": "دہلی انٹرنیشنل ایئرپورٹ لمیٹڈ",
+    "rank_aci:2016": "21",
+    "ref": "DEL",
+    "type": "multipolygon",
+    "website": "https://www.newdelhiairport.in/",
+    "wheelchair": "yes",
+    "wikidata": "Q821275",
+    "wikipedia": "en:Indira Gandhi International Airport",
+    "wikipedia:pa": "ਇੰਦਰਾ ਗਾਂਧੀ ਕੌਮਾਂਤਰੀ ਹਵਾਈ ਅੱਡਾ",
+    "wikipedia:ur": "اندرا گاندھی انٹرنیشنل ایرپورٹ"
+  }
+},
+{
+  "type": "relation",
+  "id": 20949062,
+  "center": {
+    "lat": 16.5288572,
+    "lon": 80.8045451
+  },
+  "tags": {
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "closest_town": "Vijayawada",
+    "ele": "25",
+    "iata": "VGA",
+    "icao": "VOBZ",
+    "name": "Vijayawada Airport",
+    "name:en": "Vijayawada Airport",
+    "name:te": "విజయవాడ విమానాశ్రయం",
+    "operator": "Airports Authority of India",
+    "source": "wikipedia",
+    "type": "multipolygon",
+    "wikidata": "Q432474",
+    "wikipedia": "en:Vijayawada Airport"
+  }
+}
+
+  ]
+}
