@@ -30,44 +30,18 @@ export interface FetchResult {
   lastAttempt?: { at: string; error: string }
 }
 
-interface CkanResource {
-  url: string
-  name?: string
-  format?: string
-  created?: string
-  last_modified?: string
-  description?: string
-}
-
 async function get(url: string): Promise<Response> {
   const res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(180_000) })
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`)
   return res
 }
 
-async function resolveCkan(base: string, dataset: string): Promise<{ url: string; resource: FetchResult['resource'] }> {
-  const res = await get(`${base}/api/3/action/package_show?id=${encodeURIComponent(dataset)}`)
-  const body = (await res.json()) as { success: boolean; result?: { resources?: CkanResource[] } }
-  const resources = (body.result?.resources ?? []).filter(
-    (r) => (r.format ?? '').toLowerCase() === 'zip' || /\.zip($|\?)/i.test(r.url),
-  )
-  if (resources.length === 0) throw new Error(`No zip resource in dataset ${dataset}`)
-  const stamp = (r: CkanResource) => r.last_modified ?? r.created ?? ''
-  resources.sort((a, b) => stamp(b).localeCompare(stamp(a)))
-  const pick = resources[0]
-  return {
-    url: pick.url,
-    resource: { name: pick.name, created: pick.created, lastModified: pick.last_modified, description: pick.description },
-  }
-}
-
 async function fetchOne(source: TransitFeedSource, outDir: string): Promise<FetchResult> {
   const fetchedAt = new Date().toISOString()
   try {
-    let url: string
-    let resource: FetchResult['resource']
-    if (source.fetch.kind === 'url') url = source.fetch.url
-    else ({ url, resource } = await resolveCkan(source.fetch.base, source.fetch.dataset))
+    if (source.fetch.kind !== 'url') throw new Error('Not downloadable automatically')
+    const url = source.fetch.url
+    const resource: FetchResult['resource'] = undefined
     const res = await get(url)
     const buf = Buffer.from(await res.arrayBuffer())
     if (!isZip(buf)) throw new Error(`Downloaded file is not a zip (${buf.length} bytes, starts ${JSON.stringify(buf.subarray(0, 16).toString('latin1'))})`)
@@ -104,6 +78,13 @@ async function main() {
   }
   const results: FetchResult[] = []
   for (const source of TRANSIT_FEEDS) {
+    // Files the operator only gives out after a form or sign-up are added by hand; keep them as they are.
+    if (source.fetch.kind !== 'url') {
+      const before = previous.get(source.id)
+      if (before) results.push(before)
+      console.log(`skip ${source.id}: ${before?.ok ? 'kept the file added by hand' : 'waiting for the file to be requested'}`)
+      continue
+    }
     const result = await fetchOne(source, outDir)
     console.log(result.ok ? `ok   ${source.id} ${result.bytes} bytes` : `FAIL ${source.id}: ${result.error}`)
     const before = previous.get(source.id)

@@ -34,12 +34,12 @@ export interface TransitFeedSource {
   attribution: string
   /** One-line summary of what the terms allow, written from the operator's own page. */
   termsSummary: string
-  /** How the file is fetched. */
-  fetch:
-    | { kind: 'url'; url: string }
-    | { kind: 'ckan'; base: string; dataset: string; note: string }
-  /** Shown on the sources page when the fetch route differs from the operator's own page. */
-  channelNote?: string
+  /**
+   * How the file is obtained. 'url': the weekly workflow downloads it. 'request': the operator
+   * only gives it out after a form or sign-up that the site owner has to complete; the file is
+   * then added to the transit-raw branch by hand, with where and when it came from.
+   */
+  fetch: { kind: 'url'; url: string } | { kind: 'request'; how: string }
 }
 
 export const TRANSIT_FEEDS: TransitFeedSource[] = [
@@ -56,13 +56,9 @@ export const TRANSIT_FEEDS: TransitFeedSource[] = [
     termsSummary:
       'Free, worldwide licence to use, reproduce, display and redistribute, for commercial and non-commercial use, with attribution. No endorsement implied; data is provided as is.',
     fetch: {
-      kind: 'ckan',
-      base: 'https://data.opencity.in',
-      dataset: 'hyderabad-metro-rail-gtfs',
-      note: 'HMRL hands out its GTFS through a request form; the same HMRL file is listed on OpenCity under the Government of Telangana.',
+      kind: 'request',
+      how: 'HMRL emails a download link after a short request form (name, email, purpose) on its open data page.',
     },
-    channelNote:
-      'HMRL gives its GTFS out through a request form on its open data page. Bharat Build reads the copy of the HMRL file listed on OpenCity (Government of Telangana), because the Telangana open data portal was not reachable on 31 Dec 2026.',
   },
   {
     id: 'hyderabad-bus',
@@ -77,13 +73,9 @@ export const TRANSIT_FEEDS: TransitFeedSource[] = [
     termsSummary:
       'Free, worldwide licence to use, adapt, reproduce and redistribute, for commercial and non-commercial use, with attribution. No endorsement implied; data is provided as is.',
     fetch: {
-      kind: 'ckan',
-      base: 'https://data.opencity.in',
-      dataset: '88e2d145-7ec6-4666-88dd-6cf18b18312e',
-      note: 'TGSRTC hands out its GTFS through a request form; the Telangana open data file is listed on OpenCity.',
+      kind: 'request',
+      how: 'TGSRTC gives a download link after a request form on its open data page.',
     },
-    channelNote:
-      'TGSRTC gives its GTFS out through a request form on its open data page. Bharat Build reads the Telangana open data copy of the TGSRTC file listed on OpenCity, because the Telangana open data portal was not reachable on 31 Dec 2026.',
   },
   {
     id: 'kochi-metro',
@@ -99,12 +91,53 @@ export const TRANSIT_FEEDS: TransitFeedSource[] = [
       'Licence to reproduce, store, display, copy, transmit and redistribute, for commercial and non-commercial use, with attribution. KMRL does not promise updates; data is provided as is.',
     fetch: { kind: 'url', url: 'https://kochimetro.org/opendata/KMRLOpenData.zip' },
   },
+  {
+    id: 'delhi-metro',
+    city: 'delhi',
+    cityName: 'Delhi NCR',
+    state: 'Delhi',
+    mode: 'metro',
+    operator: 'Delhi Metro Rail Corporation (DMRC)',
+    officialPage: 'https://delhi.transportstack.in/data-services',
+    termsUrl: 'https://delhi.transportstack.in/data-services',
+    attribution: 'Delhi Metro Rail Corporation, via Delhi Transport Stack (Transport Department, GNCTD)',
+    termsSummary:
+      'Listed as open and free on Delhi Transport Stack under its own licence agreement, which applies once an account downloads the file.',
+    fetch: { kind: 'request', how: 'Delhi Transport Stack needs a free registered account to download.' },
+  },
+  {
+    id: 'delhi-bus',
+    city: 'delhi',
+    cityName: 'Delhi NCR',
+    state: 'Delhi',
+    mode: 'bus',
+    operator: 'Delhi Transport Corporation and cluster buses (Transport Department, GNCTD)',
+    officialPage: 'https://delhi.transportstack.in/data-services',
+    termsUrl: 'https://delhi.transportstack.in/data-services',
+    attribution: 'Transport Department, GNCTD, via Delhi Transport Stack',
+    termsSummary:
+      'Listed as open and free on Delhi Transport Stack under its own licence agreement, which applies once an account downloads the file.',
+    fetch: { kind: 'request', how: 'Delhi Transport Stack needs a free registered account to download.' },
+  },
+  {
+    id: 'delhi-namo-bharat',
+    city: 'delhi',
+    cityName: 'Delhi NCR',
+    state: 'Delhi',
+    mode: 'rapid-rail',
+    operator: 'National Capital Region Transport Corporation (NCRTC)',
+    officialPage: 'https://delhi.transportstack.in/data-services',
+    termsUrl: 'https://delhi.transportstack.in/data-services',
+    attribution: 'NCRTC, via Delhi Transport Stack (Transport Department, GNCTD)',
+    termsSummary:
+      'Listed as open and free on Delhi Transport Stack under its own licence agreement, which applies once an account downloads the file.',
+    fetch: { kind: 'request', how: 'Delhi Transport Stack needs a free registered account to download.' },
+  },
 ]
 
-export type GapStatus = 'needs-signup' | 'not-open' | 'outdated'
+export type GapStatus = 'not-open' | 'outdated'
 
 export const GAP_LABEL: Record<GapStatus, string> = {
-  'needs-signup': 'Official, but needs a free sign-up',
   'not-open': 'No official open data found',
   outdated: 'Only outdated official data',
 }
@@ -125,16 +158,6 @@ export interface TransitGap {
 const CHECKED = '2026-12-31'
 
 export const TRANSIT_GAPS: TransitGap[] = [
-  {
-    city: 'delhi',
-    cityName: 'Delhi NCR',
-    modes: ['metro', 'bus', 'rapid-rail'],
-    operators: 'DMRC (metro), DTC and cluster buses, NCRTC (Namo Bharat)',
-    status: 'needs-signup',
-    note: 'The Delhi Transport Department publishes GTFS for Delhi Metro, Delhi buses and Namo Bharat on Delhi Transport Stack, marked open and free, but downloads need a registered account and a licence agreement. Delhi will be added once that is done.',
-    checkedOn: CHECKED,
-    checkedWhere: [{ label: 'Delhi Transport Stack data catalogue', url: 'https://delhi.transportstack.in/data-services' }],
-  },
   {
     city: 'bengaluru',
     cityName: 'Bengaluru',

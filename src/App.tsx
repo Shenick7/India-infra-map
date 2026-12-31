@@ -275,6 +275,9 @@ export default function App() {
           >
             From → To
           </button>
+          <a className="ghost-btn directory-btn" href="/transit" title="Aaj: metro, bus and train timetables running today">
+            Transit
+          </a>
           <a className="ghost-btn directory-btn" href="/projects">
             Directory
           </a>
@@ -570,6 +573,9 @@ export default function App() {
             <p>With the filters above</p>
             <a className="list-directory-link" href="/projects">
               Open the full directory with costs and sources →
+            </a>
+            <a className="list-directory-link" href="/transit">
+              Aaj: metro, bus and train timetables running today →
             </a>
             <ProjectList items={visible} onSelect={setSelectedId} onReset={resetAll} />
           </aside>

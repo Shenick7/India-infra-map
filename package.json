@@ -10,7 +10,8 @@
     "typecheck": "tsc -b --pretty false",
     "preview": "vite preview",
     "test": "vitest run",
-    "prerender": "vite build --ssr scripts/prerender.ts --outDir .prerender --emptyOutDir --logLevel warn && node .prerender/prerender.js"
+    "prerender": "vite build --ssr scripts/prerender.ts --outDir .prerender --emptyOutDir --logLevel warn && node .prerender/prerender.js",
+    "transit:compile": "node scripts/transit/compile.ts"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
