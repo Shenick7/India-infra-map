@@ -19,7 +19,7 @@ jobs:
           curl -s -A "$UA" -m 60 -L -o ls-au786.pdf "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU786_yWfsR3.pdf" || true
           for f in *.pdf; do pdftotext -layout "$f" "${f%.pdf}.txt" || true; done
           ls -la
-          for f in *.txt *.json; do echo "== $f"; head -c 400 "$f"; echo; done
+          for f in *.txt; do echo "== $f"; head -c 400 "$f"; echo; done; true
       - name: Store on bb-data-raw-hwy
         run: |
           cd out
