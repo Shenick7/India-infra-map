@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bharat Build//Opening reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:delhi-phase-4-20271231@bharatbuild-in.vercel.app
+DTSTAMP:20261231T195453Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Delhi Metro Phase 4: Priority corridors (Dec 2027 target)
+DESCRIPTION:Dec 2027 target for Delhi Metro Phase 4 – Priority corridors.
+  This is an announced target\, not a confirmed opening date\; it can move.
+  Check the latest status: https://bharatbuild.darshancalendar.workers.dev/
+ p/delhi-phase-4
+URL:https://bharatbuild.darshancalendar.workers.dev/p/delhi-phase-4
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Delhi Metro Phase 4: Priority corridors (Dec 2027 target)
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
