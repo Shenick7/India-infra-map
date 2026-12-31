@@ -186,5 +186,8 @@ if(ts){var box=ts.q,list=$('#transit-results'),idx=null,loading=false;
   ts.addEventListener('submit',function(e){e.preventDefault()});
   var q0=new URLSearchParams(location.search).get('q');if(q0){box.value=q0;load()}
 }
+/* copy buttons: <button data-copy="id-of-textarea"> */
+$$('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-copy'));if(!t)return;var done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done).catch(function(){t.select();document.execCommand('copy');done()})}else{t.select();document.execCommand('copy');done()}})});
 })();
 `
