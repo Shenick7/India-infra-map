@@ -28,7 +28,7 @@ describe('buildIcs', () => {
   it('says it is a target, not a confirmed date, and links back', () => {
     const unfolded = ics.replace(/\r\n /g, '')
     expect(unfolded).toContain('not a confirmed opening date')
-    expect(unfolded).toContain('URL:https://bharatbuild-in.vercel.app/p/mahsr')
+    expect(unfolded).toContain('URL:https://bharatbuild.darshancalendar.workers.dev/p/mahsr')
   })
 
   it('keeps every line within 75 octets', () => {

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bharatbuild-in.vercel.app/sitemap.xml
+Sitemap: https://bharatbuild.darshancalendar.workers.dev/sitemap.xml
