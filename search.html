@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/static.css" />
+    <title>Search everything: projects, cities, states, stations and trains | Bharat Build</title>
+    <meta name="description" content="One search box for India’s infrastructure projects, airports, cities, states, metro lines and stations, and Vande Bharat services on Bharat Build." />
+    <link rel="canonical" href="https://bharatbuild.darshancalendar.workers.dev/search" />
+    <meta property="og:site_name" content="Bharat Build" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bharatbuild.darshancalendar.workers.dev/search" />
+    <meta property="og:title" content="Search everything: projects, cities, states, stations and trains | Bharat Build" />
+    <meta property="og:description" content="One search box for India’s infrastructure projects, airports, cities, states, metro lines and stations, and Vande Bharat services on Bharat Build." />
+    <meta property="og:image" content="https://bharatbuild.darshancalendar.workers.dev/og/home.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bharat Build search" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Search everything: projects, cities, states, stations and trains | Bharat Build" />
+    <meta name="twitter:description" content="One search box for India’s infrastructure projects, airports, cities, states, metro lines and stations, and Vande Bharat services on Bharat Build." />
+    <meta name="twitter:image" content="https://bharatbuild.darshancalendar.workers.dev/og/home.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span><b>Bharat Build</b><small>A Shenick Jain Product</small></span></a>
+      <nav aria-label="Main"><a href="/">Map</a><a href="/projects">Projects</a><a href="/transit">Transit</a><a href="/kya-badla">Kya badla</a><a href="/vande-bharat">Trains</a><a href="/budget">Budget</a><a href="/states">States</a><a href="/leaderboard">Leaderboard</a><a href="/timeline">Timeline</a><a href="/countdown">Countdown</a><a href="/accountability">Delays &amp; costs</a><a href="/data">Data &amp; sources</a><a href="/search" aria-current="page">Search</a></nav>
+    </header>
+    <main id="main">
+    <section class="intro">
+      <p class="stamp">Aaj aur kal, ek jagah</p>
+      <h1>Search everything</h1>
+      <p>One box for what runs today and what is being built: projects, airports, cities, states, metro lines and stations, Vande Bharat services and the pages of this site. It searches only the data already on Bharat Build, and every result opens this site’s own page for it.</p>
+    </section>
+    <form class="filters sx-form" id="bb-search" role="search" action="/search" method="get">
+      <label class="sx-q">Search Bharat Build <input type="search" name="q" id="sx-q" placeholder="Project, city, state, station or train" autocomplete="off" spellcheck="false" aria-describedby="sx-hint" aria-controls="sx-results" /></label>
+      <label>Show <select name="k" id="sx-k"><option value="">Everything</option><option value="c">Cities</option><option value="s">States</option><option value="p">Projects</option><option value="a">Airports</option><option value="t">Metro lines, stations and systems</option><option value="v">Trains</option><option value="g">Pages</option></select></label>
+      <button class="btn" type="submit">Search</button>
+      <p class="hint" id="sx-hint">Results appear as you type. Use the arrow keys to move through them and Esc to clear. Hindi and Malayalam station names work where the operator publishes them.</p>
+    </form>
+    <p id="sx-count" class="sx-count" role="status" aria-live="polite" aria-atomic="true"></p>
+    <ol id="sx-results" class="results sx-results"></ol>
+    <noscript><p class="warn">Search needs JavaScript. Browse <a href="/projects">all projects</a>, <a href="/states">states</a> or <a href="/transit">transit</a> instead.</p></noscript>
+    <section aria-labelledby="sx-what-h" class="sx-what">
+      <h2 id="sx-what-h">What the search covers</h2>
+      <ul class="sx-counts"><li><b>12</b> cities</li><li><b>19</b> states</li><li><b>41</b> projects</li><li><b>4</b> airports</li><li><b>83</b> metro lines, stations and systems</li><li><b>85</b> trains</li><li><b>12</b> pages</li></ul>
+      <p class="muted">Pin codes are coming.</p>
+      <p class="muted">Airports are the airport projects tracked on this site; transit lines and stations are those published in the operators’ official data on the transit pages.</p>
+    </section></main>
+    <footer class="site-foot">
+      <p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
+      <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on 25 Dec 2026. Targets are not guarantees; map lines are indicative.</p>
+      <p><a href="/data">How the data is checked</a> · <a href="https://github.com/Shenick7/India-infra-map/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
+    </footer>
+    
+    <script src="/static.js" defer></script>
+  </body>
+</html>
