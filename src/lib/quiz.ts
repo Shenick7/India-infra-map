@@ -171,7 +171,7 @@ interface OfficialEvent {
  * broadcaster's news service, so its reports stay out even though the data marks them official.
  */
 const NEWS_HOSTS = ['newsonair.gov.in', 'www.newsonair.gov.in']
-export function isPrimaryOfficial(s: { url: string; official: boolean } | undefined): boolean {
+export function isPrimaryOfficial<T extends { url: string; official: boolean }>(s: T | undefined): s is T {
   if (!s?.official) return false
   try {
     return !NEWS_HOSTS.includes(new URL(s.url).hostname)
