@@ -72,6 +72,8 @@ export interface MetroSystem {
   lines: MetroLine[]
   /** Facts about the whole system from a source whose terms allow reuse, with that source. */
   systemFacts?: { text: string; source: string; sourceLabel: string }[]
+  /** Why no lines are listed, where the general reason would be wrong. */
+  linesNote?: string
   /** Anything else visitors should know, in our words. */
   note?: string
 }
@@ -475,6 +477,7 @@ export const METRO_SYSTEMS: MetroSystem[] = [
     reuse: 'not-checked',
     termsNote: 'PMRCL’s website shows no terms or copyright policy, and it opens only over an unencrypted (http) link, so it is not linked here.',
     lines: [],
+    linesNote: 'PMRCL’s website shows two routes but does not say which part is running today, so no line is listed.',
   },
   {
     id: 'bhopal-metro',

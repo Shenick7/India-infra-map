@@ -582,7 +582,9 @@ export function metroSystemCard(m: MetroSystem, hasFeed: boolean): string {
       )})</caption><thead><tr><th scope="col">Line</th><th scope="col">End to end</th>${hasFacts ? '<th scope="col">Facts</th>' : ''}<th scope="col">Read on</th></tr></thead><tbody>${rows}</tbody></table></div>`
     : hasFeed
       ? ''
-      : `<p class="muted">Line names are not listed here yet: ${esc(
+      : m.linesNote
+        ? `<p class="muted">${esc(m.linesNote)}</p>`
+        : `<p class="muted">Line names are not listed here yet: ${esc(
           m.reuse === 'not-checked' ? 'the operator’s website could not be read on the check date' : 'they were not confirmed on the operator’s own pages on the check date',
         )}.</p>`
   const timings = hasFeed
