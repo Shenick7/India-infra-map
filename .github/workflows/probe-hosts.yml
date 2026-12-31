@@ -1,30 +1,72 @@
-name: Probe data hosts (temporary)
+name: Fetch raw data for new features (temporary)
 on:
   push:
     branches: ['probe/data-hosts']
 permissions:
-  contents: read
+  contents: write
 jobs:
-  probe:
+  fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
-      - name: Probe
+      - name: Fetch
         run: |
+          set -x
+          mkdir -p out && cd out
           UA='BharatBuild-data-fetch/1.0 (+https://github.com/Shenick7/India-infra-map)'
-          for u in \
-            "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3" \
-            "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3" \
-            "https://pib.gov.in/allRel.aspx" \
-            "https://www.aai.aero/en/business-opportunities/aai-traffic-news" \
-            "https://www.data.gov.in/" \
-            "https://api.data.gov.in/" \
-            "https://overpass-api.de/api/status" \
-            "https://indianrailways.gov.in/" \
-            "https://ncrtc.in/" \
-            "https://sjtravel.in/" \
-            "https://darshanslot.pages.dev/" ; do
-            code=$(curl -s -A "$UA" -o /tmp/out -w "%{http_code} %{size_download} %{content_type}" -m 40 -L "$u" || echo fail)
-            echo "== $u -> $code"; head -c 600 /tmp/out | tr -d '\r' ; echo
-          done
-          curl -s -A "$UA" -m 60 --data-urlencode 'data=[out:json][timeout:50];node["railway"="station"]["station"="subway"](12.9,77.5,13.0,77.65);out 5;' https://overpass-api.de/api/interpreter | head -c 1500
+          # 1. Metro, light rail and monorail stations in India (OpenStreetMap, ODbL)
+          cat > stations.ql <<'Q'
+          [out:json][timeout:300];
+          area["ISO3166-1"="IN"][admin_level=2]->.in;
+          (
+            nwr["railway"="station"]["station"~"^(subway|light_rail|monorail)$"](area.in);
+            nwr["public_transport"="station"]["subway"="yes"](area.in);
+            nwr["public_transport"="station"]["light_rail"="yes"](area.in);
+            nwr["public_transport"="station"]["monorail"="yes"](area.in);
+          )->.st;
+          .st out center tags;
+          Q
+          curl -s -A "$UA" -m 400 --data-urlencode data@stations.ql https://overpass-api.de/api/interpreter -o stations.json
+          ls -la stations.json; head -c 300 stations.json
+          # 2. Places within 600 m of those stations
+          cat > near.ql <<'Q'
+          [out:json][timeout:600][maxsize:1073741824];
+          area["ISO3166-1"="IN"][admin_level=2]->.in;
+          (
+            nwr["railway"="station"]["station"~"^(subway|light_rail|monorail)$"](area.in);
+            nwr["public_transport"="station"]["subway"="yes"](area.in);
+          )->.st;
+          (
+            nwr(around.st:600)["amenity"~"^(hospital|bus_station|university|college|place_of_worship|marketplace|library|police|post_office|cinema|theatre)$"]["name"];
+            nwr(around.st:600)["shop"="mall"]["name"];
+            nwr(around.st:600)["tourism"~"^(attraction|museum|zoo|viewpoint)$"]["name"];
+            nwr(around.st:600)["leisure"~"^(park|stadium)$"]["name"];
+            nwr(around.st:600)["railway"="station"]["train"="yes"]["name"];
+            nwr(around.st:600)["aeroway"="aerodrome"]["name"];
+            nwr(around.st:600)["historic"~"^(monument|fort|memorial|castle)$"]["name"];
+          );
+          out center tags;
+          Q
+          curl -s -A "$UA" -m 700 --data-urlencode data@near.ql https://overpass-api.de/api/interpreter -o near.json
+          ls -la near.json; head -c 300 near.json
+          # 3. Lok Sabha answer listing Vande Bharat services (as on 05.08.2026)
+          curl -s -A "$UA" -m 60 -L -o vb-ls-au4076.pdf "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU4076_q8y5WY.pdf" || true
+          curl -s -A "$UA" -m 60 -L -o vb-ls-au5481.pdf "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/187/AU5481_YZmjPa.pdf" || true
+          sudo apt-get -qq install -y poppler-utils >/dev/null 2>&1 || true
+          for f in vb-*.pdf; do file "$f"; pdftotext -layout "$f" "${f%.pdf}.txt" || true; done
+          # 4. PIB Vande Bharat backgrounder (Jan 2026)
+          curl -s -A "$UA" -m 60 -L -o pib-vb-jan2026.pdf "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026116759101.pdf" || true
+          file pib-vb-jan2026.pdf; pdftotext -layout pib-vb-jan2026.pdf pib-vb-jan2026.txt || true
+          # 5. AAI site API probe
+          curl -s -A "$UA" -m 40 -L https://aai.aero.in/traffic-news -o aai.html; grep -o 'src="[^"]*\.js"' aai.html | head
+          ls -la
+      - name: Store on bb-data-raw
+        run: |
+          cd out
+          git init -q -b bb-data-raw
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '%s\n' "# Raw data for Bharat Build features" "" "Fetched by a temporary workflow. OpenStreetMap data © OpenStreetMap contributors, ODbL." > README.md
+          git add -A
+          git commit -q -m "Raw data fetched $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" bb-data-raw
