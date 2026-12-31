@@ -40,6 +40,8 @@ export const KIND_LABEL: Record<SearchKind, string> = {
 }
 
 /** Order on the page and among equally good matches. */
+const KIND_PLURAL: Record<SearchKind, string> = { c: 'Cities', s: 'States', p: 'Projects', a: 'Airports', t: 'Metro lines, stations and systems', v: 'Trains', g: 'Pages' }
+
 export const KIND_ORDER: SearchKind[] = ['c', 's', 'p', 'a', 't', 'v', 'g']
 
 export function cityPath(city: Pick<City, 'id'>): string {
@@ -149,10 +151,10 @@ export function rankSearch(index: SearchItem[], query: string, kind?: string): S
 export function searchPage(index: SearchItem[]): string {
   const counts = countByKind(index)
   const covered = KIND_ORDER.filter((k) => counts[k] > 0)
-    .map((k) => `<li><b>${counts[k].toLocaleString('en-IN')}</b> ${esc(KIND_LABEL[k].toLowerCase())}${counts[k] === 1 ? '' : 's'}</li>`)
+    .map((k) => `<li><b>${counts[k].toLocaleString('en-IN')}</b> ${esc(counts[k] === 1 ? KIND_LABEL[k].toLowerCase() : KIND_PLURAL[k].toLowerCase())}</li>`)
     .join('')
   const options = KIND_ORDER.filter((k) => counts[k] > 0)
-    .map((k) => `<option value="${k}">${esc(KIND_LABEL[k])}s</option>`)
+    .map((k) => `<option value="${k}">${esc(KIND_PLURAL[k])}</option>`)
     .join('')
   const body = `
     <section class="intro">
