@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-31T07:47:07.193Z",
+  "results": [
+    {
+      "id": "hyderabad-metro",
+      "ok": false,
+      "error": "Waiting for the file: the operator gives it out after a request",
+      "fetchedAt": "2026-12-31T07:47:04.370Z"
+    },
+    {
+      "id": "hyderabad-bus",
+      "ok": false,
+      "error": "Waiting for the file: the operator gives it out after a request",
+      "fetchedAt": "2026-12-31T07:47:04.375Z"
+    },
+    {
+      "id": "kochi-metro",
+      "ok": true,
+      "requestedUrl": "https://kochimetro.org/opendata/KMRLOpenData.zip",
+      "finalUrl": "https://kochimetro.org/opendata/KMRLOpenData.zip",
+      "fetchedAt": "2026-12-31T07:47:04.375Z",
+      "httpLastModified": "Wed, 21 Aug 2024 07:00:30 GMT",
+      "bytes": 496524,
+      "sha256": "26347766f41574bbde22e57c1ac12d8c169baed10ea7ea232008ffb428fcb158",
+      "files": [
+        {
+          "name": "agency.txt",
+          "size": 226
+        },
+        {
+          "name": "feed_info.txt",
+          "size": 245
+        },
+        {
+          "name": "routes.txt",
+          "size": 98
+        },
+        {
+          "name": "calendar.txt",
+          "size": 158
+        },
+        {
+          "name": "trips.txt",
+          "size": 8834
+        },
+        {
+          "name": "stop_times.txt",
+          "size": 425990
+        },
+        {
+          "name": "stops.txt",
+          "size": 1191
+        },
+        {
+          "name": "fare_attributes.txt",
+          "size": 183
+        },
+        {
+          "name": "fare_rules.txt",
+          "size": 8158
+        },
+        {
+          "name": "translations.txt",
+          "size": 2821
+        },
+        {
+          "name": "shapes.txt",
+          "size": 47490
+        }
+      ]
+    },
+    {
+      "id": "delhi-metro",
+      "ok": false,
+      "error": "Waiting for the file: the operator gives it out after a request",
+      "fetchedAt": "2026-12-31T07:47:07.193Z"
+    },
+    {
+      "id": "delhi-bus",
+      "ok": false,
+      "error": "Waiting for the file: the operator gives it out after a request",
+      "fetchedAt": "2026-12-31T07:47:07.193Z"
+    },
+    {
+      "id": "delhi-namo-bharat",
+      "ok": false,
+      "error": "Waiting for the file: the operator gives it out after a request",
+      "fetchedAt": "2026-12-31T07:47:07.193Z"
+    }
+  ]
+}
