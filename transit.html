@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/static.css" />
+    <title>Transit running now: official metro, bus and train timetables | Bharat Build</title>
+    <meta name="description" content="Official metro, bus and train lines, stations, timetables and fares in Indian cities, from operators’ own open data, with clear notes where none is published." />
+    <link rel="canonical" href="https://bharatbuild.darshancalendar.workers.dev/transit" />
+    <meta property="og:site_name" content="Bharat Build" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bharatbuild.darshancalendar.workers.dev/transit" />
+    <meta property="og:title" content="Transit running now: official metro, bus and train timetables | Bharat Build" />
+    <meta property="og:description" content="Official metro, bus and train lines, stations, timetables and fares in Indian cities, from operators’ own open data, with clear notes where none is published." />
+    <meta property="og:image" content="https://bharatbuild.darshancalendar.workers.dev/og/home.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bharat Build" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Transit running now: official metro, bus and train timetables | Bharat Build" />
+    <meta name="twitter:description" content="Official metro, bus and train lines, stations, timetables and fares in Indian cities, from operators’ own open data, with clear notes where none is published." />
+    <meta name="twitter:image" content="https://bharatbuild.darshancalendar.workers.dev/og/home.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span><b>Bharat Build</b><small>A Shenick Jain Product</small></span></a>
+      <nav aria-label="Main"><a href="/">Map</a><a href="/projects">Projects</a><a href="/transit" aria-current="page">Transit</a><a href="/compare">Compare</a><a href="/kya-badla">Kya badla</a><a href="/vande-bharat">Trains</a><a href="/budget">Budget</a><a href="/states">States</a><a href="/leaderboard">Leaderboard</a><a href="/timeline">Timeline</a><a href="/countdown">Countdown</a><a href="/accountability">Delays &amp; costs</a><a href="/data">Data &amp; sources</a></nav>
+    </header>
+    <main id="main"><nav class="side-tabs" aria-label="Today and tomorrow"><a href="/transit" aria-current="page">Aaj · running today</a><a href="/projects">Kal · being built</a></nav>
+    <section class="intro transit-hero">
+      <p class="stamp">Aaj aur kal, ek jagah · What runs today and what is being built, in one place</p>
+      <h1>Transit running now: metro, buses and trains</h1>
+      <p><b>Aaj</b> is what runs today, <span lang="hi">seedha operator ki timetable se</span> (straight from the operator’s own timetable). <b>Kal</b> is what is being built, from the <a href="/projects">projects tracker</a>. Each city page shows both.</p>
+      <p>Lines, stations, stops, timetables and fares that operators publish themselves as open data (GTFS). Every time and fare here is copied from the operator’s file; nothing is estimated or filled in. Where a city or mode has no official open data, this page says so.</p>
+    </section>
+    <p class="muted">About 1,159 km of metro rail, including RRTS, is operational in 26 cities. (<a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1943_vmUqd2.pdf" rel="noopener" target="_blank">Ministry of Housing and Urban Affairs, Lok Sabha unstarred question 1943, 30 Jul 2026</a>). All 21 cities with a metro running have a page here, plus Namo Bharat.</p>
+    <form class="filters" id="transit-search" role="search" aria-label="Search stations, stops and lines" action="/transit">
+    <label>Search stations, stops and lines <input type="search" name="q" placeholder="Station, stop, line or city" autocomplete="off" /></label>
+    <p class="hint">Searches the official data on this site only. Results appear as you type.</p>
+    <ul id="transit-results" class="results" aria-live="polite"></ul>
+  </form>
+    <h2>Cities</h2>
+    <ul class="cards"><li class="card"><h2><a href="/transit/kochi">Kochi</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro</span></p>
+        <p><b>Aaj:</b> 1 line and 25 stations or stops from official data.</p>
+        <p><b>Kal:</b> 1 project being built or planned nearby.</p>
+        <p class="nv">KMRL timetable is old (valid to 31 Dec 2025).</p>
+      </li><li class="card"><h2><a href="/transit/delhi">Delhi NCR</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>2 systems running</span><span class="st st-planned"><i aria-hidden="true"></i>Waiting: Metro, City bus, Rapid rail (RRTS)</span></p>
+        <p><b>Aaj:</b> Delhi Metro, Namo Bharat (Delhi–Ghaziabad–Meerut RRTS). 1 line named from the operator’s own pages. First and last trains on the operator’s site.</p>
+        <p><b>Kal:</b> 3 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/hyderabad">Hyderabad</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span><span class="st st-planned"><i aria-hidden="true"></i>Waiting: Metro, City bus</span></p>
+        <p><b>Aaj:</b> Hyderabad Metro. 3 lines named from the operator’s own pages. First and last trains on the operator’s site.</p>
+        <p><b>Kal:</b> 2 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/chennai">Chennai</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Chennai Metro. 3 lines named from the operator’s own pages. First and last trains on the operator’s site.</p>
+        <p><b>Kal:</b> 6 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/mumbai">Mumbai</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>4 systems running</span></p>
+        <p><b>Aaj:</b> Mumbai Metro Line 1, Mumbai Metro Lines 2A and 7, Mumbai Metro Line 2B, Mumbai Metro Line 3 (Aqua Line). 2 lines named from the operator’s own pages. First and last trains on the operator’s site.</p>
+        <p><b>Kal:</b> 5 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/meerut">Meerut</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Meerut Metro. 1 line named from the operator’s own pages. First and last trains on the operator’s site.</p>
+        <p><b>Kal:</b> no tracked project nearby yet.</p>
+        
+      </li><li class="card"><h2><a href="/transit/noida">Noida and Greater Noida</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Noida Metro (Aqua Line). 1 line named from the operator’s own pages. First and last trains on the operator’s site.</p>
+        <p><b>Kal:</b> 2 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/agra">Agra</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Agra Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 2 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/ahmedabad">Ahmedabad and Gandhinagar</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Ahmedabad Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 3 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/bengaluru">Bengaluru</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Namma Metro. First and last trains on the operator’s site.</p>
+        <p><b>Kal:</b> 4 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/bhopal">Bhopal</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Bhopal Metro (Bhoj Metro). No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 1 project being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/gurugram">Gurugram</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Rapid Metro Gurugram. First and last trains on the operator’s site.</p>
+        <p><b>Kal:</b> 1 project being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/indore">Indore</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Indore Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 1 project being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/jaipur">Jaipur</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Jaipur Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 2 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/kanpur">Kanpur</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Kanpur Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 2 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/kolkata">Kolkata</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Kolkata Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 1 project being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/lucknow">Lucknow</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Lucknow Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 1 project being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/nagpur">Nagpur</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Nagpur Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> no tracked project nearby yet.</p>
+        
+      </li><li class="card"><h2><a href="/transit/navi-mumbai">Navi Mumbai</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Navi Mumbai Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 3 projects being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/patna">Patna</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Patna Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 1 project being built or planned nearby.</p>
+        
+      </li><li class="card"><h2><a href="/transit/pune">Pune</a></h2>
+        <p class="badges"><span class="st st-operational"><i aria-hidden="true"></i>Metro running</span></p>
+        <p><b>Aaj:</b> Pune Metro. No official timetable page linked yet.</p>
+        <p><b>Kal:</b> 2 projects being built or planned nearby.</p>
+        
+      </li></ul>
+    <h2>What is covered, and what is not</h2>
+    <p class="muted">Checked on 1 Jan 2027. Live train running status is not shown: there is no official open feed for it.</p>
+    <div class="table-wrap"><table><thead><tr><th>City</th><th>Mode</th><th>Operator</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td>Hyderabad</td><td>Metro</td><td>Hyderabad Metro Rail Ltd (HMRL)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Official, needs a request</span></td><td>HMRL emails a download link after a short request form (name, email, purpose) on its open data page.</td></tr><tr><td>Hyderabad</td><td>City bus</td><td>Telangana State Road Transport Corporation (TGSRTC)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Official, needs a request</span></td><td>TGSRTC gives a download link after a request form on its open data page.</td></tr><tr><td>Kochi</td><td>Metro</td><td>Kochi Metro Rail Ltd (KMRL)</td><td><span class="st st-partially-open"><i aria-hidden="true"></i>Shown, old timetable</span></td><td>Official GTFS file, fetched 31 Dec 2026</td></tr><tr><td>Delhi NCR</td><td>Metro</td><td>Delhi Metro Rail Corporation (DMRC)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Official, needs a request</span></td><td>Delhi Transport Stack needs a free registered account to download.</td></tr><tr><td>Delhi NCR</td><td>City bus</td><td>Delhi Transport Corporation and cluster buses (Transport Department, GNCTD)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Official, needs a request</span></td><td>Delhi Transport Stack needs a free registered account to download.</td></tr><tr><td>Delhi NCR</td><td>Rapid rail (RRTS)</td><td>National Capital Region Transport Corporation (NCRTC)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Official, needs a request</span></td><td>Delhi Transport Stack needs a free registered account to download.</td></tr><tr><td>Delhi NCR</td><td>Metro</td><td>Delhi Metro Rail Corporation (DMRC)</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>Reuse needs written permission</span></td><td>Running; link to the operator only.</td></tr><tr><td>Delhi NCR</td><td>Rapid rail (RRTS)</td><td>National Capital Region Transport Corporation (NCRTC)</td><td><span class="st st-operational"><i aria-hidden="true"></i>Reuse allowed with credit</span></td><td>1 line named, with end stations, from the operator’s own pages. No times copied.</td></tr><tr><td>Gurugram</td><td>Metro</td><td>Delhi Metro Rail Corporation (DMRC)</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>Reuse needs written permission</span></td><td>Running; link to the operator only.</td></tr><tr><td>Noida and Greater Noida</td><td>Metro</td><td>Noida Metro Rail Corporation (NMRC)</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>Reuse needs written permission</span></td><td>1 line named, with end stations, from the operator’s own pages. No times copied.</td></tr><tr><td>Meerut</td><td>Metro</td><td>National Capital Region Transport Corporation (NCRTC)</td><td><span class="st st-operational"><i aria-hidden="true"></i>Reuse allowed with credit</span></td><td>1 line named, with end stations, from the operator’s own pages. No times copied.</td></tr><tr><td>Mumbai</td><td>Metro</td><td>Mumbai Metro One Pvt Ltd (MMOPL)</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>Reuse needs written permission</span></td><td>1 line named, with end stations, from the operator’s own pages. No times copied.</td></tr><tr><td>Mumbai</td><td>Metro</td><td>Maha Mumbai Metro Operation Corporation (MMMOCL), for MMRDA</td><td><span class="st st-partially-open"><i aria-hidden="true"></i>Reuse allowed after asking by email</span></td><td>Running; link to the operator only.</td></tr><tr><td>Mumbai</td><td>Metro</td><td>Mumbai Metropolitan Region Development Authority (MMRDA)</td><td><span class="st st-partially-open"><i aria-hidden="true"></i>Reuse allowed after asking by email</span></td><td>1 line named, with end stations, from the operator’s own pages. No times copied.</td></tr><tr><td>Mumbai</td><td>Metro</td><td>Mumbai Metro Rail Corporation (MMRCL)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Terms not readable on the check date</span></td><td>Running; link to the operator only.</td></tr><tr><td>Navi Mumbai</td><td>Metro</td><td>CIDCO</td><td><span class="st st-planned"><i aria-hidden="true"></i>Terms not readable on the check date</span></td><td>Running; link to the operator only.</td></tr><tr><td>Bengaluru</td><td>Metro</td><td>Bangalore Metro Rail Corporation (BMRCL)</td><td><span class="st st-partially-open"><i aria-hidden="true"></i>Reuse allowed after asking by email</span></td><td>Running; link to the operator only.</td></tr><tr><td>Chennai</td><td>Metro</td><td>Chennai Metro Rail Limited (CMRL)</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>Reuse needs written permission</span></td><td>3 lines named, with end stations, from the operator’s own pages. No times copied.</td></tr><tr><td>Hyderabad</td><td>Metro</td><td>Hyderabad Metro Rail Ltd (HMRL)</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>Reuse needs written permission</span></td><td>3 lines named, with end stations, from the operator’s own pages. No times copied.</td></tr><tr><td>Ahmedabad and Gandhinagar</td><td>Metro</td><td>Gujarat Metro Rail Corporation (GMRC)</td><td><span class="st st-partially-open"><i aria-hidden="true"></i>Reuse allowed after asking by email</span></td><td>Running; link to the operator only.</td></tr><tr><td>Pune</td><td>Metro</td><td>Maharashtra Metro Rail Corporation (Maha Metro)</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>All rights reserved</span></td><td>Running; link to the operator only.</td></tr><tr><td>Nagpur</td><td>Metro</td><td>Maharashtra Metro Rail Corporation (Maha Metro)</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>All rights reserved</span></td><td>Running; link to the operator only.</td></tr><tr><td>Jaipur</td><td>Metro</td><td>Jaipur Metro Rail Corporation (JMRC)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Terms not readable on the check date</span></td><td>Running; link to the operator only.</td></tr><tr><td>Kolkata</td><td>Metro</td><td>Metro Railway Kolkata (Indian Railways)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Terms not readable on the check date</span></td><td>Running; link to the operator only.</td></tr><tr><td>Lucknow</td><td>Metro</td><td>Uttar Pradesh Metro Rail Corporation (UPMRC)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Terms not readable on the check date</span></td><td>Running; link to the operator only.</td></tr><tr><td>Kanpur</td><td>Metro</td><td>Uttar Pradesh Metro Rail Corporation (UPMRC)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Terms not readable on the check date</span></td><td>Running; link to the operator only.</td></tr><tr><td>Agra</td><td>Metro</td><td>Uttar Pradesh Metro Rail Corporation (UPMRC)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Terms not readable on the check date</span></td><td>Running; link to the operator only.</td></tr><tr><td>Patna</td><td>Metro</td><td>Patna Metro Rail Corporation (PMRCL)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Terms not readable on the check date</span></td><td>Running; link to the operator only.</td></tr><tr><td>Bhopal</td><td>Metro</td><td>Madhya Pradesh Metro Rail Corporation (MPMRCL)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Terms not readable on the check date</span></td><td>Running; link to the operator only.</td></tr><tr><td>Indore</td><td>Metro</td><td>Madhya Pradesh Metro Rail Corporation (MPMRCL)</td><td><span class="st st-planned"><i aria-hidden="true"></i>Terms not readable on the check date</span></td><td>Running; link to the operator only.</td></tr><tr><td>Bengaluru</td><td>Metro, City bus</td><td>BMRCL (Namma Metro), BMTC</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>No official open data found</span></td><td>BMRCL and BMTC shared GTFS through DULT in 2024 for a mobility challenge, but no public download with reuse terms was found. Community-made feeds exist but are not official, so they are not used.</td></tr><tr><td>Chennai</td><td>Metro, City bus, Suburban rail</td><td>CMRL, MTC, Southern Railway</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>No official open data found</span></td><td>No GTFS or timetable data published by CMRL, MTC or Southern Railway under open terms was found.</td></tr><tr><td>Mumbai</td><td>Metro, City bus, Suburban rail</td><td>MMRDA / MMRCL / MMOPL metro lines, BEST, Central and Western Railway</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>No official open data found</span></td><td>No official open GTFS or timetable data was found for Mumbai metro lines, BEST buses or the suburban railway.</td></tr><tr><td>Kolkata</td><td>Metro, Suburban rail</td><td>Metro Railway Kolkata, Eastern and South Eastern Railway</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>No official open data found</span></td><td>No official open timetable data was found.</td></tr><tr><td>Pune</td><td>Metro, City bus</td><td>Maha Metro, PMPML</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>No official open data found</span></td><td>No official open GTFS was found for Pune Metro or PMPML buses. Other metro cities are listed on their own pages.</td></tr><tr><td>All India</td><td>Indian Railways</td><td>Indian Railways</td><td><span class="st st-under-construction"><i aria-hidden="true"></i>Only outdated official data</span></td><td>The &quot;Indian Railways Train Time Table&quot; catalogue on data.gov.in lists no current file; the only official open timetable dates from 2015, so it is not shown. Live train running status has no official open feed.</td></tr></tbody></table></div>
+    <aside class="credits"><h2>Source and credit</h2><ul class="plain"><li>Contains data provided by Kochi Metro Rail Limited. <a href="https://kochimetro.org/open-data" rel="noopener" target="_blank">Kochi Metro Rail Ltd (KMRL) open data</a> · <a href="https://kochimetro.org/opendata/TermsOfUse.pdf" rel="noopener" target="_blank">terms</a></li></ul><p class="signature">Read, sorted and laid out by Bharat Build — A Shenick Jain Product. Every time and fare above is the operator’s own.</p><p class="muted">Bharat Build is independent and is not endorsed by these operators. Data is shown as published, with no warranty. See <a href="/transit/sources">all transit sources</a>.</p></aside></main>
+    <footer class="site-foot">
+      <p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
+      <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on 25 Dec 2026. Targets are not guarantees; map lines are indicative.</p>
+      <p><a href="/data">How the data is checked</a> · <a href="https://github.com/Shenick7/India-infra-map/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
+    </footer>
+    
+    <script src="/static.js" defer></script>
+  </body>
+</html>
