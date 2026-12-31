@@ -14,6 +14,9 @@ import { slugify } from '../src/lib/insights'
 import { buildIcs, icsPath, milestoneFor } from '../src/lib/ics'
 import { applyHead, cityMeta, HOME_META, projectMeta, robotsTxt, sitemapXml } from '../src/lib/pages'
 import { STATIC_CSS, STATIC_JS } from '../src/lib/staticAssets'
+import { TRANSIT_FEEDS } from '../src/data/transitSources'
+import type { CompiledFeed } from '../src/data/transitTypes'
+import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
 import {
   accountabilityPage,
   dataPage,
@@ -103,10 +106,32 @@ writeFileSync(join(dist, 'timeline.html'), timelinePage(PROJECTS))
 writeFileSync(join(dist, 'accountability.html'), accountabilityPage(PROJECTS))
 writeFileSync(join(dist, 'data.html'), dataPage(PROJECTS))
 
-writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, staticPaths(PROJECTS)))
+// Transit side: official timetables compiled into src/data/transit by scripts/transit/compile.ts.
+const transitDir = join(root, 'src', 'data', 'transit')
+const feeds: LoadedFeed[] = TRANSIT_FEEDS.flatMap((source) => {
+  const file = join(transitDir, `${source.id}.json`)
+  try {
+    return [{ source, data: JSON.parse(readFileSync(file, 'utf8')) as CompiledFeed }]
+  } catch {
+    return []
+  }
+})
+// The date in India decides whether a timetable is shown as old.
+const today = new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10)
+const tPages = transitPages(feeds, today)
+for (const page of tPages) {
+  const file = join(dist, `${page.path.slice(1)}.html`)
+  mkdirSync(join(file, '..'), { recursive: true })
+  writeFileSync(file, page.html)
+}
+mkdirSync(join(dist, 'transit'), { recursive: true })
+writeFileSync(join(dist, 'transit', 'search.json'), JSON.stringify(transitSearchIndex(feeds)))
+writeFileSync(join(dist, 'transit', 'lines.json'), JSON.stringify(transitMapLines(feeds)))
+
+writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path)]))
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, ${tPages.length} transit pages from ${feeds.length} official feeds, sitemap and robots.txt`,
 )

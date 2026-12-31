@@ -42,8 +42,30 @@ import {
 import { escapeAttr, renderHead, type PageMeta } from './pages'
 import { SITE_URL, projectPath, sizeLabel, typeLabel } from './share'
 import { REPO_URL } from './text'
+import { TRANSIT_FEEDS, TRANSIT_GAPS } from '../data/transitSources'
 
 export const esc = escapeAttr
+
+/** The two sides of Bharat Build: today (transit) and tomorrow (projects). */
+export function sideTabs(active: 'transit' | 'projects'): string {
+  return `<nav class="side-tabs" aria-label="Today and tomorrow"><a href="/transit"${
+    active === 'transit' ? ' aria-current="page"' : ''
+  }>Aaj · running today</a><a href="/projects"${active === 'projects' ? ' aria-current="page"' : ''}>Kal · being built</a></nav>`
+}
+
+/** Transit city pages for the cities a project names, so the future links back to the present. */
+function todayLinks(project: Project): string {
+  const cities = new Map<string, string>()
+  for (const c of [...TRANSIT_FEEDS.map((f) => ({ id: f.city, name: f.cityName })), ...TRANSIT_GAPS.map((g) => ({ id: g.city, name: g.cityName }))]) {
+    if (c.id === 'india') continue
+    const short = c.name.replace(/ NCR$/, '').replace(/ and other metro cities$/, '')
+    if (project.keyCities.some((k) => k.toLowerCase() === short.toLowerCase())) cities.set(c.id, short)
+  }
+  if (cities.size === 0) return ''
+  return `<section class="today-link"><p class="stamp">Aaj · running today</p><p>See what already runs today in ${[...cities.entries()]
+    .map(([id, name]) => `<a href="/transit/${id}">${esc(name)}</a>`)
+    .join(', ')}: official lines, stations and timetables where the operator publishes them.</p></section>`
+}
 
 export function directoryPath(project: Pick<Project, 'id'>): string {
   return `/projects/${project.id}`
@@ -56,6 +78,7 @@ export function statePath(state: string): string {
 const NAV: Array<[string, string]> = [
   ['/', 'Map'],
   ['/projects', 'Projects'],
+  ['/transit', 'Transit'],
   ['/states', 'States'],
   ['/timeline', 'Timeline'],
   ['/accountability', 'Delays & costs'],
@@ -129,6 +152,7 @@ export function layout({ meta, active, body, data }: LayoutOptions): string {
     </header>
     <main id="main">${body}</main>
     <footer class="site-foot">
+      <p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
       <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Targets are not guarantees; map lines are indicative.</p>
       <p><a href="/data">How the data is checked</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
     </footer>
@@ -175,6 +199,7 @@ export function directoryPage(projects: Project[]): string {
     .join('\n')
   const geo = projects.map((p) => ({ id: p.id, lines: p.segments ?? [p.waypoints] }))
   const body = `
+    ${sideTabs('projects')}
     <section class="intro">
       <h1>India infrastructure project directory</h1>
       <p>${projects.length} major expressways, bullet train and rail corridors, metro lines, airports, bridges and ports. Each project lists its status, implementing authority, costs and targets only where a linked source states them, and when it was last checked.</p>
@@ -321,6 +346,7 @@ export function projectPage(project: Project): string {
     )
     .join('')
   const body = `
+    ${sideTabs('projects')}
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/projects">Projects</a> › <span>${esc(project.name)}</span></nav>
     <article class="project">
       <header class="p-head">
@@ -357,6 +383,7 @@ export function projectPage(project: Project): string {
       <section aria-labelledby="lim-h"><h2 id="lim-h">Limitations of this record</h2>
         ${record.limitations.length ? `<ul>${record.limitations.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : '<p>None noted beyond the general notes on the data page.</p>'}
       </section>
+      ${todayLinks(project)}
       <section id="sources" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><ol class="sources">${sources}</ol>
         <p class="muted">Checked ${esc(formatDate(record.lastVerified))}. <a href="${REPO_URL}/issues/new?title=${encodeURIComponent(`Correction: ${project.name}`)}" rel="noopener" target="_blank">Report a correction with an official source</a>.</p>
       </section>

@@ -72,6 +72,38 @@ thead th{background:var(--panel);position:sticky;top:0}
 details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--panel)}
 summary{cursor:pointer;min-height:32px}
 .site-foot{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:16px 20px;text-align:center}
+.side-tabs{display:flex;gap:6px;margin:4px 0 14px;flex-wrap:wrap}
+.side-tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--text);font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.side-tabs a[aria-current=page]{background:linear-gradient(135deg,#f0b42933,#3ee0ff33);border-color:var(--accent);font-weight:600}
+.transit-hero{border-left:4px solid #f0b429;padding-left:14px}
+.stamp{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);border:1px dashed var(--warn);border-radius:6px;padding:2px 8px;margin:0}
+.signature{font-weight:600;background:linear-gradient(90deg,#f0b429,#3ee0ff 60%,#3dffa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:inline-flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-width:120px}
+.chip small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}.chip b{font-size:22px;font-variant-numeric:tabular-nums}
+table.board{background:#0b0d10;color:#ffcf5a;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table.board caption{font-family:Inter,system-ui,sans-serif}
+table.board th,table.board td{border-color:#2a2410}
+table.board thead th{background:#14110a;color:#ffcf5a}
+table.board th[scope=row]{color:#fff;width:4.5em}
+.mins{word-spacing:.5em;letter-spacing:.02em}
+.hours{margin:8px 0 16px}
+.dir{border-top:1px solid var(--line);margin-top:20px}
+.line-fig{margin:12px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.line-fig svg{width:100%;height:auto;max-height:420px;display:block}
+.term-label{font:600 13px Inter,system-ui,sans-serif;fill:var(--text)}
+.az{columns:3 180px;padding-left:18px}
+.results{list-style:none;padding:0;margin:0;flex-basis:100%}
+.results li{padding:6px 0;border-top:1px solid var(--line)}.results small{color:var(--muted)}
+.fare table{font-size:12px}.fare td,.fare th{padding:4px 6px;text-align:center;white-space:nowrap}
+.vert{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;max-height:140px}
+.future-wrap{margin-top:28px;border-top:2px dashed var(--line);padding-top:6px}
+.card.future{border-style:dashed}
+.motto{color:var(--text)}
+.credits{margin-top:28px;border-top:1px solid var(--line)}
+.hash{word-break:break-all;font-size:12px}
+@media (prefers-color-scheme:light){table.board{background:#111;color:#ffcf5a}}
 [hidden]{display:none!important}
 @media (max-width:560px){main{padding:14px}.site-head{position:static}.mini{grid-template-columns:1fr}.bar-row{grid-template-columns:100px 1fr 32px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -140,5 +172,18 @@ $$('form[data-calc]').forEach(function(f){
   };
   f.addEventListener('input',run);f.addEventListener('submit',function(e){e.preventDefault()});run();
 });
+/* transit search: loads the index only when someone types */
+var ts=$('#transit-search');
+if(ts){var box=ts.q,list=$('#transit-results'),idx=null,loading=false;
+  var norm=function(s){return s.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'')};
+  var show=function(){var q=norm(box.value.trim());list.textContent='';if(!q||!idx)return;var parts=q.split(/\\s+/),hits=[];
+    for(var i=0;i<idx.length&&hits.length<25;i++){var e=idx[i],hay=norm(e.n+' '+e.c+' '+e.t);if(parts.every(function(p){return hay.indexOf(p)>=0}))hits.push(e)}
+    if(!hits.length){var li=document.createElement('li');li.textContent='Nothing found in the official data on this site.';list.appendChild(li);return}
+    hits.forEach(function(e){var li=document.createElement('li'),a=document.createElement('a'),sm=document.createElement('small');a.href=e.u;a.textContent=e.n;sm.textContent=' '+e.t+' · '+e.c;li.appendChild(a);li.appendChild(sm);list.appendChild(li)})};
+  var load=function(){if(idx||loading)return;loading=true;fetch('/transit/search.json').then(function(r){return r.json()}).then(function(d){idx=d;show()}).catch(function(){list.textContent='Search could not load. Browse the cities below.'})};
+  box.addEventListener('focus',load);box.addEventListener('input',function(){load();show()});
+  ts.addEventListener('submit',function(e){e.preventDefault()});
+  var q0=new URLSearchParams(location.search).get('q');if(q0){box.value=q0;load()}
+}
 })();
 `

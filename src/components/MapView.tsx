@@ -271,6 +271,86 @@ function attachKeyboardA11y(
   })
 }
 
+interface TransitMapLine {
+  name: string
+  operator: string
+  color: string | null
+  url: string
+  line: [number, number][]
+  stations: { name: string; at: [number, number]; url: string }[]
+}
+
+/**
+ * Lines that run today, from operators' official GTFS files (built into /transit/lines.json).
+ * Drawn solid with a light casing so they read apart from the projects' coloured, dashed lines,
+ * and only once the map is zoomed to city level.
+ */
+function TransitLines() {
+  const map = useMap()
+  const [lines, setLines] = useState<TransitMapLine[]>([])
+  const [zoom, setZoom] = useState(() => map.getZoom())
+  // Read the zoom after mount too: a city view can be fitted before this layer starts listening.
+  useEffect(() => {
+    const sync = () => setZoom(map.getZoom())
+    sync()
+    map.on('zoomend', sync)
+    return () => {
+      map.off('zoomend', sync)
+    }
+  }, [map])
+  useEffect(() => {
+    let live = true
+    fetch('/transit/lines.json')
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d: TransitMapLine[]) => live && setLines(Array.isArray(d) ? d : []))
+      .catch(() => undefined)
+    return () => {
+      live = false
+    }
+  }, [])
+  if (zoom < 8 || lines.length === 0) return null
+  return (
+    <Pane name="transit-today" style={{ zIndex: 420 }}>
+      {lines.map((l) => (
+        <Polyline
+          key={`${l.url}-casing`}
+          positions={l.line}
+          interactive={false}
+          pathOptions={{ color: '#ffffff', weight: 9, opacity: 0.85, lineCap: 'round', lineJoin: 'round' }}
+        />
+      ))}
+      {lines.map((l) => (
+        <Polyline
+          key={l.url}
+          positions={l.line}
+          pathOptions={{ color: l.color ?? '#1f8fff', weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round' }}
+          eventHandlers={{ click: () => window.location.assign(l.url) }}
+        >
+          <Tooltip sticky>
+            Aaj · running today: {l.name} ({l.operator}, official timetable)
+          </Tooltip>
+        </Polyline>
+      ))}
+      {zoom >= 10 &&
+        lines.flatMap((l) =>
+          l.stations.map((st) => (
+            <CircleMarker
+              key={`${l.url}-${st.url}`}
+              center={st.at}
+              radius={4}
+              pathOptions={{ color: l.color ?? '#1f8fff', weight: 2, fillColor: '#ffffff', fillOpacity: 1 }}
+              eventHandlers={{ click: () => window.location.assign(st.url) }}
+            >
+              <Tooltip direction="top" offset={[0, -4]}>
+                {st.name} station: timetable
+              </Tooltip>
+            </CircleMarker>
+          )),
+        )}
+    </Pane>
+  )
+}
+
 export function MapView({
   projects,
   selectedId,
@@ -394,6 +474,8 @@ export function MapView({
             />
           )
         })}
+
+        <TransitLines />
 
         {/* Wide invisible hit targets for thumb taps and keyboard Tab/Enter access */}
         {projects.map((project) => (

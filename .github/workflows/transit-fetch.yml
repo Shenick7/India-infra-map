@@ -1,0 +1,54 @@
+# Downloads the official transit feeds listed in src/data/transitSources.ts and stores the
+# untouched files and a manifest on the transit-raw branch (one commit, replaced each run).
+# The site build never runs here and nothing is deployed; compiling the data into the site
+# happens in a reviewed pull request (npm run transit:compile).
+name: Fetch official transit data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 0 * * 1' # Mondays 06:00 IST
+  push:
+    branches: [main, 'claude/bharatbuild-transit']
+    paths:
+      - src/data/transitSources.ts
+      - scripts/transit/fetch.ts
+      - scripts/transit/zip.ts
+      - .github/workflows/transit-fetch.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: transit-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Get the files fetched last time
+        run: |
+          mkdir -p raw
+          if git ls-remote --exit-code --heads origin transit-raw >/dev/null; then
+            git fetch --depth 1 origin transit-raw
+            git --work-tree=raw checkout FETCH_HEAD -- .
+            git reset -q
+          fi
+      - name: Fetch official feeds
+        run: node scripts/transit/fetch.ts raw
+      - name: Store on the transit-raw branch
+        run: |
+          cd raw
+          git init -q -b transit-raw
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          printf '%s\n' "# Official transit files" "" "Untouched files fetched by the Fetch official transit data workflow from the sources in src/data/transitSources.ts. Each feed keeps its operator's terms; see manifest.json and the Transit sources page." > README.md
+          git add -A
+          git commit -q -m "Official transit files fetched $(date -u +%Y-%m-%dT%H:%MZ) from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" transit-raw
