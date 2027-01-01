@@ -5,7 +5,7 @@ import { OG_SIZE, yearCardSvg } from '../lib/card'
 import { formatCountdown, getUpcomingCountdowns } from '../lib/countdown'
 import { shareTargets, yearShareText } from '../lib/share'
 import { shareImage } from '../lib/shareImage'
-import { summarizeYear, TIMELINE_MAX, TIMELINE_MIN } from '../lib/timeline'
+import { currentYearInIst, summarizeYear, TIMELINE_MAX, TIMELINE_MIN } from '../lib/timeline'
 
 interface TimeMachineProps {
   year: number | null
@@ -17,6 +17,7 @@ export function TimeMachine({ year, onChange, onSelectProject }: TimeMachineProp
   const [playing, setPlaying] = useState(false)
   const [saved, setSaved] = useState<string | null>(null)
   const [today] = useState(() => new Date())
+  const currentYear = Math.min(TIMELINE_MAX, Math.max(TIMELINE_MIN, currentYearInIst(today)))
   const countdowns = useMemo(() => getUpcomingCountdowns(PROJECTS, today, 4), [today])
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export function TimeMachine({ year, onChange, onSelectProject }: TimeMachineProp
 
   if (year === null) {
     return (
-      <button type="button" className="time-launch" onClick={() => onChange(TIMELINE_MIN)}>
+      <button type="button" className="time-launch" onClick={() => onChange(currentYear)}>
         <span aria-hidden="true">◷</span> Time machine
       </button>
     )
@@ -62,7 +63,7 @@ export function TimeMachine({ year, onChange, onSelectProject }: TimeMachineProp
       <div className="time-top">
         <strong>
           India by {year}
-          {year === TIMELINE_MIN ? ' (now)' : ''}
+          {year === currentYear ? ' (now)' : ''}
         </strong>
         <button
           type="button"
@@ -87,7 +88,7 @@ export function TimeMachine({ year, onChange, onSelectProject }: TimeMachineProp
           className="icon-btn play"
           aria-label={playing ? 'Pause' : 'Play years'}
           onClick={() => {
-            if (!playing && year >= TIMELINE_MAX) onChange(TIMELINE_MIN)
+            if (!playing && year >= TIMELINE_MAX) onChange(currentYear)
             setPlaying((p) => !p)
           }}
         >

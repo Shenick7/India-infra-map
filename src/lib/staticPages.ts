@@ -44,6 +44,8 @@ import { SITE_URL, projectPath, sizeLabel, typeLabel } from './share'
 import { REPO_URL } from './text'
 import { TRANSIT_FEEDS, TRANSIT_GAPS } from '../data/transitSources'
 import { projectCountdownSection } from './openingCountdown'
+import { LANG_NAME, LANG_TAG, SIGNATURE, TRANSLATED_LANGS, TRANSLATED_NAV, splitLangPath, t, translatedPath, type Lang } from './i18n'
+import { followButton } from './follow'
 
 export const esc = escapeAttr
 
@@ -76,10 +78,11 @@ export function statePath(state: string): string {
   return `/states/${slugify(state)}`
 }
 
-const NAV: Array<[string, string]> = [
+export const NAV: Array<[string, string]> = [
   ['/', 'Map'],
   ['/projects', 'Projects'],
   ['/transit', 'Transit'],
+  ['/highways', 'Highways'],
   ['/compare', 'Compare'],
   ['/kya-badla', 'Kya badla'],
   ['/vande-bharat', 'Trains'],
@@ -89,7 +92,10 @@ const NAV: Array<[string, string]> = [
   ['/timeline', 'Timeline'],
   ['/countdown', 'Countdown'],
   ['/accountability', 'Delays & costs'],
+  ['/quiz', 'Quiz'],
+  ['/embed', 'Embed'],
   ['/data', 'Data & sources'],
+  ['/search', 'Search'],
 ]
 
 function statusClass(status: Status): string {
@@ -129,18 +135,53 @@ interface LayoutOptions {
   body: string
   /** Extra JSON for the shared script, embedded as application/json. */
   data?: unknown
+  /** Page language; translated pages live under /hi/... (see i18n.ts). */
+  lang?: Lang
 }
 
-export function layout({ meta, active, body, data }: LayoutOptions): string {
-  const nav = NAV.map(
+/** hreflang links between an English page and its translations, where they exist. */
+function alternateLinks(enPath: string): string {
+  const others = TRANSLATED_LANGS.map((l) => [l, translatedPath(enPath, l)] as const).filter(([, path]) => path)
+  if (others.length === 0) return ''
+  const link = (tag: string, path: string) => `<link rel="alternate" hreflang="${tag}" href="${SITE_URL}${path === '/' ? '/' : path}" />`
+  return [link(LANG_TAG.en, enPath), ...others.map(([l, path]) => link(LANG_TAG[l], path!)), link('x-default', enPath)].join('\n    ')
+}
+
+/** Header link to the same page in the other language (the Hindi hub where a page has no translation yet). */
+function langSwitch(lang: Lang, enPath: string): string {
+  if (lang !== 'en') return `<a class="lang-switch" href="${enPath}" hreflang="en" lang="en">${LANG_NAME.en}</a>`
+  return TRANSLATED_LANGS.map(
+    (l) => `<a class="lang-switch" href="${translatedPath(enPath, l) ?? `/${l}`}" hreflang="${LANG_TAG[l]}" lang="${LANG_TAG[l]}">${LANG_NAME[l]}</a>`,
+  ).join('')
+}
+
+export function layout({ meta, active, body, data, lang = 'en' }: LayoutOptions): string {
+  const { enPath } = splitLangPath(meta.path)
+  const navItems: Array<[string, string]> =
+    lang === 'en'
+      ? NAV
+      : TRANSLATED_NAV.map(([href, label]) => [translatedPath(href, lang) ?? href, label[lang]])
+  const nav = navItems.map(
     ([href, label]) =>
       `<a href="${href}"${href === active ? ' aria-current="page"' : ''}>${esc(label)}</a>`,
   ).join('')
+  const note =
+    lang === 'en'
+      ? ''
+      : `<p class="i18n-note" role="note">${t('notCheckedNote', lang)} ${t('notCheckedMore', lang)} <a href="${enPath}" hreflang="en" lang="en">${t('englishPage', lang)}</a></p>`
+  const footer =
+    lang === 'en'
+      ? `<p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
+      <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Targets are not guarantees; map lines are indicative.</p>
+      <p><a href="/app">Install the app</a> · <a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="/follow">Projects you follow</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>`
+      : `<p class="motto"><b lang="hi-Latn">Aaj aur kal, ek jagah.</b> ${t('mottoLine', lang)}</p>
+      <p><span lang="en">Bharat Build — ${SIGNATURE}</span>. ${t('footChecked', lang)} ${esc(formatDate(DATA_AS_OF))}। ${t('footTargets', lang)}</p>
+      <p><a href="${translatedPath('/data', lang)}">${t('footHow', lang)}</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">${t('footReport', lang)}</a></p>`
   const json = data
     ? `<script type="application/json" id="bb-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
     : ''
   return `<!doctype html>
-<html lang="en-IN">
+<html lang="${LANG_TAG[lang]}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -148,20 +189,25 @@ export function layout({ meta, active, body, data }: LayoutOptions): string {
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/static.css" />
     ${renderHead(meta)}
+    ${alternateLinks(enPath)}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">${t('skip', lang)}</a>
     <header class="site-head">
       <a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span><b>Bharat Build</b><small>A Shenick Jain Product</small></span></a>
-      <nav aria-label="Main">${nav}</nav>
+      <nav aria-label="Main">${nav}${langSwitch(lang, enPath)}</nav>${
+        active === '/search' || lang !== 'en'
+          ? ''
+          : `
+      <form class="head-search" role="search" action="/search" method="get"><label class="sr-only" for="head-q">Search Bharat Build</label><input type="search" id="head-q" name="q" placeholder="Search everything" autocomplete="off" /></form>`
+      }
     </header>
-    <main id="main">${body}</main>
+    <main id="main">${note}${body}</main>
     <footer class="site-foot">
-      <p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
-      <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Targets are not guarantees; map lines are indicative.</p>
-      <p><a href="/data">How the data is checked</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
+      ${footer}
     </footer>
     ${json}
     <script src="/static.js" defer></script>
@@ -360,7 +406,7 @@ export function projectPage(project: Project): string {
         <p class="badges">${categoryBadge(project.category)} ${statusBadge(project.status)} ${confidenceBadge(record)}</p>
         <h1>${esc(project.name)}</h1>
         <p class="lede">${esc(typeLabel(project))} · ${esc(STAGE_LABEL[record.stage])} · ${esc(record.authority)}</p>
-        <p class="actions"><a class="btn" href="${projectPath(project)}">View on the map</a> <a class="btn ghost" href="#sources">Sources</a></p>
+        <p class="actions"><a class="btn" href="${projectPath(project)}">View on the map</a> <a class="btn ghost" href="#sources">Sources</a> ${followButton(project)}</p>
       </header>
       <section aria-labelledby="facts-h"><h2 id="facts-h">Key facts</h2>
         <dl class="facts">

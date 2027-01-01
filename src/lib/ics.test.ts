@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { PROJECTS } from '../data/projects'
 import { UPCOMING_MILESTONES } from './countdown'
 import { buildIcs, foldLine, icsEscape, milestoneFor } from './ics'
+import { SITE_URL } from './site'
 
 const NOW = new Date('2026-12-25T18:00:00Z')
 
@@ -28,7 +29,7 @@ describe('buildIcs', () => {
   it('says it is a target, not a confirmed date, and links back', () => {
     const unfolded = ics.replace(/\r\n /g, '')
     expect(unfolded).toContain('not a confirmed opening date')
-    expect(unfolded).toContain('URL:https://bharatbuild.darshancalendar.workers.dev/p/mahsr')
+    expect(unfolded).toContain(`URL:${SITE_URL}/p/mahsr`)
   })
 
   it('keeps every line within 75 octets', () => {

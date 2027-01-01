@@ -41,6 +41,6 @@ describe('From -> To trip checker', () => {
     expect(text).toContain('Delhi-NCR → Dehradun')
     expect(text).toContain('Delhi–Dehradun Expressway')
     expect(text).toContain('on Bharat Build')
-    expect(text).toContain('https://bharatbuild.darshancalendar.workers.dev')
+    expect(text).toContain('https://bharatbuild.pages.dev')
   })
 })
