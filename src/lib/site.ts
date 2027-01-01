@@ -1,5 +1,5 @@
 /** Live origin for Bharat Build. Canonical, Open Graph, sitemap, share and calendar URLs all use this. */
-export const SITE_URL = 'https://bharatbuild.pages.dev'
+export const SITE_URL = 'https://bharatbuild-site.pages.dev'
 
 /** Google Search Console verification tokens that must stay on the homepage. */
 export const GOOGLE_SITE_VERIFICATION = [
