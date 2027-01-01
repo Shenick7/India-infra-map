@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bharat Build//Opening reminders//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mahsr-20271231@bharatbuild-in.vercel.app
+DTSTAMP:20270101T004407Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:MAHSR Bullet Train: First bullet train section (Gujarat) (Dec 2027 
+ target (reported))
+DESCRIPTION:Dec 2027 target (reported) for Mumbai–Ahmedabad High-Speed Ra
+ il – First bullet train section (Gujarat). This is an announced target\,
+  not a confirmed opening date\; it can move. Check the latest status: http
+ s://bharatbuild.darshancalendar.workers.dev/p/mahsr
+URL:https://bharatbuild.darshancalendar.workers.dev/p/mahsr
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:MAHSR Bullet Train: First bullet train section (Gujarat) (Dec 2
+ 027 target (reported))
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
