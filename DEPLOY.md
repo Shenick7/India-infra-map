@@ -1,10 +1,12 @@
 # Deploying Bharat Build
 
-Live site: https://bharatbuild.pages.dev
+Live site: https://bharatbuild-site.pages.dev
 
-Cloudflare Pages project: `bharatbuild` (Direct Upload, account `2c09708b315616e0b113846bc6242868`).
+Cloudflare Pages project: `bharatbuild-site`, linked to this GitHub repo (production branch `main`, build `npm run build`, output `dist`). Every merge to `main` goes live by itself; pull requests get preview builds.
 
-The previous address `https://bharatbuild.darshancalendar.workers.dev` 301-redirects to the Pages origin. Do not put that workers.dev host, or any other old origin, back into canonicals, Open Graph tags, the sitemap, robots.txt, JSON-LD, share text or calendar files. The single origin lives in `src/lib/site.ts` (`SITE_URL`).
+The older Direct Upload project `bharatbuild` (https://bharatbuild.pages.dev) is kept as a fallback and is no longer updated.
+
+The previous address `https://bharatbuild.darshancalendar.workers.dev` 301-redirects to a Pages origin. Do not put that workers.dev host, the older `bharatbuild.pages.dev`, or any other old origin, back into canonicals, Open Graph tags, the sitemap, robots.txt, JSON-LD, share text or calendar files. The single origin lives in `src/lib/site.ts` (`SITE_URL`).
 
 ## Build output
 
@@ -13,7 +15,7 @@ npm install
 npm run build
 ```
 
-Upload the `dist/` folder. It must include:
+The `dist/` folder must include:
 
 - `_headers` — security headers, CSP, and cache rules
 - `_redirects` — 301s from duplicate `/index.html` URLs to the clean paths

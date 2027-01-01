@@ -30,7 +30,7 @@ A free, zero-login map and directory of India’s major infrastructure: expressw
 
 Static client-side React + Leaflet. Basemap tiles come from Esri World Dark Gray Canvas and need no API key. Project facts are a curated public dataset checked on 25 Dec 2026; each project lists its sources.
 
-The live site is https://bharatbuild.pages.dev (Cloudflare Pages project `bharatbuild`). See [DEPLOY.md](DEPLOY.md) for the origin, verification tags, and the `_headers` / `_redirects` files that every upload must keep.
+The live site is https://bharatbuild-site.pages.dev (Cloudflare Pages project `bharatbuild-site`, built from GitHub on every merge to main). See [DEPLOY.md](DEPLOY.md) for the origin, verification tags, and the `_headers` / `_redirects` files that every upload must keep.
 
 `npm run build` also runs `scripts/prerender.ts`, which writes static share pages (`dist/p/*.html`, `dist/city/*.html`), preview images (`dist/og/**`), `sitemap.xml`, `robots.txt`, `_headers`, `_redirects` and `404.html`. Images are rendered at build time with resvg and the bundled Inter font (SIL OFL). Nothing runs on a server.
 
