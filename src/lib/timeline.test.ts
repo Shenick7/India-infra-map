@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { PROJECTS } from '../data/projects'
-import { stateInYear, summarizeYear, TIMELINE_MAX, TIMELINE_MIN } from './timeline'
+import { currentYearInIst, stateInYear, summarizeYear, TIMELINE_MAX, TIMELINE_MIN } from './timeline'
 import { buildRoute, parseRoute } from './route'
 
 const get = (id: string) => PROJECTS.find((p) => p.id === id)!
 
 describe('time machine', () => {
+  it('uses the calendar year in Asia/Kolkata and keeps 2026 as history', () => {
+    expect(currentYearInIst(new Date('2026-12-31T18:29:00Z'))).toBe(2026)
+    expect(currentYearInIst(new Date('2026-12-31T18:30:00Z'))).toBe(2027)
+    expect(currentYearInIst(new Date('2027-01-01T04:16:00Z'))).toBe(2027)
+    expect(TIMELINE_MIN).toBe(2026)
+    expect(TIMELINE_MIN).toBeLessThan(currentYearInIst(new Date('2027-01-01T00:00:00Z')))
+  })
+
   it('keeps operational projects open in every year', () => {
     for (let y = TIMELINE_MIN; y <= TIMELINE_MAX; y += 1) {
       expect(stateInYear(get('ganga-expressway'), y)).toBe('open')
@@ -41,6 +49,8 @@ describe('routes', () => {
     expect(parseRoute('/p/mahsr', '')).toEqual({ projectId: 'mahsr', cityId: null, year: null })
     expect(parseRoute('/p/mahsr/', '')).toEqual({ projectId: 'mahsr', cityId: null, year: null })
     expect(parseRoute('/city/ambur', '?year=2028')).toEqual({ projectId: null, cityId: 'ambur', year: 2028 })
+    expect(parseRoute('/', '?year=2026')).toEqual({ projectId: null, cityId: null, year: 2026 })
+    expect(parseRoute('/', '?year=2027')).toEqual({ projectId: null, cityId: null, year: 2027 })
   })
 
   it('ignores unknown ids and out-of-range years', () => {

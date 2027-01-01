@@ -3,8 +3,8 @@
  * project and city link shows its own title and picture on WhatsApp, X and Google.
  * Output is plain static files: nothing runs on the server.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { join, relative, resolve } from 'node:path'
 import { Resvg } from '@resvg/resvg-js'
 import { CITIES } from '../src/data/cities'
 import { PROJECTS } from '../src/data/projects'
@@ -13,9 +13,11 @@ import { projectsNearCity } from '../src/lib/filters'
 import { slugify } from '../src/lib/insights'
 import { buildIcs, icsPath, milestoneFor } from '../src/lib/ics'
 import { applyHead, cityMeta, HOME_META, projectMeta, robotsTxt, sitemapXml } from '../src/lib/pages'
+import { GOOGLE_SITE_VERIFICATION } from '../src/lib/site'
 import { STATIC_CSS, STATIC_JS } from '../src/lib/staticAssets'
 import { LEADERBOARD_CSS, leaderboardPage, leaderboardPath } from '../src/lib/leaderboard'
 import { COUNTDOWN_CSS, COUNTDOWN_JS, countdownPage, countdownPath } from '../src/lib/openingCountdown'
+import { INSTALL_CSS, INSTALL_JS, appPage, appPath, offlinePage, offlinePath, serviceWorkerJs } from '../src/lib/installApp'
 import { KYA_BADLA_CSS, kyaBadlaPages, latestEdition, whatsappText, whatsappTextPath } from '../src/lib/kyaBadla'
 import { VANDE_BHARAT_CSS, vandeBharatPage, vandeBharatPath } from '../src/lib/vandeBharatPage'
 import { BUDGET_CSS, budgetPage, budgetPath } from '../src/lib/budget'
@@ -44,12 +46,47 @@ const fontFiles = readdirSync(fontDir)
   .filter((name) => name.endsWith('.otf') || name.endsWith('.ttf'))
   .map((name) => join(fontDir, name))
 
+/** 301 every duplicate `.../index.html` URL to the clean path Cloudflare Pages serves. */
+function writePagesRedirects(distDir: string) {
+  const lines = [
+    '# Preserve aliases for duplicate HTML files so Bharat Build URLs stay without trailing slashes.',
+    '/index.html / 301',
+  ]
+  const walk = (dir: string) => {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name)
+      if (statSync(full).isDirectory()) {
+        walk(full)
+        continue
+      }
+      if (name !== 'index.html') continue
+      const rel = relative(distDir, full).replaceAll('\\', '/')
+      if (rel === 'index.html') continue
+      const clean = `/${rel.slice(0, -'/index.html'.length)}`
+      lines.push(`/${rel} ${clean} 301`)
+    }
+  }
+  walk(distDir)
+  const [header, home, ...rest] = lines
+  rest.sort()
+  writeFileSync(join(distDir, '_redirects'), `${[header, home, ...rest].join('\n')}\n`)
+}
+
 function png(svg: string, file: string) {
   const image = new Resvg(svg, {
     fitTo: { mode: 'width', value: OG_SIZE.width },
     font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Inter' },
   }).render()
   writeFileSync(file, image.asPng())
+}
+
+const headersSrc = join(root, 'public', '_headers')
+if (!existsSync(headersSrc)) throw new Error('public/_headers is missing')
+copyFileSync(headersSrc, join(dist, '_headers'))
+if (!existsSync(join(dist, '404.html'))) {
+  const notFound = join(root, 'public', '404.html')
+  if (!existsSync(notFound)) throw new Error('public/404.html is missing')
+  copyFileSync(notFound, join(dist, '404.html'))
 }
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
@@ -66,7 +103,13 @@ function withFallback(html: string, fallback: string): string {
   return html.replace(marker, `<div id="root">${fallback}</div>`)
 }
 
-writeFileSync(join(dist, 'index.html'), withFallback(applyHead(template, HOME_META), mapFallback(PROJECTS)))
+const homeHtml = withFallback(applyHead(template, HOME_META), mapFallback(PROJECTS))
+for (const token of GOOGLE_SITE_VERIFICATION) {
+  if (!homeHtml.includes(`google-site-verification" content="${token}"`)) {
+    throw new Error(`Homepage is missing Google verification tag ${token}`)
+  }
+}
+writeFileSync(join(dist, 'index.html'), homeHtml)
 png(homeCardSvg(PROJECTS, OG_SIZE), join(dist, 'og', 'home.png'))
 
 let reminders = 0
@@ -98,8 +141,11 @@ for (const city of CITIES) {
 // Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
 mkdirSync(join(dist, 'projects'), { recursive: true })
 mkdirSync(join(dist, 'states'), { recursive: true })
-writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + SEARCH_CSS)
-writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS + SEARCH_JS)
+writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS + SEARCH_CSS)
+writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS + INSTALL_JS + SEARCH_JS)
+writeFileSync(join(dist, 'sw.js'), serviceWorkerJs())
+writeFileSync(join(dist, `${appPath.slice(1)}.html`), appPage())
+writeFileSync(join(dist, `${offlinePath.slice(1)}.html`), offlinePage())
 writeFileSync(join(dist, 'projects.html'), directoryPage(PROJECTS))
 for (const project of PROJECTS) {
   writeFileSync(join(dist, 'projects', `${project.id}.html`), projectPage(project))
@@ -172,11 +218,12 @@ const searchCounts = countByKind(searchIndex)
 
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, searchPath, ...cPages.map((p) => p.path)]),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, appPath, searchPath, ...cPages.map((p) => p.path)]),
 )
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
+writePagesRedirects(dist)
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), ${cPages.length} city comparison pages, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), ${cPages.length} city comparison pages, sitemap and robots.txt`,
 )
