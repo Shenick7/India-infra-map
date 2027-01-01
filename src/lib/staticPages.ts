@@ -44,6 +44,7 @@ import { SITE_URL, projectPath, sizeLabel, typeLabel } from './share'
 import { REPO_URL } from './text'
 import { TRANSIT_FEEDS, TRANSIT_GAPS } from '../data/transitSources'
 import { projectCountdownSection } from './openingCountdown'
+import { followButton } from './follow'
 
 export const esc = escapeAttr
 
@@ -171,7 +172,7 @@ export function layout({ meta, active, body, data }: LayoutOptions): string {
     <footer class="site-foot">
       <p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
       <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Targets are not guarantees; map lines are indicative.</p>
-      <p><a href="/app">Install the app</a> · <a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
+      <p><a href="/app">Install the app</a> · <a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="/follow">Projects you follow</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
     </footer>
     ${json}
     <script src="/static.js" defer></script>
@@ -370,7 +371,7 @@ export function projectPage(project: Project): string {
         <p class="badges">${categoryBadge(project.category)} ${statusBadge(project.status)} ${confidenceBadge(record)}</p>
         <h1>${esc(project.name)}</h1>
         <p class="lede">${esc(typeLabel(project))} · ${esc(STAGE_LABEL[record.stage])} · ${esc(record.authority)}</p>
-        <p class="actions"><a class="btn" href="${projectPath(project)}">View on the map</a> <a class="btn ghost" href="#sources">Sources</a></p>
+        <p class="actions"><a class="btn" href="${projectPath(project)}">View on the map</a> <a class="btn ghost" href="#sources">Sources</a> ${followButton(project)}</p>
       </header>
       <section aria-labelledby="facts-h"><h2 id="facts-h">Key facts</h2>
         <dl class="facts">
