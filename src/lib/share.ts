@@ -1,9 +1,10 @@
 import type { City, Project } from '../data/types'
 import { CATEGORY_META } from '../data/types'
 import { formatHours, hasTimeComparison, savesLabel } from './filters'
+import { SITE_URL } from './site'
 import { summarizeYear } from './timeline'
 
-export const SITE_URL = 'https://bharatbuild.darshancalendar.workers.dev'
+export { SITE_URL }
 export const CREDIT = 'Bharat Build — A Shenick Jain Product'
 
 export function projectPath(project: Pick<Project, 'id'>): string {

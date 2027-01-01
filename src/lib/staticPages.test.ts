@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { PROJECTS } from '../data/projects'
-import { sitemapXml } from './pages'
 import { CITIES } from '../data/cities'
+import { PROJECTS } from '../data/projects'
+import { applyHead, HOME_META, sitemapXml } from './pages'
+import { GOOGLE_SITE_VERIFICATION, SITE_URL } from './site'
 import {
   accountabilityPage,
   cityMapFallback,
@@ -38,7 +39,7 @@ describe('static pages', () => {
   it('lists every project in the directory with a link to its page', () => {
     const html = directoryPage(PROJECTS)
     for (const p of PROJECTS) expect(html).toContain(`href="/projects/${p.id}"`)
-    expect(html).toContain('<link rel="canonical" href="https://bharatbuild.darshancalendar.workers.dev/projects" />')
+    expect(html).toContain(`<link rel="canonical" href="${SITE_URL}/projects" />`)
     expect(html).toContain('never sent or stored')
   })
 
@@ -115,10 +116,26 @@ describe('static pages', () => {
 
   it('puts static pages in the sitemap and leaves out map deep links', () => {
     const xml = sitemapXml(PROJECTS, staticPaths(PROJECTS))
-    expect(xml).toContain('<loc>https://bharatbuild.darshancalendar.workers.dev/projects/mahsr</loc>')
-    expect(xml).toContain('<loc>https://bharatbuild.darshancalendar.workers.dev/states/tamil-nadu</loc>')
+    expect(xml).toContain(`<loc>${SITE_URL}/projects/mahsr</loc>`)
+    expect(xml).toContain(`<loc>${SITE_URL}/states/tamil-nadu</loc>`)
     expect(xml).not.toContain('/p/mahsr')
     const locs = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1])
     expect(new Set(locs).size).toBe(locs.length)
+  })
+
+  it('keeps both Google verification tags and the Pages origin on the homepage', () => {
+    const template = `<!doctype html><html><head>
+    <meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION[0]}" />
+    <meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION[1]}" />
+    <!-- seo:start -->
+    <!-- seo:end -->
+    </head></html>`
+    const html = applyHead(template, HOME_META)
+    for (const token of GOOGLE_SITE_VERIFICATION) {
+      expect(html).toContain(`<meta name="google-site-verification" content="${token}" />`)
+    }
+    expect(html).toContain(`<link rel="canonical" href="${SITE_URL}/" />`)
+    expect(html).not.toContain('darshancalendar')
+    expect(html).not.toContain('workers.dev')
   })
 })
