@@ -23,6 +23,8 @@ import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
 import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
 import { comparePages } from '../src/lib/comparePages'
+import { STATION_KE_PAAS_CSS, stationKePaasPages } from '../src/lib/stationKePaas'
+import type { StationNearbyFile } from '../src/data/stationNearbyRules'
 import {
   accountabilityPage,
   dataPage,
@@ -97,7 +99,7 @@ for (const city of CITIES) {
 // Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
 mkdirSync(join(dist, 'projects'), { recursive: true })
 mkdirSync(join(dist, 'states'), { recursive: true })
-writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS)
+writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + STATION_KE_PAAS_CSS)
 writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS)
 writeFileSync(join(dist, 'projects.html'), directoryPage(PROJECTS))
 for (const project of PROJECTS) {
@@ -126,7 +128,9 @@ const feeds: LoadedFeed[] = TRANSIT_FEEDS.flatMap((source) => {
 })
 // The date in India decides whether a timetable is shown as old.
 const today = new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10)
-const tPages = transitPages(feeds, today)
+// Station ke paas: places near metro stations, trimmed from OpenStreetMap (src/data/stationNearby.json, ODbL).
+const nearby = JSON.parse(readFileSync(join(root, 'src', 'data', 'stationNearby.json'), 'utf8')) as StationNearbyFile
+const tPages = transitPages(feeds, today, new Set(nearby.cities.map((c) => c.id)))
 for (const page of tPages) {
   const file = join(dist, `${page.path.slice(1)}.html`)
   mkdirSync(join(file, '..'), { recursive: true })
@@ -159,13 +163,20 @@ for (const page of cPages) {
   writeFileSync(file, page.html)
 }
 
+const skpPages = stationKePaasPages(nearby)
+for (const page of skpPages) {
+  const file = join(dist, `${page.path.slice(1)}.html`)
+  mkdirSync(join(file, '..'), { recursive: true })
+  writeFileSync(file, page.html)
+}
+
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, ...cPages.map((p) => p.path)]),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, ...cPages.map((p) => p.path), ...skpPages.map((p) => p.path)]),
 )
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, ${cPages.length} city comparison pages, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, ${cPages.length} city comparison pages, ${skpPages.length} Station ke paas pages, sitemap and robots.txt`,
 )
