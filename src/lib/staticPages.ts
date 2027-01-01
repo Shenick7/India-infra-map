@@ -85,6 +85,7 @@ export const NAV: Array<[string, string]> = [
   ['/transit', 'Transit'],
   ['/highways', 'Highways'],
   ['/compare', 'Compare'],
+  ['/pincode', 'Pin code'],
   ['/kya-badla', 'Kya badla'],
   ['/vande-bharat', 'Trains'],
   ['/airports', 'Airports'],

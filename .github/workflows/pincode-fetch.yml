@@ -1,0 +1,44 @@
+name: Fetch India Post pin codes
+
+# Downloads the All India Pincode Directory from data.gov.in with the owner's own API key
+# (repository secret DATA_GOV_IN_API_KEY) and commits src/data/pincodes.json. The key is only
+# passed to the fetch script as an environment variable; it is never printed or saved.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/bharatbuild-pincode]
+    paths:
+      - scripts/pincode/fetch-pincodes.mjs
+      - .github/workflows/pincode-fetch.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pincode-fetch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download pin codes
+        env:
+          DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+        run: node scripts/pincode/fetch-pincodes.mjs
+      - name: Commit the file if it changed
+        run: |
+          if git diff --quiet -- src/data/pincodes.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/pincodes.json
+          git commit -m "Pin codes: refresh from India Post's directory on data.gov.in"
+          git push
