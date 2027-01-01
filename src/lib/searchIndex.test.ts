@@ -1,3 +1,4 @@
+import { comparePath } from './comparePages'
 import { describe, expect, it } from 'vitest'
 import { CITIES } from '../data/cities'
 import { PROJECTS } from '../data/projects'
@@ -34,6 +35,7 @@ function writtenPaths(): Set<string> {
     vandeBharatPath,
     budgetPath,
     searchPath,
+    comparePath,
   ])
 }
 

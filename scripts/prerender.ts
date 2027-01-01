@@ -23,6 +23,7 @@ import { SEARCH_CSS, SEARCH_JS, buildSearchIndex, countByKind, searchIndexPath, 
 import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
 import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
+import { comparePages } from '../src/lib/comparePages'
 import {
   accountabilityPage,
   dataPage,
@@ -151,6 +152,14 @@ writeFileSync(join(dist, `${vandeBharatPath.slice(1)}.html`), vandeBharatPage())
 // Budget special: Union Budget figures for infrastructure (src/data/budget.ts).
 writeFileSync(join(dist, 'budget.html'), budgetPage(today))
 
+// Shehar vs shehar: one page per pair of cities.
+const cPages = comparePages(feeds)
+for (const page of cPages) {
+  const file = join(dist, `${page.path.slice(1)}.html`)
+  mkdirSync(join(file, '..'), { recursive: true })
+  writeFileSync(file, page.html)
+}
+
 // Search everything: one index over the site's own data, every link checked against the files written above.
 const searchIndex = buildSearchIndex({ projects: PROJECTS, transit: transitSearchIndex(feeds) })
 writeFileSync(join(dist, `${searchPath.slice(1)}.html`), searchPage(searchIndex))
@@ -161,10 +170,13 @@ if (missing.length) throw new Error(`Search links to pages the build did not wri
 writeFileSync(join(dist, searchIndexPath.slice(1)), JSON.stringify(searchIndex))
 const searchCounts = countByKind(searchIndex)
 
-writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, searchPath]))
+writeFileSync(
+  join(dist, 'sitemap.xml'),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, searchPath, ...cPages.map((p) => p.path)]),
+)
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), ${cPages.length} city comparison pages, sitemap and robots.txt`,
 )
