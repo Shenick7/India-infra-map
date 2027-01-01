@@ -76,7 +76,7 @@ export function statePath(state: string): string {
   return `/states/${slugify(state)}`
 }
 
-const NAV: Array<[string, string]> = [
+export const NAV: Array<[string, string]> = [
   ['/', 'Map'],
   ['/projects', 'Projects'],
   ['/transit', 'Transit'],
@@ -90,7 +90,10 @@ const NAV: Array<[string, string]> = [
   ['/timeline', 'Timeline'],
   ['/countdown', 'Countdown'],
   ['/accountability', 'Delays & costs'],
+  ['/quiz', 'Quiz'],
+  ['/embed', 'Embed'],
   ['/data', 'Data & sources'],
+  ['/search', 'Search'],
 ]
 
 function statusClass(status: Status): string {
@@ -149,6 +152,7 @@ export function layout({ meta, active, body, data }: LayoutOptions): string {
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/static.css" />
     ${renderHead(meta)}
   </head>
@@ -156,13 +160,18 @@ export function layout({ meta, active, body, data }: LayoutOptions): string {
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span><b>Bharat Build</b><small>A Shenick Jain Product</small></span></a>
-      <nav aria-label="Main">${nav}</nav>
+      <nav aria-label="Main">${nav}</nav>${
+        active === '/search'
+          ? ''
+          : `
+      <form class="head-search" role="search" action="/search" method="get"><label class="sr-only" for="head-q">Search Bharat Build</label><input type="search" id="head-q" name="q" placeholder="Search everything" autocomplete="off" /></form>`
+      }
     </header>
     <main id="main">${body}</main>
     <footer class="site-foot">
       <p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
       <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Targets are not guarantees; map lines are indicative.</p>
-      <p><a href="/data">How the data is checked</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
+      <p><a href="/app">Install the app</a> · <a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
     </footer>
     ${json}
     <script src="/static.js" defer></script>

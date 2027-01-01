@@ -1,6 +1,16 @@
 import type { Project } from '../data/types'
 
-/** The slider starts at the current year: the dataset has no reliable first-opening dates for earlier years. */
+const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000
+
+/** Calendar year in Asia/Kolkata (IST, UTC+5:30). */
+export function currentYearInIst(now: Date = new Date()): number {
+  return new Date(now.getTime() + IST_OFFSET_MS).getUTCFullYear()
+}
+
+/**
+ * The slider starts at 2026 so that year stays available as history.
+ * The year labelled "(now)" is computed from today's date in India.
+ */
 export const TIMELINE_MIN = 2026
 export const TIMELINE_MAX = 2030
 
