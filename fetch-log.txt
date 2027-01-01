@@ -1,0 +1,31 @@
+200 281153 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b3233714d5d0.pdf
+  traffic/Nov2026-Traffic-News-Summary.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b3233714d5d0.pdf
+200 183681 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b3233a9a559c.pdf
+  traffic/Nov2026-Annexure-I-Airport-Category-wise-Traffic.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b3233a9a559c.pdf
+200 503249 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b3233babccee.pdf
+  traffic/Nov2026-Annexure-II-Aircraft-Movement.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b3233babccee.pdf
+200 501889 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b3233e64f7ef.pdf
+  traffic/Nov2026-Annexure-III-Passengers.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b3233e64f7ef.pdf
+200 496273 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b3233f9a0f73.pdf
+  traffic/Nov2026-Annexure-IV-Freight.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b3233f9a0f73.pdf
+200 159417 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b323410d93dd.pdf
+  traffic/Nov2026-Annexure-V-Region-Wise-Trends-and-Share-.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b323410d93dd.pdf
+200 237857 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b32342695bba.pdf
+  traffic/Nov2026-Annexure-VI-State-Union-Territory-Traffi.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b32342695bba.pdf
+200 1148413 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b0963e3bb131.pdf
+  traffic/Oct2026-Traffic-News-Summary.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b0963e3bb131.pdf
+200 184853 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b096440b424d.pdf
+  traffic/Oct2026-Annexure-I-Airport-Category-wise-Traffic.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b096440b424d.pdf
+200 502645 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b0964c023576.pdf
+  traffic/Oct2026-Annexure-II-Aircraft-Movement.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b0964c023576.pdf
+200 499970 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b09650c56377.pdf
+  traffic/Oct2026-Annexure-III-Passengers.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b09650c56377.pdf
+200 495993 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b096576d76d5.pdf
+  traffic/Oct2026-Annexure-IV-Freight.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b096576d76d5.pdf
+200 162304 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b0965c2739ba.pdf
+  traffic/Oct2026-Annexure-V-Region-Wise-Trends-and-Share-.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b0965c2739ba.pdf
+200 237466 application/pdf https://aaimgmt.aai.aero.in/files/traffic-news/en_6b0965f186b56.pdf
+  traffic/Oct2026-Annexure-VI-State-Union-Territory-Traffi.pdf <- https://aaimgmt.aai.aero.in/files/traffic-news/en_6b0965f186b56.pdf
+200 502645 https://www.aai.aero/sites/default/files/traffic-news/Oct2k26Annex2.pdf
+200 499970 https://www.aai.aero/sites/default/files/traffic-news/Oct2k26Annex3.pdf
+200 495993 https://www.aai.aero/sites/default/files/traffic-news/Oct2k26Annex4.pdf
