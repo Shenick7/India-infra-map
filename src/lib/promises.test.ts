@@ -57,6 +57,6 @@ describe('data', () => {
     const rows = promiseRows(PROJECTS)
     expect(rows.length).toBe(PROMISES.length)
     for (let i = 1; i < rows.length; i++) expect(rows[i - 1].months).toBeGreaterThanOrEqual(rows[i].months)
-    expect(formatDelaysShareText(rows, 'https://bharatbuild.darshancalendar.workers.dev/')).toContain('https://bharatbuild.darshancalendar.workers.dev/')
+    expect(formatDelaysShareText(rows, 'https://bharatbuild.pages.dev/')).toContain('https://bharatbuild.pages.dev/')
   })
 })
