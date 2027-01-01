@@ -11,7 +11,7 @@ import {
   matchesYear,
   projectsNearCity,
 } from './filters'
-import { formatShareText } from './share'
+import { formatShareText, SITE_URL } from './share'
 
 describe('city proximity filter', () => {
   it('returns Bengaluru projects ranked by hours saved', () => {
@@ -95,7 +95,7 @@ describe('share formatter', () => {
     const text = formatShareText(project!)
     expect(text).toContain('Bengaluru–Chennai Expressway')
     expect(text).toContain('6h 30m → 3h · Saves ~3h 30m (est.)')
-    expect(text).toContain('https://bharatbuild.pages.dev/p/bengaluru-chennai-expressway')
+    expect(text).toContain(`${SITE_URL}/p/bengaluru-chennai-expressway`)
     expect(text).toContain('Bharat Build — A Shenick Jain Product')
     expect(text).toContain('NHAI')
   })
@@ -177,7 +177,7 @@ describe('share links', () => {
   it('includes the site deep link in text and targets', async () => {
     const { formatShareText, projectUrl, shareTargets } = await import('./share')
     const project = PROJECTS[0]
-    expect(projectUrl(project)).toBe(`https://bharatbuild.pages.dev/p/${project.id}`)
+    expect(projectUrl(project)).toBe(`${SITE_URL}/p/${project.id}`)
     const text = formatShareText(project)
     expect(text).toContain(projectUrl(project))
     expect(decodeURIComponent(shareTargets(text).whatsapp)).toContain(projectUrl(project))
