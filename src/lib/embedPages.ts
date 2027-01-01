@@ -22,8 +22,8 @@ export const embedPath = '/embed'
 export const embedCityPath = (id: string) => `${embedPath}/city/${id}`
 export const embedProjectPath = (id: string) => `${embedPath}/project/${id}`
 
-/** Height the snippet asks for; the card itself is laid out to about 360px. */
-export const EMBED_HEIGHT = 380
+/** Height the snippet asks for; the card itself is laid out to about 420px. */
+export const EMBED_HEIGHT = 440
 
 /** NCR cities the Ministry counts inside its one Delhi and NCR figure. */
 const IN_NCR_FIGURE = new Set(['gurugram', 'noida', 'meerut'])
@@ -42,7 +42,7 @@ const CARD_CSS = `
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-.c{display:flex;flex-direction:column;height:100%;max-height:380px;max-width:600px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;gap:8px}
+.c{display:flex;flex-direction:column;height:100%;max-height:440px;max-width:600px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;gap:8px}
 .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 h1{font-size:18px;line-height:1.25;margin:0}
 h2{font-size:12px;margin:0 0 2px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
@@ -260,7 +260,7 @@ export function embedIndexPage(feeds: LoadedFeed[], projects: Project[] = PROJEC
         .map((p) => `<li><a href="${embedProjectPath(p.id)}">${esc(p.name)}</a></li>`)
         .join('')}</ul></section>
     <section class="credits"><h2>Good to know</h2><ul class="plain">
-      <li>Cards fit 320 to 600 pixels wide and about 360 pixels tall, and follow the reader’s light or dark setting.</li>
+      <li>Cards fit 320 to 600 pixels wide and about 440 pixels tall, and follow the reader’s light or dark setting.</li>
       <li>Cards update when Bharat Build updates. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}; metro systems checked ${esc(formatDate(METRO_CHECKED))}.</li>
       <li>Cards are not shown in search results; search engines are pointed to the full page instead.</li>
     </ul></section>

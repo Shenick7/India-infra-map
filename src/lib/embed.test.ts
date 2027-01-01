@@ -87,7 +87,7 @@ describe('Embed cards', () => {
 
   it('writes a snippet with the agreed attributes', () => {
     expect(embedSnippet('/embed/city/mumbai', 'Mumbai')).toBe(
-      `<iframe src="${SITE_URL}/embed/city/mumbai" width="100%" height="380" style="border:0;max-width:600px" loading="lazy" title="Mumbai"></iframe>`,
+      `<iframe src="${SITE_URL}/embed/city/mumbai" width="100%" height="440" style="border:0;max-width:600px" loading="lazy" title="Mumbai"></iframe>`,
     )
   })
 })
