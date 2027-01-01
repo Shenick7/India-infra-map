@@ -36,7 +36,12 @@ import { stopPath, transitCityPath, type LoadedFeed } from './transitPages'
 export const openDataPath = '/open-data'
 export const openDataReadmePath = '/open-data/README.txt'
 
-export const OPEN_DATA_CREDIT = 'Bharat Build — A Shenick Jain Product (bharatbuild.darshancalendar.workers.dev)'
+export const OPEN_DATA_CREDIT = `Bharat Build — A Shenick Jain Product (${new URL(SITE_URL).host})`
+
+// indiabudget.gov.in asks that its content is not reproduced without its permission, so the
+// Budget figures stay on the Budget page (each linked to its document) and out of the bulk files
+// until Shenick decides otherwise.
+export const INCLUDE_BUDGET_CSV = false
 export const CC_BY_URL = 'https://creativecommons.org/licenses/by/4.0/'
 
 export type Cell = string | number | boolean | null | undefined
@@ -388,7 +393,7 @@ export function openDataFiles(projects: Project[], feeds: LoadedFeed[] = []): Op
     metroSystemsFile(),
     vandeBharatFile(),
     kyaBadlaFile(),
-    budgetFile(),
+    ...(INCLUDE_BUDGET_CSV ? [budgetFile()] : []),
     ...(kochi ? [kochiStopsFile(kochi)] : []),
   ]
 }
@@ -407,7 +412,9 @@ function citation(file?: OpenDataFile): string {
 
 const TERMS_NOTES = [
   'Every row keeps its original source link. The original publishers’ terms still apply to their own material; the CC BY 4.0 licence covers only Bharat Build’s compilation, columns and own wording.',
-  'Budget figures cite the Union Budget documents on indiabudget.gov.in (Ministry of Finance), figure by figure. That site asks to be acknowledged and that its content is not reproduced without its permission; the documents themselves are not copied here.',
+  INCLUDE_BUDGET_CSV
+    ? 'Budget figures cite the Union Budget documents on indiabudget.gov.in (Ministry of Finance), figure by figure. That site asks to be acknowledged and that its content is not reproduced without its permission; the documents themselves are not copied here.'
+    : 'Union Budget figures are not in these files: indiabudget.gov.in (Ministry of Finance) asks that its content is not reproduced without its permission. They are on the Budget page, each linked to the document it is printed in.',
   ...TRANSIT_FEEDS.filter((f) => f.id === 'kochi-metro').map((f) => `Kochi Metro stations: ${f.attribution}, under its open data terms (${f.termsUrl}).`),
   'Metro systems: most operators’ website terms do not allow their content to be copied, so that file holds only names, links and Bharat Build’s notes.',
   'Some project facts come from news or trade reports where no official figure was found. project-sources.csv marks each source official yes or no, and projects.csv gives each project a confidence level.',
@@ -458,7 +465,7 @@ export function openDataPage(files: OpenDataFile[]): string {
       path: openDataPath,
       title: 'Open data: every Bharat Build list as a free CSV | Bharat Build',
       description:
-        'Download India’s infrastructure projects, sources, timeline, delays, cost changes, metro, Vande Bharat, weekly changes and Budget figures as CSV, free under CC BY 4.0, each row with its official source.',
+        'Download India’s infrastructure projects, sources, timeline, delays, cost changes, metro, Vande Bharat and weekly changes as CSV, free under CC BY 4.0, each row with its official source.',
       image: `${SITE_URL}/og/home.png`,
       imageAlt: 'Bharat Build open data',
     },

@@ -9,7 +9,8 @@ import { TRANSIT_FEEDS } from '../data/transitSources'
 import type { CompiledFeed } from '../data/transitTypes'
 import { VB_LAUNCHES } from '../data/vandeBharat'
 import { costChange, delayInfo, recordFor, timelineEvents } from './insights'
-import { CSV_BOM, csvCell, fileCsv, filePath, openDataFiles, openDataPage, openDataReadme, toCsv } from './openData'
+import { CSV_BOM, INCLUDE_BUDGET_CSV, OPEN_DATA_CREDIT, csvCell, fileCsv, filePath, openDataFiles, openDataPage, openDataReadme, toCsv } from './openData'
+import { SITE_URL } from './share'
 import type { LoadedFeed } from './transitPages'
 
 const kochiFeed: LoadedFeed = {
@@ -111,7 +112,7 @@ describe('open data files', () => {
       expect(row[header.indexOf('name')]).toBe(p.name)
       expect(row[header.indexOf('last_verified')]).toBe(r.lastVerified)
       expect(row[header.indexOf('source_urls')].split(' | ').filter(Boolean)).toEqual(r.sources.map((s) => s.url))
-      expect(row[header.indexOf('page_url')]).toBe(`https://bharatbuild.darshancalendar.workers.dev/projects/${p.id}`)
+      expect(row[header.indexOf('page_url')]).toBe(`${SITE_URL}/projects/${p.id}`)
       const approved = r.costs.find((c) => c.kind === 'approved')
       expect(row[header.indexOf('approved_cost_crore')]).toBe(approved ? String(approved.crore) : '')
     }
@@ -132,7 +133,8 @@ describe('open data files', () => {
       GOV_TOTALS.reduce((n, g) => n + figures(g.values), 0) +
       MINISTRIES.reduce((n, m) => n + figures(m.total) + figures(m.capital), 0) +
       BUDGET_LINES.reduce((n, l) => n + figures(l.values), 0)
-    expect(byName('budget.csv').rows).toHaveLength(budgetCount)
+    if (INCLUDE_BUDGET_CSV) expect(byName('budget.csv').rows).toHaveLength(budgetCount)
+    else expect(files.some((f) => f.name === 'budget.csv')).toBe(false)
     expect(byName('kochi-metro-stops.csv').rows).toHaveLength(kochiFeed.data.stops.length)
   })
 
@@ -155,7 +157,7 @@ describe('open data files', () => {
     }
   })
 
-  it('cites each budget figure to an indiabudget.gov.in document', () => {
+  it.runIf(INCLUDE_BUDGET_CSV)('cites each budget figure to an indiabudget.gov.in document', () => {
     const { header, rows } = parsed('budget.csv')
     for (const r of rows) expect(new URL(r[header.indexOf('document_url')]).hostname).toBe('www.indiabudget.gov.in')
   })
@@ -185,7 +187,7 @@ describe('open data page', () => {
     expect(html).toContain('Khula data')
     expect(html).toContain('CC BY 4.0')
     expect(html).toContain('https://creativecommons.org/licenses/by/4.0/')
-    expect(html).toContain('Bharat Build — A Shenick Jain Product (bharatbuild.darshancalendar.workers.dev)')
+    expect(html).toContain(OPEN_DATA_CREDIT)
     expect(html).toContain('Suggested citation')
     expect(html).toContain('Contains data provided by Kochi Metro Rail Limited')
     expect(html).toContain('indiabudget.gov.in')
