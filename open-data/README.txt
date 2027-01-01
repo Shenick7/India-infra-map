@@ -7,7 +7,7 @@ https://creativecommons.org/licenses/by/4.0/
 Credit: Bharat Build — A Shenick Jain Product (bharatbuild.darshancalendar.workers.dev)
 
 - Every row keeps its original source link. The original publishers’ terms still apply to their own material; the CC BY 4.0 licence covers only Bharat Build’s compilation, columns and own wording.
-- Budget figures cite the Union Budget documents on indiabudget.gov.in (Ministry of Finance), figure by figure. That site asks to be acknowledged and that its content is not reproduced without its permission; the documents themselves are not copied here.
+- Union Budget figures are not in these files: indiabudget.gov.in (Ministry of Finance) asks that its content is not reproduced without its permission. They are on the Budget page, each linked to the document it is printed in.
 - Kochi Metro stations: Contains data provided by Kochi Metro Rail Limited, under its open data terms (https://kochimetro.org/opendata/TermsOfUse.pdf).
 - Metro systems: most operators’ website terms do not allow their content to be copied, so that file holds only names, links and Bharat Build’s notes.
 - Some project facts come from news or trade reports where no official figure was found. project-sources.csv marks each source official yes or no, and projects.csv gives each project a confidence level.
@@ -89,13 +89,6 @@ Rows: 8
 Last checked: 2026-12-31
 Columns: edition_from, edition_to, checked_on, kind, title, summary, event_date, where, project_id, release_publisher, release_title, release_published, release_url, page_url
 Credit: The official release linked in each row.
-
-budget.csv — Union Budget figures for infrastructure
-One row per figure: a whole-government total, a ministry (total or capital) or a named line, for one Budget column (actual, Budget Estimate or Revised Estimate), in ₹ crore as printed, with the document it is printed in. The Budget 2027-28 column is added on Budget day.
-Rows: 152
-Last checked: 2026-12-31
-Columns: group, sector, row_id, name, demand_no, budget_column, crore, document, document_url
-Credit: Union Budget documents, Ministry of Finance, Government of India (indiabudget.gov.in), cited figure by figure.
 
 kochi-metro-stops.csv — Kochi Metro stations
 One row per stop in Kochi Metro Rail Limited’s open data file: id, name in English, Malayalam and Hindi where given, location, and wheelchair boarding as coded in the file (1 = possible).
