@@ -244,7 +244,7 @@ export function powerPage(): string {
 
 export const POWER_CSS = `
 .pw-hero{border-left:4px solid var(--accent);padding-left:14px}
-.pw-aajkal{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.pw-aajkal{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
 .pw-side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
 .pw-side .stamp{margin-bottom:8px}.pw-side-kal{border-style:dotted;color:var(--accent);border-color:var(--accent)}
 .pw-side .kpis div{background:var(--bg)}
