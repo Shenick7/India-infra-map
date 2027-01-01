@@ -16,6 +16,8 @@ import { MapBoundary } from './components/MapBoundary'
 import { MapView } from './components/MapView'
 import { TimeMachine } from './components/TimeMachine'
 import { TripChecker } from './components/TripChecker'
+import { LiveIntelPanel } from './components/LiveIntelPanel'
+import { fetchIndiaQuakes, fetchIntelStatus, overallHealthBadge, type IntelStatusDoc, type QuakesEnvelope } from './lib/intel'
 import { cityCardSvg, SQUARE_SIZE } from './lib/card'
 import { allStates, countByCategory, filterProjects, listSummary, projectsNearCity } from './lib/filters'
 import { buildRoute, parseRoute } from './lib/route'
@@ -95,6 +97,31 @@ export default function App() {
   const [aboutOpen, setAboutOpen] = useState(false)
   const [listOpen, setListOpen] = useState(false)
   const [delaysOpen, setDelaysOpen] = useState(false)
+  const [intelOpen, setIntelOpen] = useState(false)
+  const [intelStatus, setIntelStatus] = useState<IntelStatusDoc | null>(null)
+  const [intelQuakes, setIntelQuakes] = useState<QuakesEnvelope | null>(null)
+  const [intelError, setIntelError] = useState<string | null>(null)
+  const [intelReloadTick, setIntelReloadTick] = useState(0)
+
+  useEffect(() => {
+    let cancelled = false
+    Promise.all([fetchIntelStatus(), fetchIndiaQuakes()])
+      .then(([st, qk]) => {
+        if (cancelled) return
+        setIntelStatus(st)
+        setIntelQuakes(qk)
+        setIntelError(null)
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return
+        setIntelError(err instanceof Error ? err.message : 'Network error')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [intelReloadTick])
+
+  const intelBadge = overallHealthBadge(intelStatus, Boolean(intelError))
   const delayRows = useMemo(() => promiseRows(PROJECTS), [])
   const [filtersOpen, setFiltersOpen] = useState(false)
   const [cityStatus, setCityStatus] = useState<string | null>(null)
@@ -452,12 +479,27 @@ export default function App() {
             aria-expanded={showDelays}
             onClick={() => {
               setDelaysOpen((open) => !open)
+              setIntelOpen(false)
               setListOpen(false)
               setSelectedId(null)
               setTripOpen(false)
             }}
           >
             Promised vs now
+          </button>
+          <button
+            type="button"
+            className="count-chip intel-chip"
+            aria-expanded={intelOpen}
+            onClick={() => {
+              setIntelOpen((open) => !open)
+              setDelaysOpen(false)
+              setListOpen(false)
+              setSelectedId(null)
+              setTripOpen(false)
+            }}
+          >
+            Data &amp; Seismic · <span className={`intel-dot tone-${intelBadge.tone}`}>{intelBadge.label}</span>
           </button>
           {(selected || city || query.trim() || tripOpen) && (
             <button
@@ -502,6 +544,16 @@ export default function App() {
             </p>
             <ProjectList items={visible} onSelect={setSelectedId} onReset={resetAll} />
           </aside>
+        )}
+
+        {intelOpen && (
+          <LiveIntelPanel
+            status={intelStatus}
+            quakes={intelQuakes}
+            error={intelError}
+            onRetry={() => setIntelReloadTick((n) => n + 1)}
+            onClose={() => setIntelOpen(false)}
+          />
         )}
 
         {showDelays && (
