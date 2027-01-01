@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import {
   INTEL_API_BASE,
   quakeSeverityLabel,
@@ -18,12 +19,60 @@ export function LiveIntelPanel({
   onRetry: () => void;
   onClose: () => void;
 }) {
+  const panelRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const focusable = [
+        ...panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ];
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      } else if (!panel.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [status, quakes, error]);
+
   return (
-    <aside className="city-rail intel-rail" aria-label="Live data health and seismic context">
+    <aside
+      ref={panelRef}
+      id="live-intel-panel"
+      className="city-rail intel-rail"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="intelPanelTitle"
+    >
       <div className="detail-handle" />
       <div className="rail-head">
-        <h2>Live Data Health &amp; Seismic Context</h2>
-        <button type="button" className="icon-btn" onClick={onClose} aria-label="Close live data health panel">
+        <h2 id="intelPanelTitle">Live Data Health &amp; Seismic Context</h2>
+        <button
+          ref={closeRef}
+          type="button"
+          className="icon-btn"
+          onClick={onClose}
+          aria-label="Close live data health panel"
+        >
           ×
         </button>
       </div>
