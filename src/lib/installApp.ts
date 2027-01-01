@@ -9,7 +9,7 @@ import { esc, layout } from './staticPages'
 export const appPath = '/app'
 export const offlinePath = '/offline'
 /** Bump to make every installed copy drop its old cache on next visit. */
-export const SW_VERSION = 'bb-sw-3'
+export const SW_VERSION = 'bb-sw-4'
 
 /** Pages and files saved on install, so the core of the site opens with no connection. */
 export const PRECACHE = [
@@ -22,6 +22,7 @@ export const PRECACHE = [
   '/compare',
   '/search',
   '/search-index.json',
+  '/quiz',
   '/budget',
   '/vande-bharat',
   '/kya-badla',

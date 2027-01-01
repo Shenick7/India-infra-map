@@ -1,3 +1,4 @@
+import { quizPath } from './quiz'
 import { comparePath } from './comparePages'
 import { describe, expect, it } from 'vitest'
 import { CITIES } from '../data/cities'
@@ -36,6 +37,7 @@ function writtenPaths(): Set<string> {
     budgetPath,
     searchPath,
     comparePath,
+    quizPath,
   ])
 }
 
