@@ -21,6 +21,7 @@ import { INSTALL_CSS, INSTALL_JS, appPage, appPath, offlinePage, offlinePath, se
 import { KYA_BADLA_CSS, kyaBadlaPages, latestEdition, whatsappText, whatsappTextPath } from '../src/lib/kyaBadla'
 import { VANDE_BHARAT_CSS, vandeBharatPage, vandeBharatPath } from '../src/lib/vandeBharatPage'
 import { BUDGET_CSS, budgetPage, budgetPath } from '../src/lib/budget'
+import { SEARCH_CSS, SEARCH_JS, buildSearchIndex, countByKind, searchIndexPath, searchPage, searchPath } from '../src/lib/searchIndex'
 import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
 import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
@@ -140,8 +141,8 @@ for (const city of CITIES) {
 // Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
 mkdirSync(join(dist, 'projects'), { recursive: true })
 mkdirSync(join(dist, 'states'), { recursive: true })
-writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS)
-writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS + INSTALL_JS)
+writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS + SEARCH_CSS)
+writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS + INSTALL_JS + SEARCH_JS)
 writeFileSync(join(dist, 'sw.js'), serviceWorkerJs())
 writeFileSync(join(dist, `${appPath.slice(1)}.html`), appPage())
 writeFileSync(join(dist, `${offlinePath.slice(1)}.html`), offlinePage())
@@ -205,14 +206,24 @@ for (const page of cPages) {
   writeFileSync(file, page.html)
 }
 
+// Search everything: one index over the site's own data, every link checked against the files written above.
+const searchIndex = buildSearchIndex({ projects: PROJECTS, transit: transitSearchIndex(feeds) })
+writeFileSync(join(dist, `${searchPath.slice(1)}.html`), searchPage(searchIndex))
+const pageExists = (u: string) =>
+  u === '/' ? existsSync(join(dist, 'index.html')) : existsSync(join(dist, `${u.slice(1)}.html`)) || existsSync(join(dist, u.slice(1), 'index.html'))
+const missing = [...new Set(searchIndex.map((e) => e.u))].filter((u) => !pageExists(u))
+if (missing.length) throw new Error(`Search links to pages the build did not write: ${missing.slice(0, 5).join(', ')}`)
+writeFileSync(join(dist, searchIndexPath.slice(1)), JSON.stringify(searchIndex))
+const searchCounts = countByKind(searchIndex)
+
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, appPath, ...cPages.map((p) => p.path)]),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, appPath, searchPath, ...cPages.map((p) => p.path)]),
 )
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 writePagesRedirects(dist)
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, ${cPages.length} city comparison pages, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), ${cPages.length} city comparison pages, sitemap and robots.txt`,
 )
