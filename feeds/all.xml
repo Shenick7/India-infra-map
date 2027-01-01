@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Bharat Build: all tracked projects</title>
+  <subtitle>Status and stated targets from Bharat Build, checked against official sources. A Shenick Jain Product.</subtitle>
+  <id>https://bharatbuild.darshancalendar.workers.dev/feeds/all.xml</id>
+  <link rel="self" href="https://bharatbuild.darshancalendar.workers.dev/feeds/all.xml"/>
+  <link href="https://bharatbuild.darshancalendar.workers.dev/projects"/>
+  <updated>2026-12-25T00:00:00+05:30</updated>
+  <author><name>Bharat Build</name></author>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/mahsr#checked-2026-12-25</id>
+    <title>Mumbai–Ahmedabad High-Speed Rail: Under Construction</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/mahsr"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Under Construction (Under construction). Latest stated target: First section expected December 2027. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/delhi-varanasi-hsr#checked-2026-12-25</id>
+    <title>Delhi–Varanasi High-Speed Rail: Planned</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/delhi-varanasi-hsr"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Planned (Proposed). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/mumbai-hyderabad-hsr#checked-2026-12-25</id>
+    <title>Mumbai–Pune–Hyderabad High-Speed Rail: Planned</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/mumbai-hyderabad-hsr"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Planned (Proposed). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/chennai-mysuru-hsr#checked-2026-12-25</id>
+    <title>Chennai–Bengaluru–Mysuru High-Speed Rail: Planned</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/chennai-mysuru-hsr"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Planned (Proposed). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/delhi-mumbai-expressway#checked-2026-12-25</id>
+    <title>Delhi–Mumbai Expressway (NE-4): Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/delhi-mumbai-expressway"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Last Gujarat packages (8–10) by March 2028. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/bengaluru-chennai-expressway#checked-2026-12-25</id>
+    <title>Bengaluru–Chennai Expressway (NE-7): Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/bengaluru-chennai-expressway"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Full road likely only by early 2028 (reported, citing Deccan Herald). Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/ganga-expressway#checked-2026-12-25</id>
+    <title>Ganga Expressway: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/ganga-expressway"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/samruddhi#checked-2026-12-25</id>
+    <title>Mumbai–Nagpur Samruddhi Mahamarg: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/samruddhi"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/amritsar-jamnagar#checked-2026-12-25</id>
+    <title>Amritsar–Jamnagar Expressway (EC-3): Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/amritsar-jamnagar"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Whole expressway expected by December 2025. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/surat-chennai-expressway#checked-2026-12-25</id>
+    <title>Nashik–Chennai Expressway (formerly Surat–Chennai): Under Construction</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/surat-chennai-expressway"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Under Construction (Under construction). Latest stated target: Open between 2027 and early 2028. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/dwarka-expressway#checked-2026-12-25</id>
+    <title>Dwarka Expressway: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/dwarka-expressway"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/delhi-dehradun-expressway#checked-2026-12-25</id>
+    <title>Delhi–Dehradun Expressway: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/delhi-dehradun-expressway"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/bengaluru-mysuru-expressway#checked-2026-12-25</id>
+    <title>Bengaluru–Mysuru Expressway (NH-275): Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/bengaluru-mysuru-expressway"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/atal-setu#checked-2026-12-25</id>
+    <title>Mumbai Trans Harbour Link (Atal Setu): Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/atal-setu"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/coastal-road-mumbai#checked-2026-12-25</id>
+    <title>Mumbai Coastal Road: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/coastal-road-mumbai"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/purvanchal-expressway#checked-2026-12-25</id>
+    <title>Purvanchal Expressway: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/purvanchal-expressway"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/bundelkhand-expressway#checked-2026-12-25</id>
+    <title>Bundelkhand Expressway: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/bundelkhand-expressway"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/namma-yellow#checked-2026-12-25</id>
+    <title>Namma Metro Yellow Line (RV Road–Bommasandra): Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/namma-yellow"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/namma-pink#checked-2026-12-25</id>
+    <title>Namma Metro Pink Line: Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/namma-pink"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/namma-blue#checked-2026-12-25</id>
+    <title>Namma Metro Blue Line (Silk Board–Airport): Under Construction</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/namma-blue"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Under Construction (Under construction). Latest stated target: Airport connection by March 2028 (state government target). Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/chennai-c3#checked-2026-12-25</id>
+    <title>Chennai Metro Phase 2 Corridor 3: Under Construction</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/chennai-c3"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Under Construction (Under construction). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/chennai-c4#checked-2026-12-25</id>
+    <title>Chennai Metro Phase 2 Corridor 4 (Yellow Line): Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/chennai-c4"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/chennai-c5#checked-2026-12-25</id>
+    <title>Chennai Metro Phase 2 Corridor 5: Under Construction</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/chennai-c5"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Under Construction (Under construction). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/mumbai-line-3#checked-2026-12-25</id>
+    <title>Mumbai Metro Line 3 (Aqua Line): Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/mumbai-line-3"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/mumbai-line-4#checked-2026-12-25</id>
+    <title>Mumbai Metro Line 4 (Green Line): Under Construction</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/mumbai-line-4"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Under Construction (Under construction). Latest stated target: First stretch could open January–February 2027, subject to safety certification. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/delhi-phase-4#checked-2026-12-25</id>
+    <title>Delhi Metro Phase 4: Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/delhi-phase-4"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Priority corridors in phases by December 2027; remaining corridors by December 2030. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/hyderabad-phase-2#checked-2026-12-25</id>
+    <title>Hyderabad Metro Phase 2 / Airport Link: Planned</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/hyderabad-phase-2"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Planned (Proposed). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/pune-line-3#checked-2026-12-25</id>
+    <title>Pune Metro Line 3 (Hinjewadi–Shivajinagar): Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/pune-line-3"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/kolkata-orange#checked-2026-12-25</id>
+    <title>Kolkata Metro Orange Line (New Garia–Airport): Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/kolkata-orange"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/ahmedabad-metro#checked-2026-12-25</id>
+    <title>Ahmedabad–Gandhinagar Metro: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/ahmedabad-metro"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/kochi-phase-2#checked-2026-12-25</id>
+    <title>Kochi Metro Phase 2 (Pink Line): Under Construction</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/kochi-phase-2"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Under Construction (Under construction). Latest stated target: Revised completion deadline August 2027. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/patna-metro#checked-2026-12-25</id>
+    <title>Patna Metro: Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/patna-metro"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/kanpur-metro#checked-2026-12-25</id>
+    <title>Kanpur Metro: Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/kanpur-metro"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/agra-metro#checked-2026-12-25</id>
+    <title>Agra Metro: Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/agra-metro"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Corridor 2 targeted for June 2027. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/bhopal-metro#checked-2026-12-25</id>
+    <title>Bhopal Metro: Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/bhopal-metro"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/indore-metro#checked-2026-12-25</id>
+    <title>Indore Metro: Partially Open</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/indore-metro"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Partially Open (Partially operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/jewar-airport#checked-2026-12-25</id>
+    <title>Noida International Airport (Jewar): Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/jewar-airport"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/navi-mumbai-airport#checked-2026-12-25</id>
+    <title>Navi Mumbai International Airport: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/navi-mumbai-airport"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/bhogapuram-airport#checked-2026-12-25</id>
+    <title>Alluri Sitarama Raju International Airport (Bhogapuram, Vizag): Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/bhogapuram-airport"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/mopa-airport#checked-2026-12-25</id>
+    <title>Manohar International Airport, Mopa: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/mopa-airport"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/chenab-usbrl#checked-2026-12-25</id>
+    <title>Chenab Rail Bridge / USBRL Kashmir Link: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/chenab-usbrl"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/pamban-bridge#checked-2026-12-25</id>
+    <title>New Pamban Rail Bridge: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/pamban-bridge"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/delhi-meerut-rrts#checked-2026-12-25</id>
+    <title>Delhi–Meerut Namo Bharat RRTS: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/delhi-meerut-rrts"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/western-dfc#checked-2026-12-25</id>
+    <title>Western Dedicated Freight Corridor: Operational</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/western-dfc"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Operational (Operational). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/vadhavan-port#checked-2026-12-25</id>
+    <title>Vadhavan Port: Planned</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/vadhavan-port"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Planned (Approved). Latest stated target: Not publicly verified. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+</feed>

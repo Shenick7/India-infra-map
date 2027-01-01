@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Bharat Build: Mumbai Metro Line 4 (Green Line)</title>
+  <subtitle>Status and stated targets from Bharat Build, checked against official sources. A Shenick Jain Product.</subtitle>
+  <id>https://bharatbuild.darshancalendar.workers.dev/feeds/mumbai-line-4.xml</id>
+  <link rel="self" href="https://bharatbuild.darshancalendar.workers.dev/feeds/mumbai-line-4.xml"/>
+  <link href="https://bharatbuild.darshancalendar.workers.dev/projects"/>
+  <updated>2026-12-25T00:00:00+05:30</updated>
+  <author><name>Bharat Build</name></author>
+  <entry>
+    <id>https://bharatbuild.darshancalendar.workers.dev/projects/mumbai-line-4#checked-2026-12-25</id>
+    <title>Mumbai Metro Line 4 (Green Line): Under Construction</title>
+    <link href="https://bharatbuild.darshancalendar.workers.dev/projects/mumbai-line-4"/>
+    <updated>2026-12-25T00:00:00+05:30</updated>
+    <summary>Under Construction (Under construction). Latest stated target: First stretch could open January–February 2027, subject to safety certification. Checked against official and listed sources on 25 Dec 2026.</summary>
+  </entry>
+</feed>
