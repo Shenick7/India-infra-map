@@ -23,6 +23,7 @@ import { BUDGET_CSS, budgetPage, budgetPath } from '../src/lib/budget'
 import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
 import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
+import { comparePages } from '../src/lib/comparePages'
 import {
   accountabilityPage,
   dataPage,
@@ -154,10 +155,21 @@ writeFileSync(join(dist, `${vandeBharatPath.slice(1)}.html`), vandeBharatPage())
 // Budget special: Union Budget figures for infrastructure (src/data/budget.ts).
 writeFileSync(join(dist, 'budget.html'), budgetPage(today))
 
-writeFileSync(join(dist, 'sitemap.xml'), sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, appPath]))
+// Shehar vs shehar: one page per pair of cities.
+const cPages = comparePages(feeds)
+for (const page of cPages) {
+  const file = join(dist, `${page.path.slice(1)}.html`)
+  mkdirSync(join(file, '..'), { recursive: true })
+  writeFileSync(file, page.html)
+}
+
+writeFileSync(
+  join(dist, 'sitemap.xml'),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, appPath, ...cPages.map((p) => p.path)]),
+)
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, ${cPages.length} city comparison pages, sitemap and robots.txt`,
 )

@@ -19,6 +19,7 @@ export const PRECACHE = [
   '/states',
   '/leaderboard',
   '/countdown',
+  '/compare',
   '/budget',
   '/vande-bharat',
   '/kya-badla',
@@ -104,7 +105,7 @@ export function appPage(): string {
       <ol><li>Click <b>Install Bharat Build</b> above, or the install icon at the right of the address bar.</li></ol></section>
     <section aria-labelledby="offline-h"><h2 id="offline-h">What works offline</h2>
       <ul>
-        <li>The main pages, saved when the app is installed: ${esc('Projects, Transit, Trains, Budget, States, Leaderboard, Countdown, Kya badla, Timeline, Delays & costs and Data & sources')}.</li>
+        <li>The main pages, saved when the app is installed: ${esc('Projects, Transit, Trains, Budget, States, Leaderboard, Countdown, Compare, Kya badla, Timeline, Delays & costs and Data & sources')}.</li>
         <li>Any other page you have opened once, such as a project, a city or a station.</li>
         <li>Not offline: the map's background tiles and the official source links, because they come from other websites.</li>
       </ul>
