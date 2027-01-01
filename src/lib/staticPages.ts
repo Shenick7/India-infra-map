@@ -90,6 +90,7 @@ export const NAV: Array<[string, string]> = [
   ['/countdown', 'Countdown'],
   ['/accountability', 'Delays & costs'],
   ['/quiz', 'Quiz'],
+  ['/embed', 'Embed'],
   ['/data', 'Data & sources'],
   ['/search', 'Search'],
 ]
