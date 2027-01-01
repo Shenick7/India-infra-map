@@ -523,6 +523,7 @@ export function transitIndexPage(feeds: LoadedFeed[], today: string): string {
       <p>Lines, stations, stops, timetables and fares that operators publish themselves as open data (GTFS). Every time and fare here is copied from the operator’s file; nothing is estimated or filled in. Where a city or mode has no official open data, this page says so.</p>
     </section>
     <p class="muted">${esc(METRO_COUNT_SOURCE.text)} (${ext(METRO_COUNT_SOURCE.url, METRO_COUNT_SOURCE.label)}). All ${new Set(METRO_SYSTEMS.filter((m) => m.kind === 'metro').map((m) => m.city)).size} cities with a metro running have a page here, plus Namo Bharat.</p>
+    <p class="fl"><a class="chip chip-link" href="/station-ke-paas"><small>New · from OpenStreetMap</small><b>Station ke paas: what’s near every metro station →</b></a></p>
     ${searchBox()}
     <h2>Cities</h2>
     <ul class="cards">${cityCards}</ul>
@@ -626,7 +627,7 @@ function metroSection(city: TransitCity): string {
     .join('')}</ul></section>`
 }
 
-export function transitCityPage(city: TransitCity, today: string): string {
+export function transitCityPage(city: TransitCity, today: string, nearby = false): string {
   const live = city.live
     .map((lf) => {
       const lines = lf.data.routes
@@ -665,6 +666,7 @@ export function transitCityPage(city: TransitCity, today: string): string {
     <p class="stamp">${esc(MOTTO)} · ${esc(MOTTO_EN)}</p>
     <h1>${esc(city.name)}: what runs today, and what’s coming</h1>
     <p class="stamp">Aaj · running today</p>
+    ${nearby ? `<p class="fl"><a class="chip chip-link" href="/station-ke-paas/${city.id}"><small>Hospitals, police, parks near each station</small><b>Station ke paas in ${esc(city.name)} →</b></a></p>` : ''}
     ${metroSection(city)}
     ${live || (city.metros.length ? '' : '<p class="muted">No official timetable data is shown for this city yet.</p>')}
     ${waiting ? `<h2>Waiting for the official file</h2><ul class="plain">${waiting}</ul>` : ''}
@@ -1045,14 +1047,14 @@ export interface TransitPage {
   html: string
 }
 
-export function transitPages(feeds: LoadedFeed[], today: string): TransitPage[] {
+export function transitPages(feeds: LoadedFeed[], today: string, nearbyCities: Set<string> = new Set()): TransitPage[] {
   const pages: TransitPage[] = [
     { path: transitPath, html: transitIndexPage(feeds, today) },
     { path: transitSourcesPath, html: transitSourcesPage(feeds, today) },
   ]
   for (const city of transitCities(feeds)) {
     if (city.id === 'india') continue
-    pages.push({ path: transitCityPath(city.id), html: transitCityPage(city, today) })
+    pages.push({ path: transitCityPath(city.id), html: transitCityPage(city, today, nearbyCities.has(city.id)) })
     for (const lf of city.live) {
       for (const route of lf.data.routes) pages.push({ path: linePath(lf.source.id, route), html: transitLinePage(lf, route, today, city.name) })
       for (const st of usedStations(lf.data)) pages.push({ path: stopPath(lf.source.id, st), html: transitStopPage(lf, st, today, city.name) })
