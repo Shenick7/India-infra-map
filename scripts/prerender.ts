@@ -227,9 +227,6 @@ if (missing.length) throw new Error(`Search links to pages the build did not wri
 writeFileSync(join(dist, searchIndexPath.slice(1)), JSON.stringify(searchIndex))
 const searchCounts = countByKind(searchIndex)
 
-writeFileSync(
-  join(dist, 'sitemap.xml'),
-  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, appPath, searchPath, quizPath, portsPath, powerPath, openDataPath, ...cPages.map((p) => p.path)]),
 // Open data: every list as a CSV, written from the same data modules (src/lib/openData.ts).
 const openFiles = openDataFiles(PROJECTS, feeds)
 mkdirSync(join(dist, 'open-data'), { recursive: true })
@@ -239,6 +236,7 @@ writeFileSync(join(dist, `${openDataPath.slice(1)}.html`), openDataPage(openFile
 
 writeFileSync(
   join(dist, 'sitemap.xml'),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, appPath, searchPath, quizPath, portsPath, powerPath, openDataPath, ...cPages.map((p) => p.path)]),
 )
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 writePagesRedirects(dist)
