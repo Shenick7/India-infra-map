@@ -148,6 +148,7 @@ export function layout({ meta, active, body, data }: LayoutOptions): string {
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/static.css" />
     ${renderHead(meta)}
   </head>
@@ -161,7 +162,7 @@ export function layout({ meta, active, body, data }: LayoutOptions): string {
     <footer class="site-foot">
       <p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
       <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Targets are not guarantees; map lines are indicative.</p>
-      <p><a href="/data">How the data is checked</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
+      <p><a href="/app">Install the app</a> · <a href="/data">How the data is checked</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
     </footer>
     ${json}
     <script src="/static.js" defer></script>
