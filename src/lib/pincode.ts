@@ -213,7 +213,7 @@ export function pincodePage(file: PinFile = PINS): string {
     <section class="pin-sources">
       <h2>Where this comes from</h2>
       <ul>
-        <li>Pin codes: <a href="${esc(file.sourceUrl)}" rel="noopener" target="_blank">${esc(file.source)}</a>${file.datasetUpdated ? `, updated ${esc(String(file.datasetUpdated))}` : ''}${file.fetched ? `, read ${esc(formatDate(file.fetched))}` : ''}. Licence: <a href="${esc(file.licenceUrl)}" rel="noopener" target="_blank">${esc(file.licence)}</a>.${ready ? ` ${num(file.pinCodes)} pin codes from ${num(file.rowsRead)} post offices; ${num(file.pinCodesWithoutLocation)} have no usable location in the directory.` : ''}</li>
+        <li>Pin codes: <a href="${esc(file.sourceUrl)}" rel="noopener" target="_blank">${esc(file.source)}</a>${file.datasetUpdated ? `, last updated by India Post on ${esc(formatDate(String(file.datasetUpdated).slice(0, 10)))}` : ''}${file.fetched ? `, read ${esc(formatDate(file.fetched))}` : ''}. Licence: <a href="${esc(file.licenceUrl)}" rel="noopener" target="_blank">${esc(file.licence)}</a>.${ready ? ` ${num(file.pinCodes)} pin codes from ${num(file.rowsRead)} post offices; ${num(file.pinCodesWithoutLocation)} have no usable location in the directory, so no distances are shown for them.` : ''}</li>
         <li>Railway stations and airports: © <a href="${esc(pinPlaces.copyright)}" rel="noopener" target="_blank">OpenStreetMap contributors</a>, <a href="${esc(pinPlaces.licenceUrl)}" rel="noopener" target="_blank">ODbL</a>, data as of ${esc(osmDate)}.</li>
         <li>Metro stations: <a href="/transit">Station ke paas</a>, from OpenStreetMap.</li>
         <li>Projects: Bharat Build's <a href="/projects">verified tracker</a>, where every figure links to its source.</li>

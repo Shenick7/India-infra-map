@@ -101,10 +101,14 @@ for (const [pin, p] of [...byPin.entries()].sort()) {
     const mid = [median(p.pts.map((x) => x[0])), median(p.pts.map((x) => x[1]))]
     const near = p.pts.filter((x) => km(x, mid) <= 40)
     droppedPoints += p.pts.length - near.length
-    const lat = near.reduce((n, x) => n + x[0], 0) / near.length
-    const lon = near.reduce((n, x) => n + x[1], 0) / near.length
-    loc = [Math.round(lat * 1e4) / 1e4, Math.round(lon * 1e4) / 1e4, near.length]
-  } else noLocation++
+    // Offices spread so widely that none sits near their median: no single location to give.
+    if (near.length) {
+      const lat = near.reduce((n, x) => n + x[0], 0) / near.length
+      const lon = near.reduce((n, x) => n + x[1], 0) / near.length
+      loc = [Math.round(lat * 1e4) / 1e4, Math.round(lon * 1e4) / 1e4, near.length]
+    }
+  }
+  if (!loc) noLocation++
   pins.push([pin, loc ? loc[0] : null, loc ? loc[1] : null, top(p.districts), top(p.states), p.offices, loc ? loc[2] : 0])
 }
 
