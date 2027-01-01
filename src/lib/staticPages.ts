@@ -46,6 +46,7 @@ import { TRANSIT_FEEDS, TRANSIT_GAPS } from '../data/transitSources'
 import { projectCountdownSection } from './openingCountdown'
 import { LANG_NAME, LANG_TAG, SIGNATURE, TRANSLATED_LANGS, TRANSLATED_NAV, splitLangPath, t, translatedPath, type Lang } from './i18n'
 import { followButton } from './follow'
+import { sisterFooter, sisterSection } from './sisterLinks'
 
 export const esc = escapeAttr
 
@@ -174,7 +175,8 @@ export function layout({ meta, active, body, data, lang = 'en' }: LayoutOptions)
     lang === 'en'
       ? `<p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
       <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Targets are not guarantees; map lines are indicative.</p>
-      <p><a href="/app">Install the app</a> · <a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="/follow">Projects you follow</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>`
+      <p><a href="/app">Install the app</a> · <a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="/follow">Projects you follow</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
+      ${sisterFooter()}`
       : `<p class="motto"><b lang="hi-Latn">Aaj aur kal, ek jagah.</b> ${t('mottoLine', lang)}</p>
       <p><span lang="en">Bharat Build — ${SIGNATURE}</span>. ${t('footChecked', lang)} ${esc(formatDate(DATA_AS_OF))}। ${t('footTargets', lang)}</p>
       <p><a href="${translatedPath('/data', lang)}">${t('footHow', lang)}</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">${t('footReport', lang)}</a></p>`
@@ -533,7 +535,8 @@ export function statePage(projects: Project[], state: string): string {
       .map((c) => bar(CATEGORY_META[c].label, s.byCategory[c], max, CATEGORY_META[c].color))
       .join('')}</section>
     <section aria-labelledby="pl-h"><h2 id="pl-h">Projects</h2>${groups}</section>
-    <p class="muted">${s.highConfidence} of ${s.total} records here have high confidence (key facts from an official source). Missing costs or targets are shown on each project page as “${NOT_VERIFIED}”.</p>`
+    <p class="muted">${s.highConfidence} of ${s.total} records here have high confidence (key facts from an official source). Missing costs or targets are shown on each project page as “${NOT_VERIFIED}”.</p>
+    ${sisterSection({ state })}`
   return layout({
     meta: {
       path: statePath(state),
