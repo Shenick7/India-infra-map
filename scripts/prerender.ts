@@ -19,6 +19,7 @@ import { COUNTDOWN_CSS, COUNTDOWN_JS, countdownPage, countdownPath } from '../sr
 import { KYA_BADLA_CSS, kyaBadlaPages, latestEdition, whatsappText, whatsappTextPath } from '../src/lib/kyaBadla'
 import { VANDE_BHARAT_CSS, vandeBharatPage, vandeBharatPath } from '../src/lib/vandeBharatPage'
 import { BUDGET_CSS, budgetPage, budgetPath } from '../src/lib/budget'
+import { HIGHWAYS_CSS, highwaysPage, highwaysPath } from '../src/lib/highwaysPages'
 import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
 import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
@@ -97,7 +98,7 @@ for (const city of CITIES) {
 // Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
 mkdirSync(join(dist, 'projects'), { recursive: true })
 mkdirSync(join(dist, 'states'), { recursive: true })
-writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS)
+writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + HIGHWAYS_CSS)
 writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS)
 writeFileSync(join(dist, 'projects.html'), directoryPage(PROJECTS))
 for (const project of PROJECTS) {
@@ -151,6 +152,9 @@ writeFileSync(join(dist, `${vandeBharatPath.slice(1)}.html`), vandeBharatPage())
 // Budget special: Union Budget figures for infrastructure (src/data/budget.ts).
 writeFileSync(join(dist, 'budget.html'), budgetPage(today))
 
+// Highways: NH length and toll plazas today beside expressways being built (src/data/highways.ts).
+writeFileSync(join(dist, `${highwaysPath.slice(1)}.html`), highwaysPage())
+
 // Shehar vs shehar: one page per pair of cities.
 const cPages = comparePages(feeds)
 for (const page of cPages) {
@@ -161,11 +165,11 @@ for (const page of cPages) {
 
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, countdownPath, ...cPages.map((p) => p.path)]),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, highwaysPath, countdownPath, ...cPages.map((p) => p.path)]),
 )
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, ${cPages.length} city comparison pages, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, highways page, ${cPages.length} city comparison pages, sitemap and robots.txt`,
 )
