@@ -45,6 +45,7 @@ import { REPO_URL } from './text'
 import { TRANSIT_FEEDS, TRANSIT_GAPS } from '../data/transitSources'
 import { projectCountdownSection } from './openingCountdown'
 import { LANG_NAME, LANG_TAG, SIGNATURE, TRANSLATED_LANGS, TRANSLATED_NAV, splitLangPath, t, translatedPath, type Lang } from './i18n'
+import { followButton } from './follow'
 
 export const esc = escapeAttr
 
@@ -77,10 +78,11 @@ export function statePath(state: string): string {
   return `/states/${slugify(state)}`
 }
 
-const NAV: Array<[string, string]> = [
+export const NAV: Array<[string, string]> = [
   ['/', 'Map'],
   ['/projects', 'Projects'],
   ['/transit', 'Transit'],
+  ['/highways', 'Highways'],
   ['/compare', 'Compare'],
   ['/kya-badla', 'Kya badla'],
   ['/vande-bharat', 'Trains'],
@@ -90,7 +92,10 @@ const NAV: Array<[string, string]> = [
   ['/timeline', 'Timeline'],
   ['/countdown', 'Countdown'],
   ['/accountability', 'Delays & costs'],
+  ['/quiz', 'Quiz'],
+  ['/embed', 'Embed'],
   ['/data', 'Data & sources'],
+  ['/search', 'Search'],
 ]
 
 function statusClass(status: Status): string {
@@ -168,7 +173,7 @@ export function layout({ meta, active, body, data, lang = 'en' }: LayoutOptions)
     lang === 'en'
       ? `<p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
       <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Targets are not guarantees; map lines are indicative.</p>
-      <p><a href="/data">How the data is checked</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>`
+      <p><a href="/app">Install the app</a> · <a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="/follow">Projects you follow</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>`
       : `<p class="motto"><b lang="hi-Latn">Aaj aur kal, ek jagah.</b> ${t('mottoLine', lang)}</p>
       <p><span lang="en">Bharat Build — ${SIGNATURE}</span>. ${t('footChecked', lang)} ${esc(formatDate(DATA_AS_OF))}। ${t('footTargets', lang)}</p>
       <p><a href="${translatedPath('/data', lang)}">${t('footHow', lang)}</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">${t('footReport', lang)}</a></p>`
@@ -184,6 +189,7 @@ export function layout({ meta, active, body, data, lang = 'en' }: LayoutOptions)
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/static.css" />
     ${renderHead(meta)}
     ${alternateLinks(enPath)}
@@ -192,7 +198,12 @@ export function layout({ meta, active, body, data, lang = 'en' }: LayoutOptions)
     <a class="skip" href="#main">${t('skip', lang)}</a>
     <header class="site-head">
       <a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span><b>Bharat Build</b><small>A Shenick Jain Product</small></span></a>
-      <nav aria-label="Main">${nav}${langSwitch(lang, enPath)}</nav>
+      <nav aria-label="Main">${nav}${langSwitch(lang, enPath)}</nav>${
+        active === '/search' || lang !== 'en'
+          ? ''
+          : `
+      <form class="head-search" role="search" action="/search" method="get"><label class="sr-only" for="head-q">Search Bharat Build</label><input type="search" id="head-q" name="q" placeholder="Search everything" autocomplete="off" /></form>`
+      }
     </header>
     <main id="main">${note}${body}</main>
     <footer class="site-foot">
@@ -395,7 +406,7 @@ export function projectPage(project: Project): string {
         <p class="badges">${categoryBadge(project.category)} ${statusBadge(project.status)} ${confidenceBadge(record)}</p>
         <h1>${esc(project.name)}</h1>
         <p class="lede">${esc(typeLabel(project))} · ${esc(STAGE_LABEL[record.stage])} · ${esc(record.authority)}</p>
-        <p class="actions"><a class="btn" href="${projectPath(project)}">View on the map</a> <a class="btn ghost" href="#sources">Sources</a></p>
+        <p class="actions"><a class="btn" href="${projectPath(project)}">View on the map</a> <a class="btn ghost" href="#sources">Sources</a> ${followButton(project)}</p>
       </header>
       <section aria-labelledby="facts-h"><h2 id="facts-h">Key facts</h2>
         <dl class="facts">
