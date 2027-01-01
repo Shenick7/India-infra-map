@@ -134,7 +134,9 @@ describe('static pages', () => {
     for (const token of GOOGLE_SITE_VERIFICATION) {
       expect(html).toContain(`<meta name="google-site-verification" content="${token}" />`)
     }
+    expect(SITE_URL).toBe('https://bharatbuild-site.pages.dev')
     expect(html).toContain(`<link rel="canonical" href="${SITE_URL}/" />`)
+    expect(html).not.toContain('bharatbuild.pages.dev')
     expect(html).not.toContain('darshancalendar')
     expect(html).not.toContain('workers.dev')
   })

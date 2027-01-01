@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PROJECTS } from '../data/projects'
+import { SITE_URL } from './site'
 import { checkTrip, formatTripShareText } from './trip'
 
 describe('From -> To trip checker', () => {
@@ -41,6 +42,6 @@ describe('From -> To trip checker', () => {
     expect(text).toContain('Delhi-NCR → Dehradun')
     expect(text).toContain('Delhi–Dehradun Expressway')
     expect(text).toContain('on Bharat Build')
-    expect(text).toContain('https://bharatbuild.pages.dev')
+    expect(text).toContain(SITE_URL)
   })
 })

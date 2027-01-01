@@ -15,6 +15,7 @@ import { SEARCH_JS, buildSearchIndex, cityPath, countByKind, rankSearch, searchP
 import { NAV, directoryPath, staticPaths, statePath } from './staticPages'
 import { transitPages, transitSearchIndex, type LoadedFeed } from './transitPages'
 import { vandeBharatPath } from './vandeBharatPage'
+import { airportsPath } from './airportsPage'
 
 const compiled = import.meta.glob<CompiledFeed>('../data/transit/*.json', { eager: true, import: 'default' })
 const feeds: LoadedFeed[] = TRANSIT_FEEDS.flatMap((source) => {
@@ -36,6 +37,7 @@ function writtenPaths(): Set<string> {
     leaderboardPath,
     countdownPath,
     vandeBharatPath,
+    airportsPath,
     budgetPath,
     searchPath,
     comparePath,

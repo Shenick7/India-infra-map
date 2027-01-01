@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { PROMISES } from '../data/promises'
 import { PROJECTS } from '../data/projects'
 import { delayLabel, formatDelaysShareText, formatMonths, isAtLeast, monthsLate, promiseRows } from './promises'
+import { SITE_URL } from './site'
 
 describe('monthsLate', () => {
   it('counts whole months between two exact months', () => {
@@ -57,6 +58,6 @@ describe('data', () => {
     const rows = promiseRows(PROJECTS)
     expect(rows.length).toBe(PROMISES.length)
     for (let i = 1; i < rows.length; i++) expect(rows[i - 1].months).toBeGreaterThanOrEqual(rows[i].months)
-    expect(formatDelaysShareText(rows, 'https://bharatbuild.pages.dev/')).toContain('https://bharatbuild.pages.dev/')
+    expect(formatDelaysShareText(rows, `${SITE_URL}/`)).toContain(`${SITE_URL}/`)
   })
 })
