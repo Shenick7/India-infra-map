@@ -32,6 +32,8 @@ import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
 import { transitMapLines, transitPages, transitSearchIndex, type LoadedFeed } from '../src/lib/transitPages'
 import { comparePages } from '../src/lib/comparePages'
+import { I18N_CSS, TRANSLATED_LANGS } from '../src/lib/i18n'
+import { translatedPages } from '../src/lib/translatedPages'
 import { embedCards, embedIndexPage, embedPath } from '../src/lib/embedPages'
 import {
   accountabilityPage,
@@ -148,7 +150,7 @@ for (const city of CITIES) {
 // Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
 mkdirSync(join(dist, 'projects'), { recursive: true })
 mkdirSync(join(dist, 'states'), { recursive: true })
-writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS + SEARCH_CSS + QUIZ_CSS + PORTS_CSS + POWER_CSS + OPEN_DATA_CSS + FOLLOW_CSS + HIGHWAYS_CSS)
+writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS + SEARCH_CSS + QUIZ_CSS + PORTS_CSS + POWER_CSS + OPEN_DATA_CSS + FOLLOW_CSS + HIGHWAYS_CSS + I18N_CSS)
 writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS + INSTALL_JS + SEARCH_JS + QUIZ_JS + FOLLOW_JS)
 writeFileSync(join(dist, 'sw.js'), serviceWorkerJs())
 writeFileSync(join(dist, `${appPath.slice(1)}.html`), appPage())
@@ -231,6 +233,14 @@ for (const page of eCards) {
 }
 writeFileSync(join(dist, `${embedPath.slice(1)}.html`), embedIndexPage(feeds))
 
+// Translated pages (Hindi first): /hi, /hi/projects, /hi/projects/<id>, /hi/transit, /hi/states...
+const trPages = TRANSLATED_LANGS.flatMap((lang) => translatedPages(PROJECTS, feeds, today, lang))
+for (const page of trPages) {
+  const file = join(dist, `${page.path.slice(1)}.html`)
+  mkdirSync(join(file, '..'), { recursive: true })
+  writeFileSync(file, page.html)
+}
+
 // Search everything: one index over the site's own data, every link checked against the files written above.
 const searchIndex = buildSearchIndex({ projects: PROJECTS, transit: transitSearchIndex(feeds) })
 writeFileSync(join(dist, `${searchPath.slice(1)}.html`), searchPage(searchIndex))
@@ -259,12 +269,12 @@ for (const feed of feedFiles) writeFileSync(join(dist, feed.path.slice(1)), feed
 
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, highwaysPath, countdownPath, appPath, searchPath, quizPath, portsPath, powerPath, openDataPath, followPath, ...cPages.map((p) => p.path), embedPath]),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, budgetPath, highwaysPath, countdownPath, appPath, searchPath, quizPath, portsPath, powerPath, openDataPath, followPath, ...cPages.map((p) => p.path), embedPath, ...trPages.map((p) => p.path)]),
 )
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 writePagesRedirects(dist)
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, quiz, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, highways page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), ${cPages.length} city comparison pages, ports page, power and water page, ${openFiles.length} open data files, ${eCards.length} embed cards, follow page and ${feedFiles.length} feeds, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, quiz, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, budget page, highways page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), ${cPages.length} city comparison pages, ports page, power and water page, ${openFiles.length} open data files, ${eCards.length} embed cards, follow page and ${feedFiles.length} feeds, ${trPages.length} translated pages, sitemap and robots.txt`,
 )
