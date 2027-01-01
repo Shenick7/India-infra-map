@@ -1,0 +1,25 @@
+# Temporary probe for the Airports page: fetches AAI pages/files and commits them to data/airports.
+name: Probe AAI airports data
+on:
+  push:
+    branches: ['probe/airports']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        continue-on-error: true
+        run: bash probe.sh out
+      - name: Store on data/airports
+        run: |
+          cd out
+          git init -q -b data/airports
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "AAI raw files fetched $(date -u +%Y-%m-%dT%H:%MZ) from ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data/airports
