@@ -83,6 +83,7 @@ const NAV: Array<[string, string]> = [
   ['/compare', 'Compare'],
   ['/kya-badla', 'Kya badla'],
   ['/vande-bharat', 'Trains'],
+  ['/airports', 'Airports'],
   ['/budget', 'Budget'],
   ['/states', 'States'],
   ['/leaderboard', 'Leaderboard'],
