@@ -28,6 +28,7 @@ import { POWER_CSS, powerPage, powerPath } from '../src/lib/power'
 import { fileCsv, OPEN_DATA_CSS, openDataFiles, openDataPage, openDataPath, openDataReadme } from '../src/lib/openData'
 import { FOLLOW_CSS, FOLLOW_JS, feeds as atomFeeds, followData, followDataPath, followPage, followPath } from '../src/lib/follow'
 import { HIGHWAYS_CSS, highwaysPage, highwaysPath } from '../src/lib/highwaysPages'
+import { PINCODE_CSS, pinDataDir, pinFiles, pincodePage, pincodePath } from '../src/lib/pincode'
 import { AIRPORTS_CSS, airportsPage, airportsPath } from '../src/lib/airportsPage'
 import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
@@ -153,7 +154,7 @@ for (const city of CITIES) {
 // Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
 mkdirSync(join(dist, 'projects'), { recursive: true })
 mkdirSync(join(dist, 'states'), { recursive: true })
-writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS + SEARCH_CSS + QUIZ_CSS + PORTS_CSS + POWER_CSS + OPEN_DATA_CSS + FOLLOW_CSS + HIGHWAYS_CSS + I18N_CSS + AIRPORTS_CSS + STATION_KE_PAAS_CSS)
+writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS + SEARCH_CSS + QUIZ_CSS + PORTS_CSS + POWER_CSS + OPEN_DATA_CSS + FOLLOW_CSS + HIGHWAYS_CSS + I18N_CSS + AIRPORTS_CSS + STATION_KE_PAAS_CSS + PINCODE_CSS)
 writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS + INSTALL_JS + SEARCH_JS + QUIZ_JS + FOLLOW_JS)
 writeFileSync(join(dist, 'sw.js'), serviceWorkerJs())
 writeFileSync(join(dist, `${appPath.slice(1)}.html`), appPage())
@@ -223,6 +224,11 @@ writeFileSync(join(dist, `${portsPath.slice(1)}.html`), portsPage())
 writeFileSync(join(dist, `${powerPath.slice(1)}.html`), powerPage())
 // Highways: NH length and toll plazas today beside expressways being built (src/data/highways.ts).
 writeFileSync(join(dist, `${highwaysPath.slice(1)}.html`), highwaysPage())
+// Mera pin code: the page, plus one small JSON file per first three digits (src/lib/pincode.ts).
+writeFileSync(join(dist, `${pincodePath.slice(1)}.html`), pincodePage())
+const pinGroups = pinFiles()
+mkdirSync(join(dist, pinDataDir.slice(1)), { recursive: true })
+for (const [prefix, group] of pinGroups) writeFileSync(join(dist, pinDataDir.slice(1), `${prefix}.json`), JSON.stringify(group))
 
 // Shehar vs shehar: one page per pair of cities.
 const cPages = comparePages(feeds)
@@ -284,12 +290,12 @@ for (const feed of feedFiles) writeFileSync(join(dist, feed.path.slice(1)), feed
 
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, airportsPath, budgetPath, highwaysPath, countdownPath, appPath, searchPath, quizPath, portsPath, powerPath, openDataPath, followPath, ...cPages.map((p) => p.path), embedPath, ...trPages.map((p) => p.path), ...skpPages.map((p) => p.path)]),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, airportsPath, budgetPath, highwaysPath, pincodePath, countdownPath, appPath, searchPath, quizPath, portsPath, powerPath, openDataPath, followPath, ...cPages.map((p) => p.path), embedPath, ...trPages.map((p) => p.path), ...skpPages.map((p) => p.path)]),
 )
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 writePagesRedirects(dist)
 
 console.log(
   `prerender: ${PROJECTS.length} map links, ${CITIES.length} city pages, ${PROJECTS.length + CITIES.length + 1} preview images, ${reminders} calendar reminders, ` +
-    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, quiz, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, airports page, budget page, highways page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), ${cPages.length} city comparison pages, ports page, power and water page, ${openFiles.length} open data files, ${eCards.length} embed cards, follow page and ${feedFiles.length} feeds, ${trPages.length} translated pages, ${skpPages.length} Station ke paas pages, sitemap and robots.txt`,
+    `${PROJECTS.length} project pages, ${states.length} state pages, directory, timeline, accountability, data, leaderboard, countdown, quiz, app (service worker, offline page), ${tPages.length} transit pages from ${feeds.length} official feeds, ${kbPages.length} Kya badla pages, Vande Bharat tracker, airports page, budget page, highways page, search (${searchIndex.length} entries: ${JSON.stringify(searchCounts)}), ${cPages.length} city comparison pages, ports page, power and water page, ${openFiles.length} open data files, ${eCards.length} embed cards, follow page and ${feedFiles.length} feeds, ${trPages.length} translated pages, ${skpPages.length} Station ke paas pages, pin code page and ${pinGroups.size} pin files, sitemap and robots.txt`,
 )

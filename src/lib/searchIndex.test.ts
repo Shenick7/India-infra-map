@@ -1,4 +1,5 @@
 import { quizPath } from './quiz'
+import { pincodePath } from './pincode'
 import { highwaysPath } from './highwaysPages'
 import { embedPath } from './embedPages'
 import { comparePath } from './comparePages'
@@ -44,6 +45,7 @@ function writtenPaths(): Set<string> {
     quizPath,
     embedPath,
     highwaysPath,
+    pincodePath,
   ])
 }
 
