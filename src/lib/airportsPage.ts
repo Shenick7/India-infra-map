@@ -211,4 +211,6 @@ export const AIRPORTS_CSS = `
 .ap-up{color:#3dffa8}.ap-down{color:#ff8a65}
 .ap-top{padding-left:20px}.ap-top li{margin:4px 0}
 .ap-kal h3{font-size:17px;margin:0 0 6px}
+.ap-hero .kpis{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.ap-hero .kpis b{font-size:26px;white-space:nowrap;font-variant-numeric:tabular-nums}
 `
