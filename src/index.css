@@ -1603,3 +1603,118 @@ input[type="search"]::-webkit-search-decoration {
   vertical-align: middle;
   margin-right: 4px;
 }
+
+
+/* Live Data Health & USGS Seismic Context (Okabe-Ito colour-blind-safe palette) */
+.intel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.intel-dot {
+  font-weight: 700;
+}
+.intel-dot.tone-ok { color: #56B4E9; }
+.intel-dot.tone-warn { color: #E69F00; }
+.intel-dot.tone-muted { color: #94a3b8; }
+.intel-rail {
+  overflow-x: hidden;
+}
+.intel-rail span {
+  display: inline;
+  margin-top: 0;
+  color: inherit;
+  font-size: inherit;
+}
+.intel-block {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(232, 238, 247, 0.12);
+}
+.intel-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.intel-block-head h3 {
+  margin: 0;
+  font-size: 0.94rem;
+}
+.intel-time, .intel-meta, .intel-muted {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  overflow-wrap: anywhere;
+}
+.intel-rail .intel-time,
+.intel-rail .intel-meta,
+.intel-rail .intel-muted {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+.intel-feed-list, .intel-quake-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.intel-feed-item, .intel-quake-item {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.intel-feed-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.intel-feed-top strong,
+.intel-quake-link {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.intel-quake-link {
+  color: #f8fafc;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+.intel-rail .intel-badge {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-top: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.intel-rail .status-ok, .intel-rail .quake-minor { background: #0072B2; color: #ffffff; }
+.intel-rail .status-degraded, .intel-rail .quake-light { background: #E69F00; color: #111827; }
+.intel-rail .quake-moderate { background: #D55E00; color: #111827; }
+.intel-rail .quake-strong { background: #CC79A7; color: #111827; }
+.intel-rail .status-unconfigured, .intel-rail .status-disabled { background: #475569; color: #f8fafc; }
+.intel-fallback {
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(124, 45, 18, 0.35);
+  border: 1px solid #D55E00;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 640px) {
+  .map-top-left {
+    max-width: calc(100% - 148px);
+    flex-wrap: wrap;
+  }
+}
