@@ -24,6 +24,7 @@ import { delayLabel, formatDelaysShareText, promiseRows } from './lib/promises'
 import { shareImage, shareLink } from './lib/shareImage'
 import { checkTrip } from './lib/trip'
 import { cityMeta, HOME_META, projectMeta } from './lib/pages'
+import { darshanSlotHome, sjTravelHome } from './lib/sisterLinks'
 import './index.css'
 
 const CATEGORY_PILLS: Array<Category | 'all'> = ['all', ...CATEGORY_ORDER]
@@ -655,6 +656,16 @@ export default function App() {
               source states a figure, the site says “Not publicly verified”. Targets can shift, and map
               lines are indicative sketches, not surveyed alignments. See{' '}
               <a href="/data">data and sources</a> for methods and limitations.
+            </p>
+            <p className="sister-line">
+              From the same maker:{' '}
+              <a href={darshanSlotHome()} rel="noopener" target="_blank">
+                <b>DarshanSlot</b>: temple darshan slots
+              </a>{' '}
+              ·{' '}
+              <a href={sjTravelHome()} rel="noopener" target="_blank">
+                <b>SJ Tours and Travels</b>: plan the trip
+              </a>
             </p>
             <button
               ref={aboutClose}

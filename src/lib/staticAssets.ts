@@ -102,6 +102,9 @@ table.board th[scope=row]{color:#fff;width:4.5em}
 .future-wrap{margin-top:28px;border-top:2px dashed var(--line);padding-top:6px}
 .card.future{border-style:dashed}
 .motto{color:var(--text)}
+.sister-foot{margin-top:10px}.sister-foot a{color:var(--text)}
+.sister{margin:28px 0 8px;border:1px solid var(--line);border-left:4px solid #f0b429;border-radius:12px;padding:12px 14px;background:linear-gradient(135deg,#f0b4290d,#3ee0ff0d)}
+.sister-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 20px}.sister h3{font-size:15px;margin:10px 0 4px}.sister ul{margin:4px 0}
 .credits{margin-top:28px;border-top:1px solid var(--line)}
 .hash{word-break:break-all;font-size:12px}
 @media (prefers-color-scheme:light){table.board{background:#111;color:#ffcf5a}}

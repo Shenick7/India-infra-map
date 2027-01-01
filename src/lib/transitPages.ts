@@ -34,6 +34,7 @@ import { formatDate, slugify } from './insights'
 import { SITE_URL } from './share'
 import { REPO_URL } from './text'
 import { directoryPath, esc, layout, sideTabs, statusBadge } from './staticPages'
+import { sisterSection } from './sisterLinks'
 
 /** Bharat Build's motto, from Shenick: present and future, in one place. */
 export const MOTTO = 'Aaj aur kal, ek jagah'
@@ -670,6 +671,7 @@ export function transitCityPage(city: TransitCity, today: string): string {
     ${waiting ? `<h2>Waiting for the official file</h2><ul class="plain">${waiting}</ul>` : ''}
     ${gaps ? `<h2>Not available as official open data</h2><ul class="plain">${gaps}</ul>` : ''}
     ${futureSection(`Coming next in and around ${city.name}`, futureForCity(city), `No tracked project near ${city.name} yet.`)}
+    ${sisterSection({ state: city.state, cityName: city.name })}
     ${searchBox()}
     ${attributionBlock(city.live)}`
   return layout({
