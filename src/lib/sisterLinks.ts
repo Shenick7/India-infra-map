@@ -1,7 +1,8 @@
 /**
- * Links from Bharat Build to the maker's other two sites: DarshanSlot and SJ Tours and Travels.
- * A quiet "From the same maker" line in the footer, and on state and transit city pages a short
- * block that deep-links only to temples DarshanSlot really has a page for in that place.
+ * Links from Bharat Build to the maker's other sites.
+ * The shared footer carries a "More free tools from us" block (plain canonical links, omitting
+ * Bharat Build itself). State and transit city pages keep a short contextual block that
+ * deep-links only to temples DarshanSlot really has a page for in that place.
  */
 import {
   DARSHANSLOT,
@@ -61,12 +62,61 @@ function ext(href: string, label: string): string {
   return `<a href="${esc(href)}" rel="noopener" target="_blank">${label}</a>`
 }
 
-/** One line for the shared footer of every static page. */
+/** Other free tools from the same maker. Bharat Build is omitted on this site. */
+export const MORE_FREE_TOOLS: ReadonlyArray<{ name: string; href: string; blurb: string }> = [
+  {
+    name: 'SJ Tours and Travels',
+    href: 'https://www.sjtravel.in/trip-quote',
+    blurb: 'See a day-by-day plan and an estimated cost for your trip.',
+  },
+  {
+    name: 'AIKitStart',
+    href: 'https://aikitstart.com/tool-finder',
+    blurb: 'Answer four short questions to find a free AI tool that suits your work.',
+  },
+  {
+    name: 'DarshanSlot',
+    href: 'https://darshanslot.pages.dev/ttd-alerts/',
+    blurb: 'Get reminders before Tirumala TTD darshan quota releases.',
+  },
+  {
+    name: 'RaahVue',
+    href: 'https://raahvue.pages.dev/share',
+    blurb: 'Make a shareable card for your road trip with the route, distance and journey times.',
+  },
+  {
+    name: 'SunSeat',
+    href: 'https://getsunseat.pages.dev/golden-hour',
+    blurb: 'Check which window to choose for sunrise, sunset or golden hour on your journey.',
+  },
+  {
+    name: 'ShieldIndia',
+    href: 'https://shieldindia.pages.dev/scam-checker/',
+    blurb: 'Check a suspicious message, link or UPI ID for warning signs, right on your phone.',
+  },
+  {
+    name: 'PrepPal UGC NET',
+    href: 'https://preppal-ugcnet.pages.dev/exam-mode/',
+    blurb: 'Practise for UGC NET with a free timed mock test.',
+  },
+]
+
+/**
+ * Shared footer block for every static page, including translations. Native <details>, closed
+ * by default, with plain links: no nofollow, tracking parameters, or extra scripts.
+ */
 export function sisterFooter(): string {
-  return `<p class="sister-foot"><span class="signature">From the same maker</span> · ${ext(
-    darshanSlotHome(),
-    `<b>${esc(DARSHANSLOT.name)}</b>: ${esc(DARSHANSLOT.blurb)}`,
-  )} · ${ext(sjTravelHome(), `<b>${esc(SJ_TRAVEL.name)}</b>: ${esc(SJ_TRAVEL.blurb)}`)}</p>`
+  const items = MORE_FREE_TOOLS.map(
+    (tool) => `      <li><a href="${esc(tool.href)}">${esc(tool.name)}</a> — ${esc(tool.blurb)}</li>`,
+  ).join('\n')
+  return `<details class="more-free-tools">
+  <summary>More free tools from us</summary>
+  <nav aria-label="More free tools from us">
+    <ul>
+${items}
+    </ul>
+  </nav>
+</details>`
 }
 
 function templeList(list: DarshanTemple[]): string {

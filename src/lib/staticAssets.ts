@@ -102,7 +102,12 @@ table.board th[scope=row]{color:#fff;width:4.5em}
 .future-wrap{margin-top:28px;border-top:2px dashed var(--line);padding-top:6px}
 .card.future{border-style:dashed}
 .motto{color:var(--text)}
-.sister-foot{margin-top:10px}.sister-foot a{color:var(--text)}
+.more-free-tools{margin:12px auto 0;max-width:720px;text-align:left}
+.more-free-tools ul{margin:8px 0 0;padding-left:18px}
+.more-free-tools li{margin:6px 0}
+.more-free-tools a{color:var(--text)}
+@media (min-width:720px){.more-free-tools ul{columns:2;column-gap:24px}.more-free-tools li{break-inside:avoid}}
+@media (min-width:1100px){.more-free-tools ul{columns:3}}
 .sister{margin:28px 0 8px;border:1px solid var(--line);border-left:4px solid #f0b429;border-radius:12px;padding:12px 14px;background:linear-gradient(135deg,#f0b4290d,#3ee0ff0d)}
 .sister-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 20px}.sister h3{font-size:15px;margin:10px 0 4px}.sister ul{margin:4px 0}
 .credits{margin-top:28px;border-top:1px solid var(--line)}

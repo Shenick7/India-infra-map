@@ -40,6 +40,7 @@ describe('Embed cards', () => {
   it('loads nothing: no scripts, no third-party URLs', () => {
     for (const { path, html } of cards) {
       expect(html, path).not.toMatch(/<script/i)
+      expect(html, path).not.toMatch(/cloudflareinsights|beacon\.min\.js/)
       expect(html, path).not.toMatch(/<img|<link rel="stylesheet"|@import|url\(/i)
       const urls = html.match(/https?:\/\/[^\s"'<)]+/g) ?? []
       for (const u of urls) expect(u.startsWith(SITE_URL), `${path}: ${u}`).toBe(true)
