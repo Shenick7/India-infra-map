@@ -29,6 +29,7 @@ import { fileCsv, OPEN_DATA_CSS, openDataFiles, openDataPage, openDataPath, open
 import { FOLLOW_CSS, FOLLOW_JS, feeds as atomFeeds, followData, followDataPath, followPage, followPath } from '../src/lib/follow'
 import { HIGHWAYS_CSS, highwaysPage, highwaysPath } from '../src/lib/highwaysPages'
 import { PINCODE_CSS, pinDataDir, pinFiles, pincodePage, pincodePath } from '../src/lib/pincode'
+import { NEAR_ME_CSS, NEAR_ME_JS, nearMePage, nearMePath } from '../src/lib/nearMe'
 import { AIRPORTS_CSS, airportsPage, airportsPath } from '../src/lib/airportsPage'
 import { TRANSIT_FEEDS } from '../src/data/transitSources'
 import type { CompiledFeed } from '../src/data/transitTypes'
@@ -154,8 +155,8 @@ for (const city of CITIES) {
 // Static, JavaScript-free pages: directory, project dashboards, states, timeline, accountability, data.
 mkdirSync(join(dist, 'projects'), { recursive: true })
 mkdirSync(join(dist, 'states'), { recursive: true })
-writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS + SEARCH_CSS + QUIZ_CSS + PORTS_CSS + POWER_CSS + OPEN_DATA_CSS + FOLLOW_CSS + HIGHWAYS_CSS + I18N_CSS + AIRPORTS_CSS + STATION_KE_PAAS_CSS + PINCODE_CSS)
-writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS + INSTALL_JS + SEARCH_JS + QUIZ_JS + FOLLOW_JS)
+writeFileSync(join(dist, 'static.css'), STATIC_CSS + KYA_BADLA_CSS + LEADERBOARD_CSS + VANDE_BHARAT_CSS + BUDGET_CSS + COUNTDOWN_CSS + INSTALL_CSS + SEARCH_CSS + QUIZ_CSS + PORTS_CSS + POWER_CSS + OPEN_DATA_CSS + FOLLOW_CSS + HIGHWAYS_CSS + I18N_CSS + AIRPORTS_CSS + STATION_KE_PAAS_CSS + PINCODE_CSS + NEAR_ME_CSS)
+writeFileSync(join(dist, 'static.js'), STATIC_JS + COUNTDOWN_JS + INSTALL_JS + SEARCH_JS + QUIZ_JS + FOLLOW_JS + NEAR_ME_JS)
 writeFileSync(join(dist, 'sw.js'), serviceWorkerJs())
 writeFileSync(join(dist, `${appPath.slice(1)}.html`), appPage())
 writeFileSync(join(dist, `${offlinePath.slice(1)}.html`), offlinePage())
@@ -226,6 +227,7 @@ writeFileSync(join(dist, `${powerPath.slice(1)}.html`), powerPage())
 writeFileSync(join(dist, `${highwaysPath.slice(1)}.html`), highwaysPage())
 // Mera pin code: the page, plus one small JSON file per first three digits (src/lib/pincode.ts).
 writeFileSync(join(dist, `${pincodePath.slice(1)}.html`), pincodePage())
+writeFileSync(join(dist, `${nearMePath.slice(1)}.html`), nearMePage())
 const pinGroups = pinFiles()
 mkdirSync(join(dist, pinDataDir.slice(1)), { recursive: true })
 for (const [prefix, group] of pinGroups) writeFileSync(join(dist, pinDataDir.slice(1), `${prefix}.json`), JSON.stringify(group))
@@ -290,7 +292,7 @@ for (const feed of feedFiles) writeFileSync(join(dist, feed.path.slice(1)), feed
 
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, airportsPath, budgetPath, highwaysPath, pincodePath, countdownPath, appPath, searchPath, quizPath, portsPath, powerPath, openDataPath, followPath, ...cPages.map((p) => p.path), embedPath, ...trPages.map((p) => p.path), ...skpPages.map((p) => p.path)]),
+  sitemapXml(PROJECTS, [...staticPaths(PROJECTS), ...tPages.map((p) => p.path), ...kbPages.map((p) => p.path), leaderboardPath, vandeBharatPath, airportsPath, budgetPath, highwaysPath, pincodePath, nearMePath, countdownPath, appPath, searchPath, quizPath, portsPath, powerPath, openDataPath, followPath, ...cPages.map((p) => p.path), embedPath, ...trPages.map((p) => p.path), ...skpPages.map((p) => p.path)]),
 )
 writeFileSync(join(dist, 'robots.txt'), robotsTxt())
 writePagesRedirects(dist)

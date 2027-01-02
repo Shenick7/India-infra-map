@@ -10,6 +10,7 @@ A free, zero-login map and directory of India’s major infrastructure: expressw
 - Filter by category, status, city and opening year; "List" shows every project on the map
 - Tap any project for status, opening target, before/after travel time (only where a like-for-like comparison is sourced) and its sources
 - Every project and city has its own link (`/p/:id`, `/city/:id`) with its own preview image for WhatsApp and X
+- **Projects near me** (`/near-me`): use your location or a six-digit PIN code, pick a 10/25/50/100 km radius, and share the nearby list. Location stays in the browser; PIN codes use the bundled India Post directory
 - **My City card**: pick a city and share a 1080×1080 image of the projects near it
 - **Time machine**: slide from now to 2030 and watch corridors open by their target year; share the year as an image (`/?year=2028`)
 

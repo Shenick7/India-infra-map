@@ -532,7 +532,7 @@ export function directoryPageL(projects: Project[], lang: TLang): string {
         (c) => `<option value="${c.lat},${c.lng}" lang="en">${esc(c.name)}</option>`,
       ).join('')}</select></label>
       <button type="button" id="near-me" class="btn">${w('dirNearMe', lang)}</button>
-      <p class="hint">${w('dirHint', lang)}</p>
+      <p class="hint">${w('dirHint', lang)} <a href="/near-me">Projects near me</a></p>
     </form>
     <p id="dir-count" class="count" aria-live="polite">${N.count[lang](projects.length)}</p>
     <ul class="cards" id="dir-list">${rows}</ul>

@@ -82,6 +82,7 @@ export function statePath(state: string): string {
 export const NAV: Array<[string, string]> = [
   ['/', 'Map'],
   ['/projects', 'Projects'],
+  ['/near-me', 'Near me'],
   ['/transit', 'Transit'],
   ['/highways', 'Highways'],
   ['/compare', 'Compare'],
@@ -277,7 +278,7 @@ export function directoryPage(projects: Project[]): string {
         (c) => `<option value="${c.lat},${c.lng}">${esc(c.name)}</option>`,
       ).join('')}</select></label>
       <button type="button" id="near-me" class="btn">Use my location</button>
-      <p class="hint">Your location is used only in this browser to measure straight-line distance to each project’s indicative line. It is never sent or stored.</p>
+      <p class="hint">Your location is used only in this browser to measure straight-line distance to each project’s indicative line. It is never sent or stored. For a PIN code, a radius and a shareable list, open <a href="/near-me">Projects near me</a>.</p>
     </form>
     <p id="dir-count" class="count" aria-live="polite">${projects.length} projects</p>
     <ul class="cards" id="dir-list">${rows}</ul>
@@ -757,7 +758,7 @@ export function mapFallback(projects: Project[], focus?: Project): string {
   const lead = focus
     ? `<h1>${esc(focus.name)}</h1>${projectFacts(focus)}<p><a href="${directoryPath(focus)}">Read the full project page with sources</a></p>`
     : `<h1>Bharat Build</h1><p>A free map and directory of India’s major expressways, bullet train and rail corridors, metro lines, airports, bridges and ports, with status, targets and sources.</p>`
-  return `<div class="bb-fallback">${lead}<p><a href="/projects">Browse all ${projects.length} projects</a> · <a href="/states">States</a> · <a href="/timeline">Timeline</a> · <a href="/data">Data &amp; sources</a></p><ul>${list}</ul></div>`
+  return `<div class="bb-fallback">${lead}<p><a href="/near-me">Projects near me</a> · <a href="/projects">Browse all ${projects.length} projects</a> · <a href="/states">States</a> · <a href="/timeline">Timeline</a> · <a href="/data">Data &amp; sources</a></p><ul>${list}</ul></div>`
 }
 
 /** City map pages: city name plus nearby projects ranked by travel time saved. */
