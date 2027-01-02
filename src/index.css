@@ -1510,6 +1510,12 @@ input[type="search"]::-webkit-search-decoration {
   }
 }
 
+.near-me-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
 @media (max-width: 820px) {
   .state-select select {
     min-height: 44px;

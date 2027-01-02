@@ -18,7 +18,7 @@ describe('install as an app', () => {
   })
 
   it('precaches only pages the site builds', () => {
-    const known = new Set(['/', '/transit', '/leaderboard', '/countdown', '/budget', '/vande-bharat', '/compare', '/search', '/quiz', '/kya-badla', '/offline', '/app', ...staticPaths(PROJECTS)])
+    const known = new Set(['/', '/near-me', '/transit', '/leaderboard', '/countdown', '/budget', '/vande-bharat', '/compare', '/search', '/quiz', '/kya-badla', '/offline', '/app', ...staticPaths(PROJECTS)])
     for (const p of PRECACHE.filter((x) => !/\.[a-z]+$/.test(x))) expect(known.has(p), p).toBe(true)
   })
 

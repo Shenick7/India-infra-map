@@ -216,7 +216,7 @@ export function pincodePage(file: PinFile = PINS): string {
         <li>Pin codes: <a href="${esc(file.sourceUrl)}" rel="noopener" target="_blank">${esc(file.source)}</a>${file.datasetUpdated ? `, last updated by India Post on ${esc(formatDate(String(file.datasetUpdated).slice(0, 10)))}` : ''}${file.fetched ? `, read ${esc(formatDate(file.fetched))}` : ''}. Licence: <a href="${esc(file.licenceUrl)}" rel="noopener" target="_blank">${esc(file.licence)}</a>.${ready ? ` ${num(file.pinCodes)} pin codes from ${num(file.rowsRead)} post offices; ${num(file.pinCodesWithoutLocation)} have no usable location in the directory, so no distances are shown for them.` : ''}</li>
         <li>Railway stations and airports: © <a href="${esc(pinPlaces.copyright)}" rel="noopener" target="_blank">OpenStreetMap contributors</a>, <a href="${esc(pinPlaces.licenceUrl)}" rel="noopener" target="_blank">ODbL</a>, data as of ${esc(osmDate)}.</li>
         <li>Metro stations: <a href="/station-ke-paas">Station ke paas</a>, from OpenStreetMap.</li>
-        <li>Projects: Bharat Build's <a href="/projects">verified tracker</a>, where every figure links to its source.</li>
+        <li>Projects: Bharat Build's <a href="/projects">verified tracker</a>, where every figure links to its source. For every nearby project, a radius and a shareable list, open <a href="/near-me">Projects near me</a>.</li>
       </ul>
     </section>
     <script>${PINCODE_JS}</script>`
@@ -249,6 +249,7 @@ function show(pin,a){
  h+='<h3>Kal · being built nearby</h3>';
  if(a.p&&a.p.length){h+='<ul class="pin-list">'+a.p.map(function(p){return '<li><a href="/projects/'+e(p[0])+'">'+e(p[1])+'</a> <span class="status">'+e(p[2])+'</span> · '+km(p[4])+'<br><span class="muted">'+e(p[3])+'</span></li>'}).join('')+'</ul>'}
  else h+='<p class="muted">No tracked project within ${PROJECT_NEAR_KM} km.</p>';
+ h+='<p><a href="/near-me?pin='+e(pin)+'&km=50">See every project near this PIN code</a></p>';
  h+='<p class="muted">Straight-line distances from the pin code\\'s approximate location ('+a.ll[0].toFixed(3)+', '+a.ll[1].toFixed(3)+').</p>';
  o.innerHTML=h;
 }

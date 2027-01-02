@@ -329,6 +329,9 @@ export default function App() {
           <a className="ghost-btn directory-btn" href="/transit" title="Aaj: metro, bus and train timetables running today">
             Transit
           </a>
+          <a className="ghost-btn near-me-btn" href="/near-me">
+            Near me
+          </a>
           <a className="ghost-btn directory-btn" href="/projects">
             Directory
           </a>
