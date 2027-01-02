@@ -177,8 +177,7 @@ export function layout({ meta, active, body, data, lang = 'en' }: LayoutOptions)
     lang === 'en'
       ? `<p class="motto"><b>Aaj aur kal, ek jagah.</b> What runs today and what is being built, in one place.</p>
       <p>Bharat Build — A Shenick Jain Product. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Targets are not guarantees; map lines are indicative.</p>
-      <p><a href="/app">Install the app</a> · <a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="/follow">Projects you follow</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>
-      ${sisterFooter()}`
+      <p><a href="/app">Install the app</a> · <a href="/data">How the data is checked</a> · <a href="/open-data">Open data (CSV)</a> · <a href="/follow">Projects you follow</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">Report a correction</a></p>`
       : `<p class="motto"><b lang="hi-Latn">Aaj aur kal, ek jagah.</b> ${t('mottoLine', lang)}</p>
       <p><span lang="en">Bharat Build — ${SIGNATURE}</span>. ${t('footChecked', lang)} ${esc(formatDate(DATA_AS_OF))}। ${t('footTargets', lang)}</p>
       <p><a href="${translatedPath('/data', lang)}">${t('footHow', lang)}</a> · <a href="${REPO_URL}/issues/new" rel="noopener" target="_blank">${t('footReport', lang)}</a></p>`
@@ -213,6 +212,7 @@ export function layout({ meta, active, body, data, lang = 'en' }: LayoutOptions)
     <main id="main">${note}${body}</main>
     <footer class="site-foot">
       ${footer}
+      ${sisterFooter()}
     </footer>
     ${json}
     <script src="/static.js" defer></script>

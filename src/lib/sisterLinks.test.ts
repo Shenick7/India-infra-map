@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { DARSHAN_TEMPLES, DARSHANSLOT, SJ_TRAVEL } from '../data/sisterSites'
 import { PROJECTS } from '../data/projects'
 import { METRO_SYSTEMS } from '../data/metroSystems'
-import { darshanTempleUrl, sisterFooter, sisterSection, templesFor, withUtm } from './sisterLinks'
+import { MORE_FREE_TOOLS, darshanTempleUrl, sisterFooter, sisterSection, templesFor, withUtm } from './sisterLinks'
 import { layout, statePage } from './staticPages'
 import { transitCities, transitCityPage } from './transitPages'
+import { embedCards } from './embedPages'
 
 const ids = (list: { id: string }[]) => list.map((t) => t.id).sort()
 
@@ -73,12 +74,47 @@ describe('sister-site links', () => {
     }
   })
 
-  it('adds the footer line to every static page and the block to state pages', () => {
+  it('renders the closed More free tools block with plain links and without Bharat Build', () => {
+    const html = sisterFooter()
+    expect(html).toContain('<details class="more-free-tools">')
+    expect(html).not.toContain('<details class="more-free-tools" open')
+    expect(html).toContain('<summary>More free tools from us</summary>')
+    expect(html).toContain('<nav aria-label="More free tools from us">')
+    expect(MORE_FREE_TOOLS).toHaveLength(7)
+    for (const tool of MORE_FREE_TOOLS) {
+      expect(html).toContain(`<a href="${tool.href}">${tool.name}</a> — ${tool.blurb}`)
+    }
+    expect(html).not.toContain('bharatbuild-site.pages.dev')
+    expect(html).not.toContain('Bharat Build')
+    expect(html).not.toMatch(/nofollow|utm_|rel=|target=/)
+    const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1])
+    expect(hrefs).toEqual(MORE_FREE_TOOLS.map((t) => t.href))
+  })
+
+  it('adds the More free tools block to English and Hindi static pages, and keeps sister sections', () => {
     const page = layout({ meta: { path: '/x', title: 'X', description: 'X', image: 'https://e.example/a.png', imageAlt: 'X' }, active: '/', body: '' })
     expect(page).toContain(sisterFooter())
-    expect(page).toContain('From the same maker')
+    expect(page).toContain('More free tools from us')
+    expect(page).not.toContain('From the same maker')
+    const hindi = layout({
+      meta: { path: '/hi', title: 'X', description: 'X', image: 'https://e.example/a.png', imageAlt: 'X' },
+      active: '/hi',
+      body: '',
+      lang: 'hi',
+    })
+    expect(hindi).toContain(sisterFooter())
+    expect(hindi).toContain('More free tools from us')
     const tn = statePage(PROJECTS, 'Tamil Nadu')
+    expect(tn).toContain(sisterFooter())
+    expect(tn).toContain('From the same maker')
     expect(tn).toContain('/temple/rameswaram/?utm_source=bharatbuild')
+  })
+
+  it('does not add the footer block to embedded widgets', () => {
+    for (const { path, html } of embedCards([])) {
+      expect(html, path).not.toContain('more-free-tools')
+      expect(html, path).not.toContain('More free tools from us')
+    }
   })
 
   it('adds the block to transit city pages', () => {

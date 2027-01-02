@@ -38,6 +38,7 @@ import { comparePages } from '../src/lib/comparePages'
 import { I18N_CSS, TRANSLATED_LANGS } from '../src/lib/i18n'
 import { translatedPages } from '../src/lib/translatedPages'
 import { embedCards, embedIndexPage, embedPath } from '../src/lib/embedPages'
+import { sisterFooter } from '../src/lib/sisterLinks'
 import { STATION_KE_PAAS_CSS, stationKePaasPages } from '../src/lib/stationKePaas'
 import type { StationNearbyFile } from '../src/data/stationNearbyRules'
 import {
@@ -117,11 +118,21 @@ function withFallback(html: string, fallback: string): string {
   return html.replace(marker, `<div id="root">${fallback}</div>`)
 }
 
-const homeHtml = withFallback(applyHead(template, HOME_META), mapFallback(PROJECTS))
+/** Crawlable footer outside #root so React mounting does not remove the links. Homepage only. */
+function withCrawlableFooter(html: string): string {
+  if (html.includes('class="more-free-tools"')) return html
+  if (!html.includes('</body>')) throw new Error('homepage is missing </body>')
+  return html.replace('</body>', `    <footer class="site-foot crawl-foot">${sisterFooter()}</footer>\n  </body>`)
+}
+
+const homeHtml = withCrawlableFooter(withFallback(applyHead(template, HOME_META), mapFallback(PROJECTS)))
 for (const token of GOOGLE_SITE_VERIFICATION) {
   if (!homeHtml.includes(`google-site-verification" content="${token}"`)) {
     throw new Error(`Homepage is missing Google verification tag ${token}`)
   }
+}
+if (!homeHtml.includes('More free tools from us') || homeHtml.includes('https://bharatbuild-site.pages.dev/near-me')) {
+  throw new Error('Homepage crawlable footer is missing the other free tools, or still lists Bharat Build')
 }
 writeFileSync(join(dist, 'index.html'), homeHtml)
 png(homeCardSvg(PROJECTS, OG_SIZE), join(dist, 'og', 'home.png'))
