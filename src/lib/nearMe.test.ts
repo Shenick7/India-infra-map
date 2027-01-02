@@ -16,11 +16,14 @@ import {
   nearMePath,
   openingLabel,
   parseRadius,
+  PIN_LOAD_ERROR,
   progressLabel,
   projectsNearPoint,
+  readPinGroup,
   shareListText,
   shareListUrl,
 } from './nearMe'
+import { formatDate, recordFor } from './insights'
 
 describe('projects near me', () => {
   it('offers only the four published radii and defaults to 25 km', () => {
@@ -81,7 +84,7 @@ describe('projects near me', () => {
       if (project.completionPct == null) expect(progressLabel(row.pct)).toBe(NOT_PUBLISHED)
       expect(row.opening).toBe(openingLabel(project.expectedOpening))
       expect(row.source?.url.startsWith('https://')).toBe(true)
-      expect(row.verified).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(row.verified).toBe(formatDate(recordFor(project).lastVerified))
     }
   })
 
@@ -127,12 +130,34 @@ describe('projects near me', () => {
     expect(html).toContain('A Shenick Jain Product')
     expect(html).toContain('Aaj aur kal, ek jagah')
     expect(html).toContain(NOT_PUBLISHED)
+    expect(html).toContain('last verified')
+    expect(html).not.toContain('Last updated')
     expect(NAV.some(([href]) => href === nearMePath)).toBe(true)
+  })
+
+  it('labels the record date Last verified, matching project pages', () => {
+    expect(NEAR_ME_JS).toContain('<dt>Last verified</dt>')
+    expect(NEAR_ME_JS).not.toContain('Last updated')
+    expect(nearMePage()).toContain('the date the record was last verified')
+  })
+
+  it('treats a failed PIN file load as a retryable error, not an unknown PIN', () => {
+    expect(readPinGroup(500, '{"110001":{}}')).toBeNull()
+    expect(readPinGroup(200, '<!doctype html>')).toBeNull()
+    expect(readPinGroup(200, '[]')).toBeNull()
+    expect(readPinGroup(404, '')).toEqual({})
+    expect(readPinGroup(200, '{"110001":{"ll":[28.62,77.22]}}')).toEqual({ '110001': { ll: [28.62, 77.22] } })
+    expect(PIN_LOAD_ERROR).toBe("Couldn't load PIN data right now, please try again")
+    expect(NEAR_ME_JS).toContain(PIN_LOAD_ERROR)
+    expect(NEAR_ME_JS).toContain("if(r.status===404)return {}")
+    expect(NEAR_ME_JS).toContain("if(!r.ok)throw new Error('pin-http')")
+    expect(NEAR_ME_JS).not.toContain('Could not load the PIN code list')
   })
 
   it('keeps location in the browser: PIN fetch is same-origin and GPS is never posted', () => {
     expect(NEAR_ME_JS).toContain("fetch(pinDir+'/'+pre+'.json')")
     expect(NEAR_ME_JS).toContain('JSON.parse(t)')
+    expect(NEAR_ME_JS).toContain("No post office with PIN code")
     expect(NEAR_ME_JS).toContain('navigator.geolocation.getCurrentPosition')
     expect(NEAR_ME_JS).not.toMatch(/nominatim|googleapis|api-key|openstreetmap.org\/search/i)
     expect(NEAR_ME_JS).not.toMatch(/fetch\(['"]https?:/)
