@@ -20,6 +20,7 @@ export type RadiusKm = (typeof RADII_KM)[number]
 export const DEFAULT_RADIUS_KM: RadiusKm = 25
 export const NOT_PUBLISHED = 'not published'
 export const PIN_PATTERN = /^[1-9][0-9]{5}$/
+export const PIN_LOAD_ERROR = "Couldn't load PIN data right now, please try again"
 
 export function isRadiusKm(n: number): n is RadiusKm {
   return (RADII_KM as readonly number[]).includes(n)
@@ -136,7 +137,7 @@ export function nearMeCatalog(projects: Project[] = PROJECTS): NearMeProject[] {
       status: statusLabel(project.status),
       pct: project.completionPct,
       opening: openingLabel(project.expectedOpening),
-      verified: record.lastVerified,
+      verified: formatDate(record.lastVerified),
       agency: project.sourceAgency,
       source: source ? { label: source.publisher, url: source.url, published: source.published } : null,
       page: directoryPath(project),
@@ -178,6 +179,22 @@ export function shareListText(opts: {
     'Bharat Build — A Shenick Jain Product',
   ]
   return lines.join('\n')
+}
+
+/**
+ * Read a PIN prefix file. A missing file (404) means that prefix has no PIN codes.
+ * Any other HTTP failure, or a body that is not a JSON object, is a load failure.
+ */
+export function readPinGroup(status: number, body: string): Record<string, unknown> | null {
+  if (status === 404) return {}
+  if (status < 200 || status >= 300) return null
+  try {
+    const parsed = JSON.parse(body) as unknown
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
+    return parsed as Record<string, unknown>
+  } catch {
+    return null
+  }
 }
 
 export function pinMessage(reason: 'invalid' | 'unknown' | 'no-location', pin: string): string {
@@ -236,7 +253,7 @@ export function nearMePage(projects: Project[] = PROJECTS, file: PinFile = pinMe
     <section class="near-sources">
       <h2>Where this comes from</h2>
       <ul>
-        <li>Projects: Bharat Build's <a href="/projects">verified tracker</a>. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Each card names its source and the date the record was last checked.</li>
+        <li>Projects: Bharat Build's <a href="/projects">verified tracker</a>. Facts checked against linked sources on ${esc(formatDate(DATA_AS_OF))}. Each card names its source and the date the record was last verified.</li>
         <li>PIN codes: <a href="${esc(file.sourceUrl)}" rel="noopener" target="_blank">${esc(file.source)}</a>${file.datasetUpdated ? `, last updated by India Post on ${esc(formatDate(String(file.datasetUpdated).slice(0, 10)))}` : ''}${file.fetched ? `, read ${esc(formatDate(file.fetched))}` : ''}. Licence: <a href="${esc(file.licenceUrl)}" rel="noopener" target="_blank">${esc(file.licence)}</a>. ${file.pinCodes.toLocaleString('en-IN')} PIN codes; ${file.pinCodesWithoutLocation.toLocaleString('en-IN')} have no usable location, so no distances are shown for them.</li>
       </ul>
     </section>`
@@ -340,7 +357,7 @@ function card(item){
     '<div><dt>Progress</dt><dd>'+(item.pct==null?'not published':e(item.pct)+'%')+'</dd></div>'+
     '<div><dt>Expected completion</dt><dd>'+e(published(item.opening))+'</dd></div>'+
     '<div><dt>Data source</dt><dd>'+src+(item.agency?' · '+e(item.agency):'')+'</dd></div>'+
-    '<div><dt>Last updated</dt><dd>'+verified+'</dd></div>'+
+    '<div><dt>Last verified</dt><dd>'+verified+'</dd></div>'+
     '</dl>'+
     '<p class="near-links"><a href="'+e(item.page)+'">Project page</a><a href="'+e(item.map)+'">Open on the map</a></p></li>';
 }
@@ -376,9 +393,14 @@ function lookupPin(code){
   };
   if(cache[pre])return done(cache[pre]);
   fetch(pinDir+'/'+pre+'.json').then(function(r){
-    if(!r.ok)return {};
-    return r.text().then(function(t){try{return JSON.parse(t)}catch(err){return {}}});
-  }).then(function(j){cache[pre]=j&&typeof j==='object'?j:{};done(cache[pre])}).catch(function(){failPin('Could not load the PIN code list. Please try again.')});
+    if(r.status===404)return {};
+    if(!r.ok)throw new Error('pin-http');
+    return r.text().then(function(t){
+      var j=JSON.parse(t);
+      if(!j||typeof j!=='object'||Array.isArray(j))throw new Error('pin-body');
+      return j;
+    });
+  }).then(function(j){cache[pre]=j;done(j)}).catch(function(){failPin("Couldn't load PIN data right now, please try again")});
 }
 if(locateBtn){
   if(!('geolocation' in navigator)){locateBtn.hidden=true;say('This browser cannot share a location. Type a PIN code instead.')}
